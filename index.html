@@ -100,6 +100,7 @@ h1,h2,h3{line-height:1.15;margin:0}
 .uh i{width:14px;height:14px;border-radius:5px;background:var(--c)}
 .gcard{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:14px;border-top:8px solid var(--c)}
 .gcard h3{font-size:20px;font-weight:800;margin:2px 0 6px}
+.drow{display:flex;align-items:center;gap:12px}.drow .btn{padding:10px 18px;min-height:44px}.lockic{font-size:22px;opacity:.6}.btn[disabled]{opacity:.45;box-shadow:none}
 .gcard .u{font-size:13px;font-weight:800;color:var(--mut)}
 .gcard ul{margin:8px 0;padding-left:20px}.gcard li{margin:4px 0}
 li b{font-family:"Noto Sans SC",sans-serif;color:var(--acc)}
@@ -298,9 +299,22 @@ const RAW=[
  g:{t:'形容詞の文と比較「比」',n:['形容詞はそのまま述語になります（是 は不要）。肯定文ではふつう <b>很</b> をつけます：这个很大。','<b>A 比 B＋形容詞</b> で「AはBより〜」。比較の文では 很 は使いません。','差を強めたいときは <b>更 gèng</b>「もっと」を形容詞の前に置きます。'],
  s:['今天/jīntiān 很/hěn 热/rè 。=今日|は|暑い|です','这个/zhège 比/bǐ 那个/nàge 大/dà 。=これ|は|あれ|より|大きい|です','面条/miàntiáo 很/hěn 好吃/hǎochī 。=麺|は|おいしい|です','北京/Běijīng 比/bǐ 东京/Dōngjīng 冷/lěng 。=北京|は|東京|より|寒い|です','她/tā 更/gèng 漂亮/piàoliang 。=彼女|の|ほうが|もっと|きれい|です'],f:['比','很','更'],d:['是','太','在','有']}}
 ];
+/* 文法ドリル用の追加例文（ノートには載せない） */
+const DRILL=[
+['你/nǐ 冷/lěng 吗/ma ？=あなた|は|寒い|ですか','我/wǒ 很/hěn 累/lèi 。=私|は|疲れて|います','你/nǐ 高兴/gāoxìng 吗/ma ？=あなた|は|うれしい|ですか','我/wǒ 很/hěn 高兴/gāoxìng 。=私|は|うれしい|です','他/tā 好/hǎo 吗/ma ？=彼|は|元気|ですか','谢谢/xièxie 你/nǐ 。=ありがとう|ございます'],
+['我/wǒ 不/bú 是/shì 老师/lǎoshī 。=私|は|先生|では|ありません','他/tā 是/shì 我/wǒ 朋友/péngyou 。=彼|は|私|の|友達|です','她/tā 是/shì 学生/xuésheng 吗/ma ？=彼女|は|学生|ですか','你们/nǐmen 是/shì 老师/lǎoshī 吗/ma ？=あなたたち|は|先生|ですか','我们/wǒmen 不/bú 是/shì 学生/xuésheng 。=私たち|は|学生|では|ありません','他/tā 不/bú 是/shì 我/wǒ 朋友/péngyou 。=彼|は|私|の|友達|では|ありません'],
+['她/tā 叫/jiào 什么/shénme 名字/míngzi ？=彼女|の|名前|は|何|ですか','他/tā 是/shì 中国人/Zhōngguórén 。=彼|は|中国人|です','我/wǒ 不/bú 是/shì 中国人/Zhōngguórén 。=私|は|中国人|では|ありません','老师/lǎoshī 是/shì 哪/nǎ 国/guó 人/rén ？=先生|は|どこ|の|国|の|人|ですか','他/tā 叫/jiào 什么/shénme ？=彼|は|何|という|名前|ですか','我/wǒ 朋友/péngyou 是/shì 日本人/Rìběnrén 。=私|の|友達|は|日本人|です'],
+['他/tā 几/jǐ 岁/suì ？=彼|は|何|歳|ですか','我/wǒ 十八/shíbā 岁/suì 。=私|は|18|歳|です','老师/lǎoshī 五十/wǔshí 岁/suì 。=先生|は|50|歳|です','你/nǐ 朋友/péngyou 几/jǐ 岁/suì ？=あなた|の|友達|は|何|歳|ですか','她/tā 九/jiǔ 岁/suì 。=彼女|は|9|歳|です','他/tā 二十七/èrshíqī 岁/suì 。=彼|は|27|歳|です'],
+['我/wǒ 有/yǒu 两/liǎng 个/ge 姐姐/jiějie 。=私|には|姉|が|2人|います','他/tā 没有/méiyǒu 哥哥/gēge 。=彼|には|兄|が|いません','你/nǐ 有/yǒu 弟弟/dìdi 吗/ma ？=弟|は|いますか','我/wǒ 有/yǒu 三/sān 个/ge 朋友/péngyou 。=私|には|友達|が|3人|います','她/tā 有/yǒu 一/yí 个/ge 妹妹/mèimei 。=彼女|には|妹|が|1人|います','我/wǒ 没有/méiyǒu 姐姐/jiějie 。=私|には|姉|が|いません'],
+['我/wǒ 想/xiǎng 吃/chī 米饭/mǐfàn 。=私|は|ご飯|が|食べたい|です','你/nǐ 喜欢/xǐhuan 喝/hē 茶/chá 吗/ma ？=あなた|は|お茶|を|飲む|のが|好き|ですか','我/wǒ 不/bù 想/xiǎng 喝/hē 咖啡/kāfēi 。=私|は|コーヒー|を|飲みたく|ありません','她/tā 喜欢/xǐhuan 吃/chī 什么/shénme ？=彼女|は|何|を|食べる|のが|好き|ですか','你/nǐ 想/xiǎng 喝/hē 什么/shénme ？=何|が|飲みたい|ですか','我/wǒ 喜欢/xǐhuan 喝/hē 水/shuǐ 。=私|は|水|を|飲む|のが|好き|です'],
+['爸爸/bàba 在/zài 哪儿/nǎr ？=父|は|どこ|に|いますか','老师/lǎoshī 在/zài 学校/xuéxiào 。=先生|は|学校|に|います','我/wǒ 在/zài 这儿/zhèr 。=私|は|ここ|に|います','你/nǐ 去/qù 哪儿/nǎr ？=あなた|は|どこ|へ|行きますか','我们/wǒmen 去/qù 学校/xuéxiào 。=私たち|は|学校|へ|行きます','商店/shāngdiàn 在/zài 那儿/nàr 。=お店|は|あそこ|に|あります'],
+['我/wǒ 今天/jīntiān 去/qù 商店/shāngdiàn 。=私|は|今日|お店|に|行きます','现在/xiànzài 九/jiǔ 点/diǎn 。=今|9時|です','昨天/zuótiān 他/tā 去/qù 了/le 学校/xuéxiào 。=昨日|彼|は|学校|に|行きました','我/wǒ 喝/hē 了/le 咖啡/kāfēi 。=私|は|コーヒー|を|飲みました','明天/míngtiān 你/nǐ 去/qù 哪儿/nǎr ？=明日|あなた|は|どこ|へ|行きますか','上午/shàngwǔ 十/shí 点/diǎn 。=午前|10時|です'],
+['那个/nàge 多少/duōshao 钱/qián ？=あれ|は|いくら|ですか','二十/èrshí 块/kuài 钱/qián 。=20元|です','太/tài 便宜/piányi 了/le ！=安|すぎます','这个/zhège 太/tài 贵/guì 了/le 。=これ|は|高|すぎます','我/wǒ 买/mǎi 了/le 这个/zhège 。=私|は|これ|を|買いました','茶/chá 多少/duōshao 钱/qián ？=お茶|は|いくら|ですか'],
+['那个/nàge 很/hěn 小/xiǎo 。=あれ|は|小さい|です','茶/chá 比/bǐ 咖啡/kāfēi 便宜/piányi 。=お茶|は|コーヒー|より|安い|です','今天/jīntiān 比/bǐ 昨天/zuótiān 冷/lěng 。=今日|は|昨日|より|寒い|です','米饭/mǐfàn 很/hěn 好吃/hǎochī 。=ご飯|は|おいしい|です','明天/míngtiān 更/gèng 热/rè 。=明日|は|もっと|暑い|です','他/tā 比/bǐ 我/wǒ 大/dà 。=彼|は|私|より|年上|です']
+];
 const PAL=[{c:'#ffbfd2',d:'#ec97b3'},{c:'#a9e8d6',d:'#74c9b2'},{c:'#d3c7ff',d:'#a998ea'},{c:'#ffd6a8',d:'#eab276'}];
 const parseS=str=>{const[a,jt]=str.split('=');const toks=a.trim().split(/\s+/).map(t=>{const[h,p]=t.split('/');return{h,p:p||''}});const w=toks.filter(t=>t.p);const end=toks.filter(t=>!t.p).map(t=>t.h).join('');const jtt=jt.split('|');return{w,end,jt:jtt,j:jtt.join('')+(end==='？'?'？':end==='！'?'！':'。'),zh:w.map(t=>t.h).join('')+end,py:w.map(t=>t.p).join(' ')}};
-const U=RAW.map((u,ui)=>({id:ui,t:u.t,...PAL[ui%4],words:u.w.split(';').map(x=>{const[h,p,j]=x.split('/');return{h,p,j,u:ui}}),g:{...u.g,s:u.g.s.map(parseS)}}));
+const U=RAW.map((u,ui)=>({id:ui,t:u.t,...PAL[ui%4],words:u.w.split(';').map(x=>{const[h,p,j]=x.split('/');return{h,p,j,u:ui}}),g:{...u.g,s:u.g.s.map(parseS),x:(DRILL[ui]||[]).map(parseS)}}));
 const LESSONS=[];
 U.forEach(u=>{const h=Math.ceil(u.words.length/2);LESSONS.push({id:u.id+'-0',u:u.id,name:'単語 1',words:u.words.slice(0,h)},{id:u.id+'-1',u:u.id,name:'単語 2',words:u.words.slice(h),prev:u.words.slice(0,h)},{id:u.id+'-2',u:u.id,name:'文法',g:true})});
 const ALLW=U.flatMap(u=>u.words);
@@ -319,7 +333,7 @@ async function push(){if(!DBREF)return;if(busy){again=true;return}busy=true;try{
 const curStreak=()=>(S.last===todayStr()||S.last===todayStr(-1))?S.streak:0;
 
 /* ===== 音声：録音ファイル → 端末の中国語音声 → Claudeの音声 ===== */
-const AUD={"你好":0,"早上好":1,"谢谢":2,"不客气":3,"对不起":4,"没关系":5,"再见":6,"请":7,"你":8,"好":9,"吗":10,"你好吗？":11,"我":12,"很":13,"我很好。":14,"忙":15,"你忙吗？":16,"我很忙。":17,"累":18,"你累吗？":19,"他":20,"她":21,"我们":22,"老师":23,"学生":24,"朋友":25,"是":26,"我是学生。":27,"他是老师。":28,"不":29,"她不是老师。":30,"我们是朋友。":31,"你是学生吗？":32,"叫":33,"什么":34,"名字":35,"日本人":36,"中国人":37,"哪":38,"国":39,"高兴":40,"你叫什么名字？":41,"田中":42,"我叫田中。":43,"人":44,"你是哪国人？":45,"我是日本人。":46,"认识":47,"认识你很高兴。":48,"一":49,"二":50,"三":51,"四":52,"五":53,"六":54,"七":55,"八":56,"九":57,"十":58,"几":59,"岁":60,"你几岁？":61,"二十":62,"我二十岁。":63,"三十五":64,"他三十五岁。":65,"妹妹":66,"我妹妹八岁。":67,"爸爸":68,"妈妈":69,"哥哥":70,"姐姐":71,"弟弟":72,"有":73,"没有":74,"个":75,"两":76,"我有一个哥哥。":77,"她没有妹妹。":78,"你有姐姐吗？":79,"我有两个弟弟。":80,"吃":81,"喝":82,"米饭":83,"面条":84,"茶":85,"水":86,"咖啡":87,"想":88,"喜欢":89,"我想喝茶。":90,"你想吃什么？":91,"我喜欢吃面条。":92,"他不喜欢喝咖啡。":93,"在":94,"哪儿":95,"这儿":96,"那儿":97,"学校":98,"家":99,"商店":100,"去":101,"你在哪儿？":102,"我在学校。":103,"妈妈在家。":104,"我去商店。":105,"他去哪儿？":106,"今天":107,"明天":108,"昨天":109,"现在":110,"点":111,"上午":112,"星期":113,"了":114,"我明天去学校。":115,"现在几点？":116,"现在三点。":117,"昨天我吃了面条。":118,"他今天不去。":119,"买":120,"钱":121,"多少":122,"块":123,"贵":124,"便宜":125,"这个":126,"那个":127,"这个多少钱？":128,"十块钱。":129,"太":130,"太贵了！":131,"我想买那个。":132,"这个很便宜。":133,"大":134,"小":135,"好吃":136,"漂亮":137,"热":138,"冷":139,"比":140,"更":141,"今天很热。":142,"这个比那个大。":143,"面条很好吃。":144,"北京":145,"东京":146,"北京比东京冷。":147,"她更漂亮。":148};
+const AUD={"你好":0,"早上好":1,"谢谢":2,"不客气":3,"对不起":4,"没关系":5,"再见":6,"请":7,"你":8,"好":9,"吗":10,"你好吗？":11,"我":12,"很":13,"我很好。":14,"忙":15,"你忙吗？":16,"我很忙。":17,"累":18,"你累吗？":19,"他":20,"她":21,"我们":22,"老师":23,"学生":24,"朋友":25,"是":26,"我是学生。":27,"他是老师。":28,"不":29,"她不是老师。":30,"我们是朋友。":31,"你是学生吗？":32,"叫":33,"什么":34,"名字":35,"日本人":36,"中国人":37,"哪":38,"国":39,"高兴":40,"你叫什么名字？":41,"田中":42,"我叫田中。":43,"人":44,"你是哪国人？":45,"我是日本人。":46,"认识":47,"认识你很高兴。":48,"一":49,"二":50,"三":51,"四":52,"五":53,"六":54,"七":55,"八":56,"九":57,"十":58,"几":59,"岁":60,"你几岁？":61,"二十":62,"我二十岁。":63,"三十五":64,"他三十五岁。":65,"妹妹":66,"我妹妹八岁。":67,"爸爸":68,"妈妈":69,"哥哥":70,"姐姐":71,"弟弟":72,"有":73,"没有":74,"个":75,"两":76,"我有一个哥哥。":77,"她没有妹妹。":78,"你有姐姐吗？":79,"我有两个弟弟。":80,"吃":81,"喝":82,"米饭":83,"面条":84,"茶":85,"水":86,"咖啡":87,"想":88,"喜欢":89,"我想喝茶。":90,"你想吃什么？":91,"我喜欢吃面条。":92,"他不喜欢喝咖啡。":93,"在":94,"哪儿":95,"这儿":96,"那儿":97,"学校":98,"家":99,"商店":100,"去":101,"你在哪儿？":102,"我在学校。":103,"妈妈在家。":104,"我去商店。":105,"他去哪儿？":106,"今天":107,"明天":108,"昨天":109,"现在":110,"点":111,"上午":112,"星期":113,"了":114,"我明天去学校。":115,"现在几点？":116,"现在三点。":117,"昨天我吃了面条。":118,"他今天不去。":119,"买":120,"钱":121,"多少":122,"块":123,"贵":124,"便宜":125,"这个":126,"那个":127,"这个多少钱？":128,"十块钱。":129,"太":130,"太贵了！":131,"我想买那个。":132,"这个很便宜。":133,"大":134,"小":135,"好吃":136,"漂亮":137,"热":138,"冷":139,"比":140,"更":141,"今天很热。":142,"这个比那个大。":143,"面条很好吃。":144,"北京":145,"东京":146,"北京比东京冷。":147,"她更漂亮。":148,"你冷吗？":149,"我很累。":150,"你高兴吗？":151,"我很高兴。":152,"他好吗？":153,"谢谢你。":154,"我不是老师。":155,"他是我朋友。":156,"她是学生吗？":157,"你们是老师吗？":158,"我们不是学生。":159,"他不是我朋友。":160,"她叫什么名字？":161,"他是中国人。":162,"我不是中国人。":163,"老师是哪国人？":164,"他叫什么？":165,"我朋友是日本人。":166,"他几岁？":167,"我十八岁。":168,"老师五十岁。":169,"你朋友几岁？":170,"她九岁。":171,"他二十七岁。":172,"我有两个姐姐。":173,"他没有哥哥。":174,"你有弟弟吗？":175,"我有三个朋友。":176,"她有一个妹妹。":177,"我没有姐姐。":178,"我想吃米饭。":179,"你喜欢喝茶吗？":180,"我不想喝咖啡。":181,"她喜欢吃什么？":182,"你想喝什么？":183,"我喜欢喝水。":184,"爸爸在哪儿？":185,"老师在学校。":186,"我在这儿。":187,"你去哪儿？":188,"我们去学校。":189,"商店在那儿。":190,"我今天去商店。":191,"现在九点。":192,"昨天他去了学校。":193,"我喝了咖啡。":194,"明天你去哪儿？":195,"上午十点。":196,"那个多少钱？":197,"二十块钱。":198,"太便宜了！":199,"这个太贵了。":200,"我买了这个。":201,"茶多少钱？":202,"那个很小。":203,"茶比咖啡便宜。":204,"今天比昨天冷。":205,"米饭很好吃。":206,"明天更热。":207,"他比我大。":208};
 const NATIVE=new Set(["想", "明天", "五", "漂亮", "什么", "两", "吗", "没关系", "妈妈", "商店", "这个", "一", "了", "妹妹", "今天", "哥哥", "二", "我", "她", "咖啡", "三", "现在", "小", "学生", "他", "对不起", "去", "不", "朋友", "点", "贵", "吃", "太", "上午", "姐姐", "个", "九", "我们", "家", "六", "在", "七", "多少", "更", "岁", "谢谢", "人", "买", "喜欢", "很", "爸爸", "大", "好吃", "冷", "老师", "茶", "八", "喝", "十", "有", "那个", "星期", "好", "你", "块", "四", "学校", "水", "高兴", "名字", "几", "米饭", "哪", "国", "叫", "钱", "便宜", "忙", "再见", "是", "弟弟", "比", "热", "没有", "请", "认识", "累"]);
 let aud=null,zhVoice=null,hqVoice=false,TTS=null;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^(zh[-_](CN|Hans)|cmn)/i.test(v.lang)||(/^zh$/i.test(v.lang)));const rank=v=>(/natural|neural|online/i.test(v.name)?0:/xiaoxiao|xiaoyi|yunxi|google|普通话/i.test(v.name)?1:/tingting|lili|yu-shu|huihui|yaoyao/i.test(v.name)?2:3)+(v.localService===false?-0.5:0);zhVoice=vs.sort((a,b)=>rank(a)-rank(b))[0]||null;hqVoice=!!(zhVoice&&/natural|neural|online|premium|enhanced|xiaoxiao|xiaoyi|yunxi|yunyang/i.test(zhVoice.name))}catch(e){}};
@@ -442,7 +456,15 @@ function vFlash(){
  <div class="row" style="margin-bottom:12px">${sayBtn(w.h).replace('class="say"','class="btn g" style="flex:0 0 64px;display:grid;place-items:center"')}<button class="btn g" data-a="fcno">まだ</button><button class="btn m" data-a="fcok">覚えた</button></div><button class="btn g w" data-a="fcend">やめる</button></section>`;
 }
 function vGrammar(){
- return `<section class="sec"><h2>文法ノート</h2><p>各ユニットの文法ポイントと例文。例文は音声つきです。</p>${U.map(u=>`<div class="gcard" id="g${u.id}" style="--c:${u.c}"><div class="u">ユニット${u.id+1}・${esc(u.t)}</div><h3>${esc(u.g.t)}</h3><ul>${u.g.n.map(n=>`<li>${n}</li>`).join('')}</ul>${u.g.s.map(s=>`<div class="ex"><div><span class="zh">${esc(s.zh)}</span><small>${esc(s.py)}</small><small>${esc(s.j)}</small></div>${sayBtn(s.zh)}</div>`).join('')}</div>`).join('')}</section>`;
+ const seg=`<div class="chips" role="tablist">${[['drill','問題'],['note','ノート']].map(([k,l])=>`<button class="chip" data-a="gseg" data-k="${k}" aria-pressed="${(WF.g||'drill')===k}">${l}</button>`).join('')}</div>`;
+ if((WF.g||'drill')==='drill'){
+  const done=gramDone(),gd=S.gd||{};
+  return `<section class="sec"><h2>文法ドリル</h2><p>習った文法を、文の並べかえ・穴うめ・聞き取り・訳の問題で練習します。レッスンにない新しい文も出てきます。</p>${seg}
+  <div class="panel" style="margin-bottom:14px"><div class="hello">${PAO('#d3c7ff',done.length?'happy':'')}<div class="b">${done.length?`文法 ${done.length} 個を習ったよ。まとめて練習しよう！`:'ホームで最初の「文法」レッスンを終えると練習できるよ。'}</div></div>
+  <button class="btn" style="width:100%" data-a="drill" data-u="all" ${done.length?'':'disabled'}>ミックス練習（10問）</button></div>
+  ${U.map(u=>{const ok=S.done[u.id+'-2'],b=gd[u.id];return `<div class="gcard drow" style="--c:${u.c}"><div style="flex:1;min-width:0"><div class="u">ユニット${u.id+1}・${esc(u.t)}</div><h3>${esc(u.g.t)}</h3><div class="note">${ok?(b!=null?`ベスト ${b}%`:'まだ練習していません'):'ホームでこのユニットの文法レッスンを終えると開きます'}</div></div>${ok?`<button class="btn g" data-a="drill" data-u="${u.id}">練習</button>`:`<span class="lockic" aria-label="ロック中">🔒</span>`}</div>`}).join('')}</section>`;
+ }
+ return `<section class="sec"><h2>文法ノート</h2><p>各ユニットの文法ポイントと例文。例文は音声つきです。</p>${seg}${U.map(u=>`<div class="gcard" id="g${u.id}" style="--c:${u.c}"><div class="u">ユニット${u.id+1}・${esc(u.t)}</div><h3>${esc(u.g.t)}</h3><ul>${u.g.n.map(n=>`<li>${n}</li>`).join('')}</ul>${u.g.s.map(s=>`<div class="ex"><div><span class="zh">${esc(s.zh)}</span><small>${esc(s.py)}</small><small>${esc(s.j)}</small></div>${sayBtn(s.zh)}</div>`).join('')}</div>`).join('')}</section>`;
 }
 function vReview(){
  const lw=learnedWords(),weak=ALLW.filter(w=>S.weak[w.h]>0).sort((a,b)=>S.weak[b.h]-S.weak[a.h]).slice(0,12);
@@ -493,11 +515,11 @@ function vocabQs(L){
  return q;
 }
 function mkSent(s,kind,u){
- const g=U[u].g;
+ const g=U[u].g,pool=[...g.s,...g.x];
  if(kind==='blank'){const idx=s.w.map((t,i)=>g.f.includes(t.h)?i:-1).filter(i=>i>=0);if(!idx.length)kind='order';else{const i=rnd(idx),a=s.w[i].h;const ds=shuffle([...g.f,...g.d].filter(x=>x!==a&&!s.w.some(t=>t.h===x))).slice(0,3);return{k:'blank',s,i,opts:shuffle([a,...ds]),ans:a}}}
  if(kind==='order'){const inS=new Set(s.w.map(t=>t.h));const ex=shuffle([...U[u].words.map(w=>w.h),...g.d].filter(h=>!inS.has(h)&&h.length<=2)).slice(0,2);return{k:'order',s,tiles:shuffle([...s.w.map(t=>({h:t.h,p:t.p})),...ex.map(h=>({h,p:(WMAP[h]||{}).p||''}))]).map((t,i)=>({...t,i}))}}
- if(kind==='zj'){const inS=new Set(s.jt);const ex=shuffle([...new Set(g.s.flatMap(x=>x.jt))].filter(t=>!inS.has(t))).slice(0,3);return{k:'zj',s,tiles:shuffle([...s.jt,...ex]).map((h,i)=>({h,i}))}}
- const oth=shuffle(g.s.filter(x=>x!==s));
+ if(kind==='zj'){const inS=new Set(s.jt);const ex=shuffle([...new Set(pool.flatMap(x=>x.jt))].filter(t=>!inS.has(t))).slice(0,3);return{k:'zj',s,tiles:shuffle([...s.jt,...ex]).map((h,i)=>({h,i}))}}
+ const oth=shuffle(pool.filter(x=>x.zh!==s.zh));
  if(kind==='l')return{k:'mcs',kind,s,opts:shuffle([s,...oth.slice(0,2)]),ans:s};
  let opts=[s,...oth.slice(0,1)];
  if(s.w.length>2){const w=[...s.w],i=Math.floor(Math.random()*(w.length-1));[w[i],w[i+1]]=[w[i+1],w[i]];const z=w.map(t=>t.h).join('')+s.end;if(z!==s.zh)opts.push({zh:z,py:w.map(t=>t.p).join(' '),j:s.j,fake:1})}
@@ -510,6 +532,14 @@ function gramQs(u){
  q.push(mkSent(ss[0],'order',u.id),mkSent(ss[1],'blank',u.id),mkSent(ss[2]||ss[0],'zj',u.id));
  return q;
 }
+function drillQs(us){
+ const types=shuffle(['zj','order','blank','l','trans']);
+ const best=u=>(S.gd&&S.gd[u])||0;
+ let items=us.flatMap(u=>[...U[u].g.s,...U[u].g.x].map(s=>({s,u,w:1+(100-best(u))/50})));
+ const pick=[];while(pick.length<10&&items.length){let r=Math.random()*items.reduce((a,x)=>a+x.w,0),i=0;for(;i<items.length;i++){r-=items[i].w;if(r<=0)break}pick.push(items.splice(Math.min(i,items.length-1),1)[0])}
+ return pick.map((x,i)=>mkSent(x.s,types[i%5],x.u));
+}
+const gramDone=()=>U.filter(u=>S.done[u.id+'-2']).map(u=>u.id);
 function reviewQs(){
  const lw=learnedWords(),wt=w=>1+(S.weak[w.h]||0)*3,ch=[],bag=[...lw];
  while(ch.length<Math.min(7,lw.length)){let r=Math.random()*bag.reduce((a,w)=>a+wt(w),0),i=0;for(;i<bag.length;i++){r-=wt(bag[i]);if(r<=0)break}ch.push(bag.splice(Math.min(i,bag.length-1),1)[0])}
@@ -588,12 +618,13 @@ function primary(){
 }
 function finish(){
  R.phase='fin';pbar.style.width='100%';combo.textContent='';sfx('fin');setTimeout(()=>confetti(70),150);
- const acc=R.graded?R.ok/R.graded:1,xp=(R.review?8:10)+(acc===1?5:0),t=todayStr();
+ const acc=R.graded?R.ok/R.graded:1,xp=(R.drill!=null?8:R.review?8:10)+(acc===1?5:0),t=todayStr();
  if(S.last!==t){S.streak=S.last===todayStr(-1)?S.streak+1:1;S.last=t}
  S.xp+=xp;S.days[t]=(S.days[t]||0)+xp;
+ if(R.drill!=null){S.gd=S.gd||{};S.gd[R.drill]=Math.max(S.gd[R.drill]||0,Math.round(acc*100))}
  if(R.L){const p=S.done[R.L.id];S.done[R.L.id]={best:Math.max(p?p.best:0,Math.round(acc*100))}}
  save();
- qa.innerHTML=`<div class="fin"><div class="pao">${PAO(R.sc,'happy')}</div><h2>${R.review?'復習おわり！':'レッスンクリア！'}</h2><p>${acc===1?'全問正解！パーフェクトです。':acc>=.8?'よくできました！':'間違えたところは復習で出てきます。'}</p><div class="tiles"><div style="border-color:#ffd6a8"><span style="background:#ffd6a8">獲得XP</span><b data-count="${xp}">+0</b></div><div style="border-color:#a9e8d6"><span style="background:#a9e8d6">正解率</span><b>${Math.round(acc*100)}%</b></div><div style="border-color:#ffbfd2"><span style="background:#ffbfd2">連続日数</span><b>${S.streak}</b></div></div></div>`;
+ qa.innerHTML=`<div class="fin"><div class="pao">${PAO(R.sc,'happy')}</div><h2>${R.drill!=null?'文法ドリルおわり！':R.review?'復習おわり！':'レッスンクリア！'}</h2><p>${acc===1?'全問正解！パーフェクトです。':acc>=.8?'よくできました！':'間違えたところは復習で出てきます。'}</p><div class="tiles"><div style="border-color:#ffd6a8"><span style="background:#ffd6a8">獲得XP</span><b data-count="${xp}">+0</b></div><div style="border-color:#a9e8d6"><span style="background:#a9e8d6">正解率</span><b>${Math.round(acc*100)}%</b></div><div style="border-color:#ffbfd2"><span style="background:#ffbfd2">連続日数</span><b>${S.streak}</b></div></div></div>`;
  const cel=qa.querySelector('[data-count]');if(cel){const n=+cel.dataset.count,t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/700);cel.textContent='+'+Math.round(n*k);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
  setFoot('next','','つづける');
 }
@@ -706,7 +737,9 @@ document.addEventListener('click',e=>{
  else if(a==='locked')ask('前のレッスンを終えると開くよ！','OK',null,'');
  else if(a==='chest'){const u=+b.dataset.u;if(S.chest[u])ask('この宝箱はもう開けたよ。','OK',null,'');else if(!unitDone(u))ask('このユニットのレッスンを全部終えると開けられるよ。','OK',null,'');else{S.chest[u]=1;S.xp+=10;const t=todayStr();S.days[t]=(S.days[t]||0)+10;save();render();sfx('chest');confetti(50);ask('宝箱を開けた！ +10 XP','やったね',null,'','happy')}}
  else if(a==='review')begin(null,reviewQs(),true);
- else if(a==='note'){cur='grammar';render();const el=document.getElementById('g'+b.dataset.u);if(el)el.scrollIntoView()}
+ else if(a==='gseg'){WF.g=b.dataset.k;render()}
+ else if(a==='drill'){const v=b.dataset.u,us=v==='all'?gramDone():[+v];if(!us.length)return;begin(null,drillQs(us),true);R.drill=v==='all'?'mix':+v;R.sc=v==='all'?'#d3c7ff':U[+v].c}
+ else if(a==='note'){WF.g='note';cur='grammar';render();const el=document.getElementById('g'+b.dataset.u);if(el)el.scrollIntoView()}
  else if(a==='say')speak(b.dataset.t,!!b.dataset.slow);
  else if(a==='tok'){const h=b.dataset.h,w=WMAP[h];speak(h);const bb=b.closest('.bb');if(!bb)return;bb.querySelectorAll('.pop').forEach(x=>x.remove());if(w&&!R){const p=document.createElement('span');p.className='pop';p.textContent=w.p+'　'+w.j;bb.appendChild(p);clearTimeout(popT);popT=setTimeout(()=>p.remove(),2200)}}
  else if(a==='info'){const k=b.dataset.k,td=S.days[todayStr()]||0;ask(k==='streak'?`連続学習 ${curStreak()} 日。${S.last===todayStr()?'今日も学習済み！':'今日1レッスンで記録がのびるよ。'}`:k==='xp'?`これまでに ${S.xp} XP 獲得したよ。`:`今日の目標 ${td}/${GOAL} XP。${td>=GOAL?'達成！':'あと '+(GOAL-td)+' XP。'}`,'OK',null,'',k==='streak'&&S.last===todayStr()?'happy':'')}
