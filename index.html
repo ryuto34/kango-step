@@ -98,6 +98,34 @@ h1,h2,h3{line-height:1.15;margin:0}
 .say svg{width:22px;height:22px}
 .uh{margin:20px 0 8px;font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px}
 .uh i{width:14px;height:14px;border-radius:5px;background:var(--c)}
+.gtop{display:flex;gap:16px;align-items:center;margin-bottom:12px}.gm{width:120px;flex:none}.gm svg{width:100%}.gi{flex:1;display:grid;gap:10px}
+.gp{display:flex;align-items:baseline;gap:6px;font-weight:800}.gp span{font-size:13px;color:var(--mut)}.gp b{font-size:30px}.gi .btn small{display:block;font-size:12px;font-weight:700;opacity:.8}
+.rates{background:var(--card);border-radius:16px;padding:10px 16px;margin-bottom:14px;line-height:2}.rates summary{font-weight:800;cursor:pointer}
+.ch3{font-size:19px;margin:18px 0 6px}.rh{margin:12px 0 8px}
+.rb{display:inline-block;background:var(--rc);color:#4a2a3d;border:2px solid var(--rd);border-radius:999px;padding:1px 12px;font-size:13px;font-weight:800}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.cc{position:relative;background:var(--card);border:3px solid var(--rc);border-radius:18px;padding:6px 4px 8px;text-align:center;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
+.cc svg{width:100%;max-width:90px;aspect-ratio:1}.cc .zh{font-size:15px;font-weight:700}.cc span{font-size:13px;font-weight:700;color:var(--mut)}
+.cc.lock{border-style:dashed;opacity:.85}.sil{filter:brightness(0);opacity:.13}.cc .q{width:100%;max-width:90px;aspect-ratio:1;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--rd)}
+.cn{position:absolute;top:4px;right:6px;font-style:normal;font-size:12px;font-weight:800;background:var(--rc);border-radius:999px;padding:0 7px}
+.cdet{text-align:center}.cdet .big,.rv .big{width:170px;margin:4px auto}.cdet .big svg,.rv .big svg{width:100%}.py{color:var(--mut);font-weight:700}
+.gx{position:fixed;inset:0;z-index:90;background:rgba(40,30,45,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;outline:0}
+.cap{width:150px;height:150px;position:relative;cursor:pointer;animation:wob .5s ease-in-out infinite alternate}
+.cap .ct,.cap .cb{position:absolute;left:0;width:150px;height:75px;border:4px solid var(--rd)}
+.cap .ct{top:0;border-radius:75px 75px 0 0;background:radial-gradient(circle at 30% 30%,#fff 0 10%,transparent 11%),var(--rc);border-bottom-width:2px}.cap .cb{bottom:0;border-radius:0 0 75px 75px;background:#fff;border-top-width:2px}
+.gtap{color:#fff;font-weight:800;margin-top:14px;text-align:center}
+@keyframes wob{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.rv{position:relative;background:var(--card);border-radius:24px;padding:20px;width:min(360px,100%);text-align:center;border:4px solid var(--rc);animation:rvin .45s cubic-bezier(.2,1.6,.4,1);overflow:hidden}
+.rv>*{position:relative}.rv .nw{display:inline-block;margin-left:6px;background:#ffe38f;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800;color:#5a4200}
+.ray{position:absolute!important;inset:-50%;background:repeating-conic-gradient(from 0deg,var(--rc) 0 12deg,transparent 12deg 24deg);opacity:.35;animation:spin 8s linear infinite}
+.rS{background:linear-gradient(135deg,#ffe3ec,#fff3d6,#e4f9f2,#ece7ff)}
+@keyframes rvin{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}@keyframes spin{to{transform:rotate(360deg)}}
+.rv.ten{width:min(440px,100%);border-color:#d3c7ff}.tg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tc{position:relative;background:var(--rc);border-radius:12px;padding:4px 2px;animation:rvin .4s both cubic-bezier(.2,1.6,.4,1)}.tc svg{width:100%;aspect-ratio:1}.tc .zh{font-size:11px;font-weight:700;display:block;white-space:nowrap;overflow:hidden}
+.tc .nw{position:absolute;top:-4px;left:-2px;background:#ffe38f;border-radius:999px;padding:0 5px;font-size:9px;font-weight:800;color:#5a4200}
+.tc.rE,.tc.rL,.tc.rS{box-shadow:0 0 0 2px var(--rd),0 0 14px var(--rc)}
+@media(prefers-reduced-motion:reduce){.cap,.ray,.rv,.tc{animation:none}}
+@media(max-width:420px){.gtop{flex-direction:column}.gm{width:110px}.gi{width:100%}}
 .gcard{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:14px;border-top:8px solid var(--c)}
 .gcard h3{font-size:20px;font-weight:800;margin:2px 0 6px}
 .drow{display:flex;align-items:center;gap:12px}.drow .btn{padding:10px 18px;min-height:44px}.lockic{font-size:22px;opacity:.6}.btn[disabled]{opacity:.45;box-shadow:none}
@@ -333,8 +361,8 @@ async function push(){if(!DBREF)return;if(busy){again=true;return}busy=true;try{
 const curStreak=()=>(S.last===todayStr()||S.last===todayStr(-1))?S.streak:0;
 
 /* ===== 音声：録音ファイル → 端末の中国語音声 → Claudeの音声 ===== */
-const AUD={"你好":0,"早上好":1,"谢谢":2,"不客气":3,"对不起":4,"没关系":5,"再见":6,"请":7,"你":8,"好":9,"吗":10,"你好吗？":11,"我":12,"很":13,"我很好。":14,"忙":15,"你忙吗？":16,"我很忙。":17,"累":18,"你累吗？":19,"他":20,"她":21,"我们":22,"老师":23,"学生":24,"朋友":25,"是":26,"我是学生。":27,"他是老师。":28,"不":29,"她不是老师。":30,"我们是朋友。":31,"你是学生吗？":32,"叫":33,"什么":34,"名字":35,"日本人":36,"中国人":37,"哪":38,"国":39,"高兴":40,"你叫什么名字？":41,"田中":42,"我叫田中。":43,"人":44,"你是哪国人？":45,"我是日本人。":46,"认识":47,"认识你很高兴。":48,"一":49,"二":50,"三":51,"四":52,"五":53,"六":54,"七":55,"八":56,"九":57,"十":58,"几":59,"岁":60,"你几岁？":61,"二十":62,"我二十岁。":63,"三十五":64,"他三十五岁。":65,"妹妹":66,"我妹妹八岁。":67,"爸爸":68,"妈妈":69,"哥哥":70,"姐姐":71,"弟弟":72,"有":73,"没有":74,"个":75,"两":76,"我有一个哥哥。":77,"她没有妹妹。":78,"你有姐姐吗？":79,"我有两个弟弟。":80,"吃":81,"喝":82,"米饭":83,"面条":84,"茶":85,"水":86,"咖啡":87,"想":88,"喜欢":89,"我想喝茶。":90,"你想吃什么？":91,"我喜欢吃面条。":92,"他不喜欢喝咖啡。":93,"在":94,"哪儿":95,"这儿":96,"那儿":97,"学校":98,"家":99,"商店":100,"去":101,"你在哪儿？":102,"我在学校。":103,"妈妈在家。":104,"我去商店。":105,"他去哪儿？":106,"今天":107,"明天":108,"昨天":109,"现在":110,"点":111,"上午":112,"星期":113,"了":114,"我明天去学校。":115,"现在几点？":116,"现在三点。":117,"昨天我吃了面条。":118,"他今天不去。":119,"买":120,"钱":121,"多少":122,"块":123,"贵":124,"便宜":125,"这个":126,"那个":127,"这个多少钱？":128,"十块钱。":129,"太":130,"太贵了！":131,"我想买那个。":132,"这个很便宜。":133,"大":134,"小":135,"好吃":136,"漂亮":137,"热":138,"冷":139,"比":140,"更":141,"今天很热。":142,"这个比那个大。":143,"面条很好吃。":144,"北京":145,"东京":146,"北京比东京冷。":147,"她更漂亮。":148,"你冷吗？":149,"我很累。":150,"你高兴吗？":151,"我很高兴。":152,"他好吗？":153,"谢谢你。":154,"我不是老师。":155,"他是我朋友。":156,"她是学生吗？":157,"你们是老师吗？":158,"我们不是学生。":159,"他不是我朋友。":160,"她叫什么名字？":161,"他是中国人。":162,"我不是中国人。":163,"老师是哪国人？":164,"他叫什么？":165,"我朋友是日本人。":166,"他几岁？":167,"我十八岁。":168,"老师五十岁。":169,"你朋友几岁？":170,"她九岁。":171,"他二十七岁。":172,"我有两个姐姐。":173,"他没有哥哥。":174,"你有弟弟吗？":175,"我有三个朋友。":176,"她有一个妹妹。":177,"我没有姐姐。":178,"我想吃米饭。":179,"你喜欢喝茶吗？":180,"我不想喝咖啡。":181,"她喜欢吃什么？":182,"你想喝什么？":183,"我喜欢喝水。":184,"爸爸在哪儿？":185,"老师在学校。":186,"我在这儿。":187,"你去哪儿？":188,"我们去学校。":189,"商店在那儿。":190,"我今天去商店。":191,"现在九点。":192,"昨天他去了学校。":193,"我喝了咖啡。":194,"明天你去哪儿？":195,"上午十点。":196,"那个多少钱？":197,"二十块钱。":198,"太便宜了！":199,"这个太贵了。":200,"我买了这个。":201,"茶多少钱？":202,"那个很小。":203,"茶比咖啡便宜。":204,"今天比昨天冷。":205,"米饭很好吃。":206,"明天更热。":207,"他比我大。":208};
-const NATIVE=new Set(["想", "明天", "五", "漂亮", "什么", "两", "吗", "没关系", "妈妈", "商店", "这个", "一", "了", "妹妹", "今天", "哥哥", "二", "我", "她", "咖啡", "三", "现在", "小", "学生", "他", "对不起", "去", "不", "朋友", "点", "贵", "吃", "太", "上午", "姐姐", "个", "九", "我们", "家", "六", "在", "七", "多少", "更", "岁", "谢谢", "人", "买", "喜欢", "很", "爸爸", "大", "好吃", "冷", "老师", "茶", "八", "喝", "十", "有", "那个", "星期", "好", "你", "块", "四", "学校", "水", "高兴", "名字", "几", "米饭", "哪", "国", "叫", "钱", "便宜", "忙", "再见", "是", "弟弟", "比", "热", "没有", "请", "认识", "累"]);
+const AUD={"你好":0,"早上好":1,"谢谢":2,"不客气":3,"对不起":4,"没关系":5,"再见":6,"请":7,"你":8,"好":9,"吗":10,"你好吗？":11,"我":12,"很":13,"我很好。":14,"忙":15,"你忙吗？":16,"我很忙。":17,"累":18,"你累吗？":19,"他":20,"她":21,"我们":22,"老师":23,"学生":24,"朋友":25,"是":26,"我是学生。":27,"他是老师。":28,"不":29,"她不是老师。":30,"我们是朋友。":31,"你是学生吗？":32,"叫":33,"什么":34,"名字":35,"日本人":36,"中国人":37,"哪":38,"国":39,"高兴":40,"你叫什么名字？":41,"田中":42,"我叫田中。":43,"人":44,"你是哪国人？":45,"我是日本人。":46,"认识":47,"认识你很高兴。":48,"一":49,"二":50,"三":51,"四":52,"五":53,"六":54,"七":55,"八":56,"九":57,"十":58,"几":59,"岁":60,"你几岁？":61,"二十":62,"我二十岁。":63,"三十五":64,"他三十五岁。":65,"妹妹":66,"我妹妹八岁。":67,"爸爸":68,"妈妈":69,"哥哥":70,"姐姐":71,"弟弟":72,"有":73,"没有":74,"个":75,"两":76,"我有一个哥哥。":77,"她没有妹妹。":78,"你有姐姐吗？":79,"我有两个弟弟。":80,"吃":81,"喝":82,"米饭":83,"面条":84,"茶":85,"水":86,"咖啡":87,"想":88,"喜欢":89,"我想喝茶。":90,"你想吃什么？":91,"我喜欢吃面条。":92,"他不喜欢喝咖啡。":93,"在":94,"哪儿":95,"这儿":96,"那儿":97,"学校":98,"家":99,"商店":100,"去":101,"你在哪儿？":102,"我在学校。":103,"妈妈在家。":104,"我去商店。":105,"他去哪儿？":106,"今天":107,"明天":108,"昨天":109,"现在":110,"点":111,"上午":112,"星期":113,"了":114,"我明天去学校。":115,"现在几点？":116,"现在三点。":117,"昨天我吃了面条。":118,"他今天不去。":119,"买":120,"钱":121,"多少":122,"块":123,"贵":124,"便宜":125,"这个":126,"那个":127,"这个多少钱？":128,"十块钱。":129,"太":130,"太贵了！":131,"我想买那个。":132,"这个很便宜。":133,"大":134,"小":135,"好吃":136,"漂亮":137,"热":138,"冷":139,"比":140,"更":141,"今天很热。":142,"这个比那个大。":143,"面条很好吃。":144,"北京":145,"东京":146,"北京比东京冷。":147,"她更漂亮。":148,"你冷吗？":149,"我很累。":150,"你高兴吗？":151,"我很高兴。":152,"他好吗？":153,"谢谢你。":154,"我不是老师。":155,"他是我朋友。":156,"她是学生吗？":157,"你们是老师吗？":158,"我们不是学生。":159,"他不是我朋友。":160,"她叫什么名字？":161,"他是中国人。":162,"我不是中国人。":163,"老师是哪国人？":164,"他叫什么？":165,"我朋友是日本人。":166,"他几岁？":167,"我十八岁。":168,"老师五十岁。":169,"你朋友几岁？":170,"她九岁。":171,"他二十七岁。":172,"我有两个姐姐。":173,"他没有哥哥。":174,"你有弟弟吗？":175,"我有三个朋友。":176,"她有一个妹妹。":177,"我没有姐姐。":178,"我想吃米饭。":179,"你喜欢喝茶吗？":180,"我不想喝咖啡。":181,"她喜欢吃什么？":182,"你想喝什么？":183,"我喜欢喝水。":184,"爸爸在哪儿？":185,"老师在学校。":186,"我在这儿。":187,"你去哪儿？":188,"我们去学校。":189,"商店在那儿。":190,"我今天去商店。":191,"现在九点。":192,"昨天他去了学校。":193,"我喝了咖啡。":194,"明天你去哪儿？":195,"上午十点。":196,"那个多少钱？":197,"二十块钱。":198,"太便宜了！":199,"这个太贵了。":200,"我买了这个。":201,"茶多少钱？":202,"那个很小。":203,"茶比咖啡便宜。":204,"今天比昨天冷。":205,"米饭很好吃。":206,"明天更热。":207,"他比我大。":208,"小笼包":209,"饺子":210,"汤圆":211,"馒头":212,"茶叶蛋":213,"豆腐":214,"花生":215,"月饼":216,"熊猫":217,"小猫":218,"兔子":219,"茶杯":220,"竹子":221,"金鱼":222,"灯笼":223,"风筝":224,"糖葫芦":225,"荷花":226,"毛笔":227,"小龙":228,"麒麟":229,"凤凰":230,"月兔":231,"龙王":232,"星星仙子":233,"金包子":234,"彩虹包":235,"玉兔灯":236};
+const NATIVE=new Set(["想", "明天", "五", "漂亮", "什么", "两", "吗", "没关系", "妈妈", "商店", "这个", "一", "了", "妹妹", "今天", "哥哥", "二", "我", "她", "咖啡", "三", "现在", "小", "学生", "他", "对不起", "去", "不", "朋友", "点", "贵", "吃", "太", "上午", "姐姐", "个", "九", "我们", "家", "六", "在", "七", "多少", "更", "岁", "谢谢", "人", "买", "喜欢", "很", "爸爸", "大", "好吃", "冷", "老师", "茶", "八", "喝", "十", "有", "那个", "星期", "好", "你", "块", "四", "学校", "水", "高兴", "名字", "几", "米饭", "哪", "国", "叫", "钱", "便宜", "忙", "再见", "是", "弟弟", "比", "热", "没有", "请", "认识", "累", "饺子", "馒头", "豆腐", "花生", "熊猫", "兔子", "竹子", "金鱼", "灯笼", "风筝", "荷花", "毛笔", "凤凰"]);
 let aud=null,zhVoice=null,hqVoice=false,TTS=null;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^(zh[-_](CN|Hans)|cmn)/i.test(v.lang)||(/^zh$/i.test(v.lang)));const rank=v=>(/natural|neural|online/i.test(v.name)?0:/xiaoxiao|xiaoyi|yunxi|google|普通话/i.test(v.name)?1:/tingting|lili|yu-shu|huihui|yaoyao/i.test(v.name)?2:3)+(v.localService===false?-0.5:0);zhVoice=vs.sort((a,b)=>rank(a)-rank(b))[0]||null;hqVoice=!!(zhVoice&&/natural|neural|online|premium|enhanced|xiaoxiao|xiaoyi|yunxi|yunyang/i.test(zhVoice.name))}catch(e){}};
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
@@ -390,7 +418,8 @@ const TABS=[
  {v:'learn',l:'ホーム',i:'<svg viewBox="0 0 32 32"><path d="M4 15L16 5l12 10v12a2 2 0 01-2 2H6a2 2 0 01-2-2z" fill="#ffd6a8"/><path d="M2 16L16 4l14 12" fill="none" stroke="#ec97b3" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="18" width="8" height="11" rx="2" fill="#ec97b3"/></svg>'},
  {v:'review',l:'復習',i:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#a9e8d6"/><path d="M10 16a6 6 0 0110.5-4M22 16a6 6 0 01-10.5 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M21 7.5v5h-5M11 24.5v-5h5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
  {v:'words',l:'単語帳',i:'<svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="4" fill="#d3c7ff"/><rect x="9" y="4" width="3" height="24" fill="#a998ea"/><text x="20" y="21" font-size="12" text-anchor="middle" fill="#fff" font-family="Noto Sans SC,sans-serif" font-weight="700">字</text></svg>'},
- {v:'grammar',l:'文法',i:'<svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="4" fill="#ffbfd2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'}
+ {v:'grammar',l:'文法',i:'<svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="4" fill="#ffbfd2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'},
+ {v:'gacha',l:'ガチャ',i:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#ffd6e4"/><path d="M4 16a12 12 0 0024 0z" fill="#d3c7ff"/><path d="M4 16h24" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="16" r="3.5" fill="#fff"/></svg>'}
 ];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sayBtn=t=>`<button class="say" data-a="say" data-t="${esc(t)}" aria-label="発音を聞く">${IC.spk}</button>`;
@@ -474,7 +503,7 @@ function vReview(){
 }
 function render(){
  status();
- view.innerHTML=cur==='learn'?vLearn():cur==='words'?vWords():cur==='grammar'?vGrammar():cur==='chat'?vChat():vReview();
+ view.innerHTML=cur==='learn'?vLearn():cur==='words'?vWords():cur==='grammar'?vGrammar():cur==='gacha'?vGacha():cur==='chat'?vChat():vReview();
  if(cur==='learn')watchUnits();
  if(cur==='chat')chatAfter();
  const q=document.getElementById('q');if(q)q.addEventListener('input',()=>{WF.q=q.value;document.getElementById('wlist').innerHTML=wlist()});
@@ -624,7 +653,7 @@ function finish(){
  if(R.drill!=null){S.gd=S.gd||{};S.gd[R.drill]=Math.max(S.gd[R.drill]||0,Math.round(acc*100))}
  if(R.L){const p=S.done[R.L.id];S.done[R.L.id]={best:Math.max(p?p.best:0,Math.round(acc*100))}}
  save();
- qa.innerHTML=`<div class="fin"><div class="pao">${PAO(R.sc,'happy')}</div><h2>${R.drill!=null?'文法ドリルおわり！':R.review?'復習おわり！':'レッスンクリア！'}</h2><p>${acc===1?'全問正解！パーフェクトです。':acc>=.8?'よくできました！':'間違えたところは復習で出てきます。'}</p><div class="tiles"><div style="border-color:#ffd6a8"><span style="background:#ffd6a8">獲得XP</span><b data-count="${xp}">+0</b></div><div style="border-color:#a9e8d6"><span style="background:#a9e8d6">正解率</span><b>${Math.round(acc*100)}%</b></div><div style="border-color:#ffbfd2"><span style="background:#ffbfd2">連続日数</span><b>${S.streak}</b></div></div></div>`;
+ qa.innerHTML=`<div class="fin"><div class="pao">${PAO(R.sc,'happy')}</div><h2>${R.drill!=null?'文法ドリルおわり！':R.review?'復習おわり！':'レッスンクリア！'}</h2><p>${acc===1?'全問正解！パーフェクトです。':acc>=.8?'よくできました！':'間違えたところは復習で出てきます。'}</p><p class="note" style="margin:0 0 8px">ガチャポイント ${gpts()} XP${gpts()>=G1?'・ガチャが回せるよ！':'（あと '+(G1-gpts())+' XP で1回）'}</p><div class="tiles"><div style="border-color:#ffd6a8"><span style="background:#ffd6a8">獲得XP</span><b data-count="${xp}">+0</b></div><div style="border-color:#a9e8d6"><span style="background:#a9e8d6">正解率</span><b>${Math.round(acc*100)}%</b></div><div style="border-color:#ffbfd2"><span style="background:#ffbfd2">連続日数</span><b>${S.streak}</b></div></div></div>`;
  const cel=qa.querySelector('[data-count]');if(cel){const n=+cel.dataset.count,t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/700);cel.textContent='+'+Math.round(n*k);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
  setFoot('next','','つづける');
 }
@@ -720,6 +749,155 @@ async function chatSend(text){
  }catch(e){CH.busy=false;CH.err=e&&e.code==='rate_limited'?'少し待ってからもう一度送ってください。':e&&e.code==='not_granted'?'AIの利用が許可されていません。':'返事を受け取れませんでした。もう一度送ってください。';if(text&&!CH.log[CH.log.length-1].fb)CH.log.pop();if(cur==='chat')render()}
 }
 
+/* ===== ガチャのキャラ（オリジナル） ===== */
+const RAR=[
+ {k:'C',n:'コモン',p:50,c:'#dfe6e4',d:'#a9b8b4'},
+ {k:'U',n:'アンコモン',p:28,c:'#a9e8d6',d:'#5fbfa4'},
+ {k:'R',n:'レア',p:13,c:'#b9d4ff',d:'#7ea3e6'},
+ {k:'E',n:'エピック',p:6,c:'#d3c7ff',d:'#9a87e6'},
+ {k:'L',n:'レジェンド',p:2.5,c:'#ffd6a8',d:'#e3a35c'},
+ {k:'S',n:'シークレット',p:0.5,c:'#ffbfd2',d:'#e58aa8'}];
+const INK='#4a3d4f',CHK='#ffb8cc';
+// 顔：cx,cy 中心、w 目の間隔、st 表情
+function face(cx,cy,w=12,st='dot'){
+ const L=cx-w,Rr=cx+w;let e;
+ if(st==='happy')e=`<path d="M${L-4} ${cy}q4-5 8 0M${Rr-4} ${cy}q4-5 8 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+ else if(st==='star')e=[L,Rr].map(x=>`<path d="M${x} ${cy-5}l1.6 3.4 3.6.4-2.7 2.5.8 3.6-3.3-1.8-3.3 1.8.8-3.6-2.7-2.5 3.6-.4z" fill="${INK}"/>`).join('');
+ else if(st==='sleep')e=`<path d="M${L-4} ${cy}q4 4 8 0M${Rr-4} ${cy}q4 4 8 0" fill="none" stroke="${INK}" stroke-width="2.6" stroke-linecap="round"/>`;
+ else if(st==='big')e=[L,Rr].map(x=>`<circle cx="${x}" cy="${cy}" r="5" fill="${INK}"/><circle cx="${x+1.6}" cy="${cy-1.8}" r="2" fill="#fff"/><circle cx="${x-1.5}" cy="${cy+1.6}" r=".9" fill="#fff"/>`).join('');
+ else e=[L,Rr].map(x=>`<circle cx="${x}" cy="${cy}" r="3.4" fill="${INK}"/><circle cx="${x+1.1}" cy="${cy-1.2}" r="1.1" fill="#fff"/>`).join('');
+ return e+`<ellipse cx="${L-6}" cy="${cy+7}" rx="5" ry="3" fill="${CHK}" opacity=".85"/><ellipse cx="${Rr+6}" cy="${cy+7}" rx="5" ry="3" fill="${CHK}" opacity=".85"/><path d="M${cx-3.5} ${cy+5}q3.5 4 7 0" fill="none" stroke="${INK}" stroke-width="2.4" stroke-linecap="round"/>`;
+}
+const SH='<ellipse cx="50" cy="93" rx="28" ry="4.5" fill="rgba(74,61,79,.13)"/>';
+const stk=c=>`stroke="${c}" stroke-width="2.5" stroke-linejoin="round"`;
+const dome=(f,s)=>`<path d="M14 70c0-24 16-40 36-40s36 16 36 40c0 14-16 20-36 20S14 84 14 70z" fill="${f}" ${stk(s)}/>`;
+const roundB=(f,s,r=32,cy=62)=>`<circle cx="50" cy="${cy}" r="${r}" fill="${f}" ${stk(s)}/>`;
+const sparkles=c=>`<path d="M14 22l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM86 14l1.5 3.5 3.5 1.5-3.5 1.5-1.5 3.5-1.5-3.5-3.5-1.5 3.5-1.5z" fill="${c}"/>`;
+const halo=c=>`<ellipse cx="50" cy="12" rx="16" ry="4.5" fill="none" stroke="${c}" stroke-width="3"/>`;
+const crown=(c,y=22)=>`<path d="M36 ${y+10}l2-12 7 7 5-10 5 10 7-7 2 12z" fill="${c}" stroke="#d49a4a" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="${y-1}" r="2.2" fill="#ffbfd2"/>`;
+const steam='<path d="M40 22q-4-6 0-11M50 20q-4-6 0-12M60 22q-4-6 0-11" fill="none" stroke="#cfc6d6" stroke-width="2.5" stroke-linecap="round"/>';
+const CHARS=[
+ // ---- コモン ----
+ {id:'xlb',zh:'小笼包',py:'xiǎolóngbāo',ja:'ショーロンポー',r:'C',d:'スープたっぷりの小さな肉まん。熱いので気をつけて。',
+  svg:()=>SH+dome('#fffaf0','#e6d5bf')+'<path d="M50 30v10M40 33l3 9M60 33l-3 9M32 39l6 7M68 39l-6 7" stroke="#e6d5bf" stroke-width="2.5" stroke-linecap="round"/>'+face(50,66,11)},
+ {id:'jz',zh:'饺子',py:'jiǎozi',ja:'ギョーザ',r:'C',d:'三日月形の人気者。お正月には家族みんなで作るよ。',
+  svg:()=>SH+'<path d="M10 66c4-22 22-34 40-34s36 12 40 34c-10 16-26 22-40 22S20 82 10 66z" fill="#fdf6e6" stroke="#e3d0b4" stroke-width="2.5"/><path d="M18 52q6 4 10-2q5 5 10-1q6 5 12-1q6 6 12 1q5 6 10 1q4 6 10 2" fill="none" stroke="#e3d0b4" stroke-width="2.5" stroke-linecap="round"/>'+face(50,68,11)},
+ {id:'ty',zh:'汤圆',py:'tāngyuán',ja:'タンユエン（白玉だんご）',r:'C',d:'まんまるの白玉。中には甘いごまあんがかくれている。',
+  svg:()=>SH+roundB('#ffffff','#e3dde6',27,66)+'<circle cx="64" cy="48" r="4" fill="#ffd6e4"/>'+face(50,68,10,'happy')},
+ {id:'mt',zh:'馒头',py:'mántou',ja:'マントウ',r:'C',d:'具の入っていない蒸しパン。ふかふかでやさしい性格。',
+  svg:()=>SH+'<path d="M18 74c0-20 14-34 32-34s32 14 32 34c0 10-14 15-32 15S18 84 18 74z" fill="#fffdf7" stroke="#e8dcc8" stroke-width="2.5"/>'+face(50,70,10,'sleep')},
+ {id:'cyd',zh:'茶叶蛋',py:'cháyèdàn',ja:'茶葉たまご',r:'C',d:'お茶としょうゆで煮たたまご。ひび模様がおしゃれ。',
+  svg:()=>SH+'<ellipse cx="50" cy="60" rx="25" ry="31" fill="#e6c49a" stroke="#c99f6e" stroke-width="2.5"/><path d="M32 46l8 4 4-6 8 6 6-5 8 5M30 74l9-3 5 5 8-4 7 4 8-3" fill="none" stroke="#b78655" stroke-width="1.8" stroke-linecap="round"/>'+face(50,62,10)},
+ {id:'df',zh:'豆腐',py:'dòufu',ja:'とうふ',r:'C',d:'しかくくて、つるつる。いつも落ちついている。',
+  svg:()=>SH+'<rect x="20" y="36" width="60" height="52" rx="10" fill="#fbfbf6" stroke="#dcdcd0" stroke-width="2.5"/><path d="M24 42h52" stroke="#ececE2" stroke-width="3" stroke-linecap="round"/>'+face(50,62,11)},
+ {id:'mf',zh:'米饭',py:'mǐfàn',ja:'ごはん',r:'C',d:'おわんにこんもり。毎日のエネルギーのもと。',
+  svg:()=>SH+'<path d="M22 46c0-14 12-22 28-22s28 8 28 22z" fill="#ffffff" stroke="#e1dde3" stroke-width="2.5"/><path d="M16 50h68c-2 22-16 38-34 38S18 72 16 50z" fill="#b9d4ff" stroke="#8fb0e6" stroke-width="2.5"/><path d="M28 70h44" stroke="#fff" stroke-width="3" stroke-dasharray="4 5" stroke-linecap="round"/>'+face(50,38,10,'happy')},
+ {id:'hs',zh:'花生',py:'huāshēng',ja:'ピーナッツ',r:'C',d:'ふたごの豆が仲よく入っている。',
+  svg:()=>SH+'<path d="M50 14c14 0 20 10 18 22-1 6-6 8-6 14s7 9 7 20c0 12-9 20-19 20s-19-8-19-20c0-11 7-14 7-20s-5-8-6-14c-2-12 4-22 18-22z" fill="#f1d3a5" stroke="#cfa874" stroke-width="2.5"/><path d="M40 28h4M56 30h4M42 74h4M56 70h4" stroke="#cfa874" stroke-width="2" stroke-linecap="round"/>'+face(50,62,9)},
+ // ---- アンコモン ----
+ {id:'yb',zh:'月饼',py:'yuèbing',ja:'月餅',r:'U',d:'お月見の日に食べるお菓子。表に模様がおしてある。',
+  svg:()=>SH+'<path d="M50 30l9 3 8-2 4 8 8 4-2 8 3 9-3 9 2 8-8 4-4 8-8-2-9 3-9-3-8 2-4-8-8-4 2-8-3-9 3-9-2-8 8-4 4-8 8 2z" fill="#f2c27e" stroke="#d29a52" stroke-width="2.5" stroke-linejoin="round"/><circle cx="50" cy="61" r="19" fill="none" stroke="#d29a52" stroke-width="2" stroke-dasharray="3 3"/>'+face(50,62,9,'big')},
+ {id:'xm',zh:'熊猫',py:'xióngmāo',ja:'パンダ',r:'U',d:'笹が大好き。白と黒のもふもふ。',
+  svg:()=>SH+'<circle cx="25" cy="34" r="10" fill="#5b5060"/><circle cx="75" cy="34" r="10" fill="#5b5060"/>'+roundB('#ffffff','#ddd6e0',31,60)+'<ellipse cx="38" cy="58" rx="8" ry="10" fill="#5b5060" transform="rotate(-20 38 58)"/><ellipse cx="62" cy="58" rx="8" ry="10" fill="#5b5060" transform="rotate(20 62 58)"/><circle cx="39" cy="57" r="3" fill="#fff"/><circle cx="61" cy="57" r="3" fill="#fff"/><ellipse cx="32" cy="70" rx="5" ry="3" fill="'+CHK+'"/><ellipse cx="68" cy="70" rx="5" ry="3" fill="'+CHK+'"/><ellipse cx="50" cy="67" rx="3.5" ry="2.5" fill="'+INK+'"/><path d="M46 72q4 4 8 0" fill="none" stroke="'+INK+'" stroke-width="2.2" stroke-linecap="round"/>'},
+ {id:'mm',zh:'小猫',py:'xiǎomāo',ja:'こねこ',r:'U',d:'気まぐれなこねこ。日なたぼっこが得意。',
+  svg:()=>SH+'<path d="M22 46l2-22 18 12zM78 46l-2-22-18 12z" fill="#ffd6a8" stroke="#e3a35c" stroke-width="2.5" stroke-linejoin="round"/>'+roundB('#ffd6a8','#e3a35c',30,62)+'<path d="M44 36q6 4 12 0" stroke="#e3a35c" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 66h-10M20 72h-9M80 66h10M80 72h9" stroke="#e3a35c" stroke-width="2" stroke-linecap="round"/>'+face(50,62,11)},
+ {id:'tz',zh:'兔子',py:'tùzi',ja:'うさぎ',r:'U',d:'ながい耳でなんでも聞きのがさない。',
+  svg:()=>SH+'<ellipse cx="38" cy="22" rx="7" ry="18" fill="#fff" stroke="#e1d6e6" stroke-width="2.5"/><ellipse cx="62" cy="22" rx="7" ry="18" fill="#fff" stroke="#e1d6e6" stroke-width="2.5"/><ellipse cx="38" cy="22" rx="3" ry="12" fill="#ffd6e4"/><ellipse cx="62" cy="22" rx="3" ry="12" fill="#ffd6e4"/>'+roundB('#ffffff','#e1d6e6',29,64)+face(50,64,10,'big')},
+ {id:'cb',zh:'茶杯',py:'chábēi',ja:'湯のみ',r:'U',d:'いつもあたたかいお茶を入れて待っている。',
+  svg:()=>SH+steam+'<path d="M20 34h60l-6 46c-1 6-6 10-12 10H38c-6 0-11-4-12-10z" fill="#a9e8d6" stroke="#5fbfa4" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 40h52" stroke="#d9f6ed" stroke-width="4" stroke-linecap="round"/><path d="M30 78h40" stroke="#5fbfa4" stroke-width="2" stroke-linecap="round"/>'+face(50,58,11)},
+ {id:'zz',zh:'竹子',py:'zhúzi',ja:'竹',r:'U',d:'まっすぐ空にのびる。パンダの親友。',
+  svg:()=>SH+'<rect x="34" y="14" width="32" height="76" rx="12" fill="#bfe8b0" stroke="#7fbf6c" stroke-width="2.5"/><path d="M34 38h32M34 70h32" stroke="#7fbf6c" stroke-width="2.5"/><path d="M66 30q14-6 20-16q-12 2-20 10z" fill="#9ed98a" stroke="#7fbf6c" stroke-width="2" stroke-linejoin="round"/>'+face(50,54,9)},
+ {id:'jy',zh:'金鱼',py:'jīnyú',ja:'金魚',r:'U',d:'ひらひらのしっぽで泳ぐ。縁起がいい魚。',
+  svg:()=>SH+'<path d="M72 56l20-16c2 10 2 24 0 34z" fill="#ffc9a0" stroke="#ec9a6a" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="46" cy="58" rx="30" ry="24" fill="#ffb48a" stroke="#ec9a6a" stroke-width="2.5"/><path d="M40 34q8-10 18-4" fill="#ffc9a0" stroke="#ec9a6a" stroke-width="2.5"/><path d="M56 62q6 4 0 9M60 56q7 6 0 14" fill="none" stroke="#ec9a6a" stroke-width="2" stroke-linecap="round"/>'+face(36,56,8,'big')},
+ // ---- レア ----
+ {id:'dl',zh:'灯笼',py:'dēnglong',ja:'ちょうちん',r:'R',d:'夜になるとやさしく光る。お祭りの案内係。',
+  svg:()=>SH+'<path d="M50 6v8" stroke="#c99f6e" stroke-width="3"/><rect x="38" y="14" width="24" height="7" rx="3" fill="#f2c27e" stroke="#d29a52" stroke-width="2"/><ellipse cx="50" cy="52" rx="33" ry="31" fill="#ffc6a8" stroke="#ec9a7a" stroke-width="2.5"/><path d="M50 21c-12 8-14 54 0 62M50 21c12 8 14 54 0 62M30 26c-8 14-8 38 0 52M70 26c8 14 8 38 0 52" fill="none" stroke="#ec9a7a" stroke-width="1.8"/><rect x="38" y="82" width="24" height="6" rx="3" fill="#f2c27e" stroke="#d29a52" stroke-width="2"/><path d="M50 88v6" stroke="#f2c27e" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="52" r="20" fill="#fff3c4" opacity=".55"/>'+face(50,52,10,'happy')},
+ {id:'fz',zh:'风筝',py:'fēngzheng',ja:'たこ（凧）',r:'R',d:'風にのって高く飛ぶ。空のさんぽが趣味。',
+  svg:()=>SH+'<path d="M50 6l32 36-32 40-32-40z" fill="#b9d4ff" stroke="#7ea3e6" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 6v76M18 42h64" stroke="#7ea3e6" stroke-width="1.8"/><path d="M50 82q-6 6 0 10q6 4 0 8" fill="none" stroke="#ffbfd2" stroke-width="3" stroke-linecap="round"/><path d="M44 88l-6 2 4 4zM56 94l6 1-4 4z" fill="#ffbfd2"/>'+face(50,44,10,'happy')},
+ {id:'thl',zh:'糖葫芦',py:'tánghúlu',ja:'タンフールー（あめがけ果物）',r:'R',d:'串にささった果物にあめをかけた冬のおやつ。',
+  svg:()=>SH+'<path d="M50 4v90" stroke="#d6b58a" stroke-width="3.5" stroke-linecap="round"/>'+[18,38,58].map((y,i)=>`<circle cx="50" cy="${y}" r="${12-i*0+(i===2?2:0)}" fill="#ffa3b5" stroke="#e57f95" stroke-width="2.5"/><path d="M${44} ${y-6}q4-3 8 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')+'<circle cx="50" cy="78" r="13" fill="#ffa3b5" stroke="#e57f95" stroke-width="2.5"/>'+face(50,78,6)},
+ {id:'hh',zh:'荷花',py:'héhuā',ja:'ハスの花',r:'R',d:'池にさく花。どろの中からきれいにさく。',
+  svg:()=>SH+'<ellipse cx="50" cy="84" rx="36" ry="8" fill="#bfe8b0" stroke="#7fbf6c" stroke-width="2.5"/><path d="M50 22c10 10 14 26 0 50c-14-24-10-40 0-50z" fill="#ffd6e4" stroke="#e58aa8" stroke-width="2.5"/><path d="M28 40c12 2 20 14 20 32c-16-6-22-18-20-32zM72 40c-12 2-20 14-20 32c16-6 22-18 20-32z" fill="#ffc2d6" stroke="#e58aa8" stroke-width="2.5"/><path d="M20 58c10 0 22 8 28 18c-14 0-24-8-28-18zM80 58c-10 0-22 8-28 18c14 0 24-8 28-18z" fill="#ffe3ec" stroke="#e58aa8" stroke-width="2.5"/>'+face(50,54,7)},
+ {id:'bz',zh:'毛笔',py:'máobǐ',ja:'筆',r:'R',d:'字を書くのが大好き。あなたの漢字を見守っている。',
+  svg:()=>SH+'<rect x="40" y="6" width="20" height="50" rx="6" fill="#d3c7ff" stroke="#9a87e6" stroke-width="2.5"/><path d="M40 16h20" stroke="#9a87e6" stroke-width="2"/><path d="M40 56h20c2 12-4 26-10 34c-6-8-12-22-10-34z" fill="#fff8ee" stroke="#d6c4ad" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 82c-2 4-1 7 0 8" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'+face(50,32,7)},
+ // ---- エピック ----
+ {id:'xl',zh:'小龙',py:'xiǎolóng',ja:'ちびドラゴン',r:'E',d:'雲にのって空を泳ぐ、竜の子ども。',
+  svg:()=>SH+sparkles('#d3c7ff')+'<path d="M30 30l-6-14 12 8zM70 30l6-14-12 8z" fill="#ffe38f" stroke="#d6b04a" stroke-width="2" stroke-linejoin="round"/><path d="M78 72q16-4 12-20q-4 10-14 10" fill="#a9e8d6" stroke="#5fbfa4" stroke-width="2.5"/>'+roundB('#a9e8d6','#5fbfa4',30,60)+'<path d="M50 30l4 6 4-5 2 7" fill="#c9f2e5" stroke="#5fbfa4" stroke-width="2"/><ellipse cx="50" cy="76" rx="16" ry="9" fill="#e4f9f2"/><path d="M28 64q-10 2-12-6M72 64q10 2 12-6" stroke="#5fbfa4" stroke-width="2" fill="none" stroke-linecap="round"/>'+face(50,58,11,'big')},
+ {id:'ql',zh:'麒麟',py:'qílín',ja:'チーリン（聖獣）',r:'E',d:'やさしい心の人のところにあらわれる伝説の生きもの。',
+  svg:()=>SH+sparkles('#ffd6a8')+'<path d="M50 8l5 22h-10z" fill="#ffe38f" stroke="#d6b04a" stroke-width="2" stroke-linejoin="round"/><path d="M22 40q-10-6-8-16q8 4 14 10zM78 40q10-6 8-16q-8 4-14 10z" fill="#ffd6a8" stroke="#e3a35c" stroke-width="2.5"/>'+roundB('#fff1d6','#e3a35c',30,60)+'<path d="M24 50q-6 8 0 16M76 50q6 8 0 16" stroke="#d3c7ff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="80" r="3" fill="#ffd6a8"/><circle cx="60" cy="80" r="3" fill="#ffd6a8"/><circle cx="50" cy="84" r="3" fill="#ffd6a8"/>'+face(50,58,11,'big')},
+ {id:'fh',zh:'凤凰',py:'fènghuáng',ja:'鳳凰',r:'E',d:'虹色の羽をもつ伝説の鳥。めでたいことの前ぶれ。',
+  svg:()=>SH+sparkles('#ffbfd2')+'<path d="M50 30q-12-18-2-24q0 12 6 18q2-12 12-16q-6 10-6 22" fill="#ffd6a8" stroke="#e3a35c" stroke-width="2"/><path d="M22 56c-14-6-16-20-8-28c4 12 14 16 22 18zM78 56c14-6 16-20 8-28c-4 12-14 16-22 18z" fill="#ffbfd2" stroke="#e58aa8" stroke-width="2.5" stroke-linejoin="round"/>'+roundB('#ffe3ec','#e58aa8',27,60)+'<path d="M40 86q-8 6-16 4M50 88v8M60 86q8 6 16 4" stroke="#d3c7ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M47 64l3 4 3-4z" fill="#ffd29e"/>'+face(50,57,10,'happy')},
+ {id:'yt',zh:'月兔',py:'yuètù',ja:'月のうさぎ',r:'E',d:'月でおもちをついている、ふしぎなうさぎ。',
+  svg:()=>SH+'<circle cx="68" cy="30" r="22" fill="#fff3c4" opacity=".9"/><path d="M60 10a22 22 0 100 40 18 18 0 110-40z" fill="#ffe38f" opacity=".7"/><ellipse cx="38" cy="26" rx="6" ry="16" fill="#f4f0ff" stroke="#b9acdf" stroke-width="2.5"/><ellipse cx="56" cy="24" rx="6" ry="16" fill="#f4f0ff" stroke="#b9acdf" stroke-width="2.5"/>'+roundB('#f4f0ff','#b9acdf',27,64)+'<path d="M40 44q8 6 16 0" stroke="#ffe38f" stroke-width="3" fill="none"/>'+sparkles('#ffe38f')+face(47,64,10,'sleep')},
+ // ---- レジェンド ----
+ {id:'lw',zh:'龙王',py:'lóngwáng',ja:'竜王',r:'L',d:'海と雨をつかさどる竜の王さま。実はあまいものが好き。',
+  svg:()=>'<circle cx="50" cy="56" r="44" fill="#ffd6a8" opacity=".35"/>'+SH+sparkles('#ffd29e')+crown('#ffe38f',20)+'<path d="M26 36l-12-12 4 16zM74 36l12-12-4 16z" fill="#ffe38f" stroke="#d6b04a" stroke-width="2" stroke-linejoin="round"/>'+roundB('#b9d4ff','#7ea3e6',31,62)+'<path d="M36 76q-6 8-14 6M64 76q6 8 14 6" stroke="#7ea3e6" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="78" rx="15" ry="8" fill="#e3edff"/><path d="M30 52q-14-2-20 6M70 52q14-2 20 6" stroke="#ffe38f" stroke-width="3" fill="none" stroke-linecap="round"/>'+face(50,60,11,'star')},
+ {id:'xz',zh:'星星仙子',py:'xīngxing xiānzǐ',ja:'星の仙女',r:'L',d:'夜空から星をとどけてくれる仙女。ねがいごとを聞いてくれる。',
+  svg:()=>'<circle cx="50" cy="56" r="44" fill="#d3c7ff" opacity=".35"/>'+SH+halo('#ffe38f')+sparkles('#ffe38f')+'<path d="M24 58c-14-2-20-16-14-26c4 10 12 14 20 16zM76 58c14-2 20-16 14-26c-4 10-12 14-20 16z" fill="#e8f4ff" stroke="#b9d4ff" stroke-width="2.5"/><path d="M28 90c0-16 10-30 22-30s22 14 22 30z" fill="#d3c7ff" stroke="#9a87e6" stroke-width="2.5"/>'+roundB('#fff8ee','#ead8c4',20,48)+'<path d="M30 42c2-16 38-16 40 0c-6-6-14-8-20-8s-14 2-20 8z" fill="#5b5060"/><path d="M50 74l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z" fill="#ffe38f"/>'+face(50,50,8,'happy')},
+ {id:'jb',zh:'金包子',py:'jīn bāozi',ja:'金のパオ',r:'L',d:'うわさの金色パオ。見つけた人は勉強運が上がるらしい。',
+  svg:()=>'<circle cx="50" cy="56" r="44" fill="#ffe38f" opacity=".35"/>'+SH+sparkles('#ffd29e')+dome('#ffe38f','#d6a84a')+'<path d="M50 28v10M40 31l3 9M60 31l-3 9M32 37l6 7M68 37l-6 7" stroke="#d6a84a" stroke-width="2.5" stroke-linecap="round"/><path d="M26 62q4-14 16-18" stroke="#fff6cf" stroke-width="4" fill="none" stroke-linecap="round"/>'+face(50,66,11,'star')},
+ // ---- シークレット ----
+ {id:'ch',zh:'彩虹包',py:'cǎihóng bāo',ja:'虹色パオ',r:'S',d:'ほんの一握りの人しか会えない、まぼろしの虹色パオ。',
+  svg:()=>'<defs><linearGradient id="rbw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffbfd2"/><stop offset=".3" stop-color="#ffd6a8"/><stop offset=".55" stop-color="#fff1a8"/><stop offset=".75" stop-color="#a9e8d6"/><stop offset="1" stop-color="#d3c7ff"/></linearGradient></defs><circle cx="50" cy="56" r="45" fill="url(#rbw)" opacity=".4"/>'+SH+halo('#d3c7ff')+sparkles('#ffbfd2')+'<path d="M8 50l2 4 4 2-4 2-2 4-2-4-4-2 4-2zM92 60l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#a9e8d6"/>'+dome('url(#rbw)','#c99fd6')+'<path d="M50 28v10M40 31l3 9M60 31l-3 9M32 37l6 7M68 37l-6 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'+face(50,66,11,'star')},
+ {id:'yl',zh:'玉兔灯',py:'yùtù dēng',ja:'うさぎ灯籠',r:'S',d:'元宵節の夜だけ光る、ひみつのうさぎ灯籠。',
+  svg:()=>'<circle cx="50" cy="56" r="45" fill="#fff3c4" opacity=".6"/>'+SH+sparkles('#ffe38f')+'<ellipse cx="34" cy="24" rx="7" ry="17" fill="#fff" stroke="#e58aa8" stroke-width="2.5" transform="rotate(-12 34 24)"/><ellipse cx="62" cy="22" rx="7" ry="17" fill="#fff" stroke="#e58aa8" stroke-width="2.5" transform="rotate(12 62 22)"/><path d="M14 66c0-20 16-32 36-32s36 12 36 32c0 14-16 22-36 22S14 80 14 66z" fill="#fff" stroke="#e58aa8" stroke-width="2.5"/><path d="M20 70q30 10 60 0" stroke="#ffbfd2" stroke-width="5" fill="none"/><circle cx="50" cy="62" r="18" fill="#fff3c4" opacity=".7"/><path d="M80 74l12 4" stroke="#d6b58a" stroke-width="3" stroke-linecap="round"/>'+face(48,60,10,'big')}
+];
+const CHARM=Object.fromEntries(CHARS.map(c=>[c.id,c]));
+const charSVG=(c,lock)=>`<svg viewBox="0 0 100 100" aria-hidden="true"${lock?' class="sil"':''}>${c.svg()}</svg>`;
+/* ===== ガチャとコレクション ===== */
+const G1=30,G10=270;
+const gpts=()=>Math.max(0,(S.xp||0)-(S.spent||0));
+const rarOf=k=>RAR.find(r=>r.k===k);
+function rollRar(min){const pool=RAR.filter(r=>RAR.indexOf(r)>=RAR.indexOf(rarOf(min||'C')));let x=Math.random()*pool.reduce((a,r)=>a+r.p,0);for(const r of pool){x-=r.p;if(x<=0)return r.k}return pool[pool.length-1].k}
+function rollChar(min){const k=rollRar(min),cs=CHARS.filter(c=>c.r===k);return cs[Math.floor(Math.random()*cs.length)]}
+function pull(n){
+ const cost=n===10?G10:G1;if(gpts()<cost)return null;
+ const out=[];for(let i=0;i<n;i++)out.push(rollChar(n===10&&i===9&&!out.some(c=>['R','E','L','S'].includes(c.r))?'R':'C'));
+ S.spent=(S.spent||0)+cost;S.col=S.col||{};
+ const res=out.map(c=>{const isNew=!S.col[c.id];S.col[c.id]=(S.col[c.id]||0)+1;return{c,isNew}});
+ save();return res;
+}
+const MACHINE=`<svg viewBox="0 0 120 130" aria-hidden="true"><ellipse cx="60" cy="124" rx="40" ry="5" fill="rgba(74,61,79,.12)"/><rect x="22" y="70" width="76" height="52" rx="12" fill="#ffbfd2" stroke="#e58aa8" stroke-width="3"/><circle cx="60" cy="42" r="36" fill="#eaf8ff" stroke="#b9d4ff" stroke-width="3"/><circle cx="44" cy="50" r="9" fill="#ffd6a8"/><circle cx="64" cy="58" r="9" fill="#a9e8d6"/><circle cx="74" cy="38" r="9" fill="#d3c7ff"/><circle cx="50" cy="30" r="9" fill="#ffe38f"/><circle cx="38" cy="62" r="8" fill="#b9d4ff"/><path d="M34 22q8-10 20-10" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="60" cy="90" r="11" fill="#fff" stroke="#e58aa8" stroke-width="3"/><path d="M53 90h14" stroke="#e58aa8" stroke-width="4" stroke-linecap="round"/><rect x="48" y="106" width="24" height="10" rx="4" fill="#4a3d4f" opacity=".75"/></svg>`;
+function vGacha(){
+ const p=gpts(),col=S.col||{},have=CHARS.filter(c=>col[c.id]).length;
+ return `<section class="sec"><h2>ガチャ</h2><p>レッスンでためたXPでガチャを回して、オリジナルキャラを集めよう。キャラの名前は中国語で覚えられます。</p>
+ <div class="panel gtop"><div class="gm">${MACHINE}</div><div class="gi"><div class="gp"><span>ガチャポイント</span><b>${p}</b><small>XP</small></div>
+ <button class="btn" data-a="pull" data-n="1" ${p<G1?'disabled':''}>1回 <small>${G1} XP</small></button>
+ <button class="btn g" data-a="pull" data-n="10" ${p<G10?'disabled':''}>10連 <small>${G10} XP・レア以上1体確定</small></button>
+ ${p<G1?`<p class="note" style="margin:0">あと ${G1-p} XP で回せるよ。レッスン1回で10〜15 XP。</p>`:''}</div></div>
+ <details class="rates"><summary>出る確率</summary><div>${RAR.map(r=>`<span class="rb" style="--rc:${r.c};--rd:${r.d}">${r.n}</span> ${r.p}%（${CHARS.filter(c=>c.r===r.k).length}体）`).join('<br>')}</div></details>
+ <h3 class="ch3">コレクション <span class="note">${have} / ${CHARS.length}</span></h3>
+ ${RAR.map(r=>{const cs=CHARS.filter(c=>c.r===r.k);return `<div class="rh"><span class="rb" style="--rc:${r.c};--rd:${r.d}">${r.n}</span></div><div class="cgrid">${cs.map(c=>{const n=col[c.id];return n?`<button class="cc" style="--rc:${r.c};--rd:${r.d}" data-a="cdet" data-id="${c.id}">${charSVG(c)}<span class="zh">${esc(c.zh)}</span>${n>1?`<i class="cn">×${n}</i>`:''}</button>`:`<div class="cc lock" style="--rc:${r.c};--rd:${r.d}">${r.k==='S'?'<div class="q">？</div>':charSVG(c,1)}<span>？？？</span></div>`}).join('')}</div>`}).join('')}
+ </section>`;
+}
+function cdet(id){const c=CHARM[id],r=rarOf(c.r),n=(S.col||{})[id]||0;
+ document.getElementById('dbox').innerHTML=`<div class="cdet" style="--rc:${r.c};--rd:${r.d}"><span class="rb">${r.n}</span><div class="big">${charSVG(c)}</div><div class="zh" style="font-size:30px;font-weight:700">${esc(c.zh)}</div><div class="py">${esc(c.py)}</div><div style="font-weight:800">${esc(c.ja)}</div><p class="note" style="font-weight:400">${esc(c.d)}</p><p class="note" style="margin:0">持っている数：${n}</p><div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn g" data-a="say" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="dno" style="flex:1">閉じる</button></div></div>`;
+ dlg.hidden=false;speak(c.zh)}
+function gachaShow(res){
+ const best=res.reduce((a,x)=>RAR.indexOf(rarOf(x.c.r))>RAR.indexOf(rarOf(a.c.r))?x:a,res[0]),bi=RAR.indexOf(rarOf(best.c.r)),br=rarOf(best.c.r);
+ const gx=document.createElement('div');gx.className='gx';gx.setAttribute('role','dialog');gx.setAttribute('aria-label','ガチャの結果');
+ gx.innerHTML=`<div class="cap" style="--rc:${br.c};--rd:${br.d}"><div class="ct"></div><div class="cb"></div></div><p class="gtap">タップしてあける</p>`;
+ document.body.appendChild(gx);sfx('tap');
+ let opened=false;
+ const open=()=>{if(opened)return;opened=true;
+  if(bi>=3){sfx('chest');setTimeout(()=>confetti(bi>=4?90:50),200)}else sfx(bi>=2?'combo':'pop');vib(bi>=3?[30,40,60]:20);
+  if(res.length===1){const {c,isNew}=res[0],r=rarOf(c.r);
+   gx.innerHTML=`<div class="rv r${r.k}" style="--rc:${r.c};--rd:${r.d}">${RAR.indexOf(r)>=3?'<div class="ray"></div>':''}<span class="rb">${r.n}</span>${isNew?'<span class="nw">NEW!</span>':''}<div class="big">${charSVG(c)}</div><div class="zh" style="font-size:30px;font-weight:700">${esc(c.zh)}</div><div class="py">${esc(c.py)}</div><div style="font-weight:800">${esc(c.ja)}</div><div class="row" style="display:flex;gap:8px;margin-top:12px"><button class="btn g" data-a="gxsay" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="gxclose" style="flex:1">OK</button></div></div>`;
+   setTimeout(()=>speak(c.zh),500);
+  }else{
+   gx.innerHTML=`<div class="rv ten"><div class="tg">${res.map(({c,isNew},i)=>{const r=rarOf(c.r);return `<div class="tc r${r.k}" style="--rc:${r.c};--rd:${r.d};animation-delay:${RM()?0:i*.12}s">${isNew?'<span class="nw">NEW</span>':''}${charSVG(c)}<span class="zh">${esc(c.zh)}</span></div>`}).join('')}</div><button class="btn" data-a="gxclose" style="width:100%;margin-top:12px">OK</button></div>`;
+  }
+  const b=gx.querySelector('[data-a=gxclose]');if(b)b.focus();
+ };
+ gx.addEventListener('click',e=>{const a=e.target.closest('[data-a]');
+  if(a&&a.dataset.a==='gxclose'){gx.remove();render();return}
+  if(a&&a.dataset.a==='gxsay'){speak(a.dataset.t);return}
+  open()});
+ gx.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){gx.remove();render()}});
+ gx.tabIndex=-1;gx.focus();
+ if(RM())open();
+}
+
 /* ===== ダイアログ ===== */
 let dlgFn=null;
 const dlg=document.getElementById('dlg');
@@ -737,6 +915,8 @@ document.addEventListener('click',e=>{
  else if(a==='locked')ask('前のレッスンを終えると開くよ！','OK',null,'');
  else if(a==='chest'){const u=+b.dataset.u;if(S.chest[u])ask('この宝箱はもう開けたよ。','OK',null,'');else if(!unitDone(u))ask('このユニットのレッスンを全部終えると開けられるよ。','OK',null,'');else{S.chest[u]=1;S.xp+=10;const t=todayStr();S.days[t]=(S.days[t]||0)+10;save();render();sfx('chest');confetti(50);ask('宝箱を開けた！ +10 XP','やったね',null,'','happy')}}
  else if(a==='review')begin(null,reviewQs(),true);
+ else if(a==='pull'){const n=+b.dataset.n,res=pull(n);if(!res){ask('ガチャポイントが足りないよ。レッスンでXPをためよう！','OK',null,'');return}gachaShow(res)}
+ else if(a==='cdet')cdet(b.dataset.id);
  else if(a==='gseg'){WF.g=b.dataset.k;render()}
  else if(a==='drill'){const v=b.dataset.u,us=v==='all'?gramDone():[+v];if(!us.length)return;begin(null,drillQs(us),true);R.drill=v==='all'?'mix':+v;R.sc=v==='all'?'#d3c7ff':U[+v].c}
  else if(a==='note'){WF.g='note';cur='grammar';render();const el=document.getElementById('g'+b.dataset.u);if(el)el.scrollIntoView()}
