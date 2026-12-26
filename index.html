@@ -106,6 +106,7 @@ h1,h2,h3{line-height:1.15;margin:0}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
 .cc{position:relative;background:var(--card);border:3px solid var(--rc);border-radius:18px;padding:6px 4px 8px;text-align:center;font:inherit;color:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}
 .cc svg{width:100%;max-width:90px;aspect-ratio:1}.cc .zh{font-size:15px;font-weight:700}.cc span{font-size:13px;font-weight:700;color:var(--mut)}
+.cc .nm{font-size:14px;font-weight:800;color:inherit;line-height:1.25}.tc .nm{font-size:10px;font-weight:800;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc.lock{border-style:dashed;opacity:.85}.sil{filter:brightness(0);opacity:.13}.cc .q{width:100%;max-width:90px;aspect-ratio:1;display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--rd)}
 .cn{position:absolute;top:4px;right:6px;font-style:normal;font-size:12px;font-weight:800;background:var(--rc);border-radius:999px;padding:0 7px}
 .cdet{text-align:center}.cdet .big,.rv .big{width:170px;margin:4px auto}.cdet .big svg,.rv .big svg{width:100%}.py{color:var(--mut);font-weight:700}
@@ -782,7 +783,7 @@ const CHARS=[
   svg:()=>SH+dome('#fffaf0','#e6d5bf')+'<path d="M50 30v10M40 33l3 9M60 33l-3 9M32 39l6 7M68 39l-6 7" stroke="#e6d5bf" stroke-width="2.5" stroke-linecap="round"/>'+face(50,66,11)},
  {id:'jz',zh:'饺子',py:'jiǎozi',ja:'ギョーザ',r:'C',d:'三日月形の人気者。お正月には家族みんなで作るよ。',
   svg:()=>SH+'<path d="M10 66c4-22 22-34 40-34s36 12 40 34c-10 16-26 22-40 22S20 82 10 66z" fill="#fdf6e6" stroke="#e3d0b4" stroke-width="2.5"/><path d="M18 52q6 4 10-2q5 5 10-1q6 5 12-1q6 6 12 1q5 6 10 1q4 6 10 2" fill="none" stroke="#e3d0b4" stroke-width="2.5" stroke-linecap="round"/>'+face(50,68,11)},
- {id:'ty',zh:'汤圆',py:'tāngyuán',ja:'タンユエン（白玉だんご）',r:'C',d:'まんまるの白玉。中には甘いごまあんがかくれている。',
+ {id:'ty',zh:'汤圆',py:'tāngyuán',ja:'白玉だんご',r:'C',d:'まんまるの白玉。中には甘いごまあんがかくれている。',
   svg:()=>SH+roundB('#ffffff','#e3dde6',27,66)+'<circle cx="64" cy="48" r="4" fill="#ffd6e4"/>'+face(50,68,10,'happy')},
  {id:'mt',zh:'馒头',py:'mántou',ja:'マントウ',r:'C',d:'具の入っていない蒸しパン。ふかふかでやさしい性格。',
   svg:()=>SH+'<path d="M18 74c0-20 14-34 32-34s32 14 32 34c0 10-14 15-32 15S18 84 18 74z" fill="#fffdf7" stroke="#e8dcc8" stroke-width="2.5"/>'+face(50,70,10,'sleep')},
@@ -812,9 +813,9 @@ const CHARS=[
  // ---- レア ----
  {id:'dl',zh:'灯笼',py:'dēnglong',ja:'ちょうちん',r:'R',d:'夜になるとやさしく光る。お祭りの案内係。',
   svg:()=>SH+'<path d="M50 6v8" stroke="#c99f6e" stroke-width="3"/><rect x="38" y="14" width="24" height="7" rx="3" fill="#f2c27e" stroke="#d29a52" stroke-width="2"/><ellipse cx="50" cy="52" rx="33" ry="31" fill="#ffc6a8" stroke="#ec9a7a" stroke-width="2.5"/><path d="M50 21c-12 8-14 54 0 62M50 21c12 8 14 54 0 62M30 26c-8 14-8 38 0 52M70 26c8 14 8 38 0 52" fill="none" stroke="#ec9a7a" stroke-width="1.8"/><rect x="38" y="82" width="24" height="6" rx="3" fill="#f2c27e" stroke="#d29a52" stroke-width="2"/><path d="M50 88v6" stroke="#f2c27e" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="52" r="20" fill="#fff3c4" opacity=".55"/>'+face(50,52,10,'happy')},
- {id:'fz',zh:'风筝',py:'fēngzheng',ja:'たこ（凧）',r:'R',d:'風にのって高く飛ぶ。空のさんぽが趣味。',
+ {id:'fz',zh:'风筝',py:'fēngzheng',ja:'たこ',r:'R',d:'風にのって高く飛ぶ。空のさんぽが趣味。',
   svg:()=>SH+'<path d="M50 6l32 36-32 40-32-40z" fill="#b9d4ff" stroke="#7ea3e6" stroke-width="2.5" stroke-linejoin="round"/><path d="M50 6v76M18 42h64" stroke="#7ea3e6" stroke-width="1.8"/><path d="M50 82q-6 6 0 10q6 4 0 8" fill="none" stroke="#ffbfd2" stroke-width="3" stroke-linecap="round"/><path d="M44 88l-6 2 4 4zM56 94l6 1-4 4z" fill="#ffbfd2"/>'+face(50,44,10,'happy')},
- {id:'thl',zh:'糖葫芦',py:'tánghúlu',ja:'タンフールー（あめがけ果物）',r:'R',d:'串にささった果物にあめをかけた冬のおやつ。',
+ {id:'thl',zh:'糖葫芦',py:'tánghúlu',ja:'タンフールー',r:'R',d:'串にささった果物にあめをかけた冬のおやつ。',
   svg:()=>SH+'<path d="M50 4v90" stroke="#d6b58a" stroke-width="3.5" stroke-linecap="round"/>'+[18,38,58].map((y,i)=>`<circle cx="50" cy="${y}" r="${12-i*0+(i===2?2:0)}" fill="#ffa3b5" stroke="#e57f95" stroke-width="2.5"/><path d="M${44} ${y-6}q4-3 8 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>`).join('')+'<circle cx="50" cy="78" r="13" fill="#ffa3b5" stroke="#e57f95" stroke-width="2.5"/>'+face(50,78,6)},
  {id:'hh',zh:'荷花',py:'héhuā',ja:'ハスの花',r:'R',d:'池にさく花。どろの中からきれいにさく。',
   svg:()=>SH+'<ellipse cx="50" cy="84" rx="36" ry="8" fill="#bfe8b0" stroke="#7fbf6c" stroke-width="2.5"/><path d="M50 22c10 10 14 26 0 50c-14-24-10-40 0-50z" fill="#ffd6e4" stroke="#e58aa8" stroke-width="2.5"/><path d="M28 40c12 2 20 14 20 32c-16-6-22-18-20-32zM72 40c-12 2-20 14-20 32c16-6 22-18 20-32z" fill="#ffc2d6" stroke="#e58aa8" stroke-width="2.5"/><path d="M20 58c10 0 22 8 28 18c-14 0-24-8-28-18zM80 58c-10 0-22 8-28 18c14 0 24-8 28-18z" fill="#ffe3ec" stroke="#e58aa8" stroke-width="2.5"/>'+face(50,54,7)},
@@ -823,7 +824,7 @@ const CHARS=[
  // ---- エピック ----
  {id:'xl',zh:'小龙',py:'xiǎolóng',ja:'ちびドラゴン',r:'E',d:'雲にのって空を泳ぐ、竜の子ども。',
   svg:()=>SH+sparkles('#d3c7ff')+'<path d="M30 30l-6-14 12 8zM70 30l6-14-12 8z" fill="#ffe38f" stroke="#d6b04a" stroke-width="2" stroke-linejoin="round"/><path d="M78 72q16-4 12-20q-4 10-14 10" fill="#a9e8d6" stroke="#5fbfa4" stroke-width="2.5"/>'+roundB('#a9e8d6','#5fbfa4',30,60)+'<path d="M50 30l4 6 4-5 2 7" fill="#c9f2e5" stroke="#5fbfa4" stroke-width="2"/><ellipse cx="50" cy="76" rx="16" ry="9" fill="#e4f9f2"/><path d="M28 64q-10 2-12-6M72 64q10 2 12-6" stroke="#5fbfa4" stroke-width="2" fill="none" stroke-linecap="round"/>'+face(50,58,11,'big')},
- {id:'ql',zh:'麒麟',py:'qílín',ja:'チーリン（聖獣）',r:'E',d:'やさしい心の人のところにあらわれる伝説の生きもの。',
+ {id:'ql',zh:'麒麟',py:'qílín',ja:'チーリン',r:'E',d:'やさしい心の人のところにあらわれる伝説の生きもの。',
   svg:()=>SH+sparkles('#ffd6a8')+'<path d="M50 8l5 22h-10z" fill="#ffe38f" stroke="#d6b04a" stroke-width="2" stroke-linejoin="round"/><path d="M22 40q-10-6-8-16q8 4 14 10zM78 40q10-6 8-16q-8 4-14 10z" fill="#ffd6a8" stroke="#e3a35c" stroke-width="2.5"/>'+roundB('#fff1d6','#e3a35c',30,60)+'<path d="M24 50q-6 8 0 16M76 50q6 8 0 16" stroke="#d3c7ff" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="40" cy="80" r="3" fill="#ffd6a8"/><circle cx="60" cy="80" r="3" fill="#ffd6a8"/><circle cx="50" cy="84" r="3" fill="#ffd6a8"/>'+face(50,58,11,'big')},
  {id:'fh',zh:'凤凰',py:'fènghuáng',ja:'鳳凰',r:'E',d:'虹色の羽をもつ伝説の鳥。めでたいことの前ぶれ。',
   svg:()=>SH+sparkles('#ffbfd2')+'<path d="M50 30q-12-18-2-24q0 12 6 18q2-12 12-16q-6 10-6 22" fill="#ffd6a8" stroke="#e3a35c" stroke-width="2"/><path d="M22 56c-14-6-16-20-8-28c4 12 14 16 22 18zM78 56c14-6 16-20 8-28c-4 12-14 16-22 18z" fill="#ffbfd2" stroke="#e58aa8" stroke-width="2.5" stroke-linejoin="round"/>'+roundB('#ffe3ec','#e58aa8',27,60)+'<path d="M40 86q-8 6-16 4M50 88v8M60 86q8 6 16 4" stroke="#d3c7ff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M47 64l3 4 3-4z" fill="#ffd29e"/>'+face(50,57,10,'happy')},
@@ -867,11 +868,11 @@ function vGacha(){
  ${p<G1?`<p class="note" style="margin:0">あと ${G1-p} XP で回せるよ。レッスン1回で10〜15 XP。</p>`:''}</div></div>
  <details class="rates"><summary>出る確率</summary><div>${RAR.map(r=>`<span class="rb" style="--rc:${r.c};--rd:${r.d}">${r.n}</span> ${r.p}%（${CHARS.filter(c=>c.r===r.k).length}体）`).join('<br>')}</div></details>
  <h3 class="ch3">コレクション <span class="note">${have} / ${CHARS.length}</span></h3>
- ${RAR.map(r=>{const cs=CHARS.filter(c=>c.r===r.k);return `<div class="rh"><span class="rb" style="--rc:${r.c};--rd:${r.d}">${r.n}</span></div><div class="cgrid">${cs.map(c=>{const n=col[c.id];return n?`<button class="cc" style="--rc:${r.c};--rd:${r.d}" data-a="cdet" data-id="${c.id}">${charSVG(c)}<span class="zh">${esc(c.zh)}</span>${n>1?`<i class="cn">×${n}</i>`:''}</button>`:`<div class="cc lock" style="--rc:${r.c};--rd:${r.d}">${r.k==='S'?'<div class="q">？</div>':charSVG(c,1)}<span>？？？</span></div>`}).join('')}</div>`}).join('')}
+ ${RAR.map(r=>{const cs=CHARS.filter(c=>c.r===r.k);return `<div class="rh"><span class="rb" style="--rc:${r.c};--rd:${r.d}">${r.n}</span></div><div class="cgrid">${cs.map(c=>{const n=col[c.id];return n?`<button class="cc" style="--rc:${r.c};--rd:${r.d}" data-a="cdet" data-id="${c.id}">${charSVG(c)}<span class="nm">${esc(c.ja)}</span>${n>1?`<i class="cn">×${n}</i>`:''}</button>`:`<div class="cc lock" style="--rc:${r.c};--rd:${r.d}">${r.k==='S'?'<div class="q">？</div>':charSVG(c,1)}<span>？？？</span></div>`}).join('')}</div>`}).join('')}
  </section>`;
 }
 function cdet(id){const c=CHARM[id],r=rarOf(c.r),n=(S.col||{})[id]||0;
- document.getElementById('dbox').innerHTML=`<div class="cdet" style="--rc:${r.c};--rd:${r.d}"><span class="rb">${r.n}</span><div class="big">${charSVG(c)}</div><div class="zh" style="font-size:30px;font-weight:700">${esc(c.zh)}</div><div class="py">${esc(c.py)}</div><div style="font-weight:800">${esc(c.ja)}</div><p class="note" style="font-weight:400">${esc(c.d)}</p><p class="note" style="margin:0">持っている数：${n}</p><div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn g" data-a="say" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="dno" style="flex:1">閉じる</button></div></div>`;
+ document.getElementById('dbox').innerHTML=`<div class="cdet" style="--rc:${r.c};--rd:${r.d}"><span class="rb">${r.n}</span><div class="big">${charSVG(c)}</div><div style="font-size:26px;font-weight:800">${esc(c.ja)}</div><div class="py">中国語：<span class="zh">${esc(c.zh)}</span>（${esc(c.py)}）</div><p class="note" style="font-weight:400">${esc(c.d)}</p><p class="note" style="margin:0">持っている数：${n}</p><div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn g" data-a="say" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="dno" style="flex:1">閉じる</button></div></div>`;
  dlg.hidden=false;speak(c.zh)}
 function gachaShow(res){
  const best=res.reduce((a,x)=>RAR.indexOf(rarOf(x.c.r))>RAR.indexOf(rarOf(a.c.r))?x:a,res[0]),bi=RAR.indexOf(rarOf(best.c.r)),br=rarOf(best.c.r);
@@ -882,10 +883,10 @@ function gachaShow(res){
  const open=()=>{if(opened)return;opened=true;
   if(bi>=3){sfx('chest');setTimeout(()=>confetti(bi>=4?90:50),200)}else sfx(bi>=2?'combo':'pop');vib(bi>=3?[30,40,60]:20);
   if(res.length===1){const {c,isNew}=res[0],r=rarOf(c.r);
-   gx.innerHTML=`<div class="rv r${r.k}" style="--rc:${r.c};--rd:${r.d}">${RAR.indexOf(r)>=3?'<div class="ray"></div>':''}<span class="rb">${r.n}</span>${isNew?'<span class="nw">NEW!</span>':''}<div class="big">${charSVG(c)}</div><div class="zh" style="font-size:30px;font-weight:700">${esc(c.zh)}</div><div class="py">${esc(c.py)}</div><div style="font-weight:800">${esc(c.ja)}</div><div class="row" style="display:flex;gap:8px;margin-top:12px"><button class="btn g" data-a="gxsay" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="gxclose" style="flex:1">OK</button></div></div>`;
+   gx.innerHTML=`<div class="rv r${r.k}" style="--rc:${r.c};--rd:${r.d}">${RAR.indexOf(r)>=3?'<div class="ray"></div>':''}<span class="rb">${r.n}</span>${isNew?'<span class="nw">NEW!</span>':''}<div class="big">${charSVG(c)}</div><div style="font-size:26px;font-weight:800">${esc(c.ja)}</div><div class="py">中国語：<span class="zh">${esc(c.zh)}</span>（${esc(c.py)}）</div><div class="row" style="display:flex;gap:8px;margin-top:12px"><button class="btn g" data-a="gxsay" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="gxclose" style="flex:1">OK</button></div></div>`;
    setTimeout(()=>speak(c.zh),500);
   }else{
-   gx.innerHTML=`<div class="rv ten"><div class="tg">${res.map(({c,isNew},i)=>{const r=rarOf(c.r);return `<div class="tc r${r.k}" style="--rc:${r.c};--rd:${r.d};animation-delay:${RM()?0:i*.12}s">${isNew?'<span class="nw">NEW</span>':''}${charSVG(c)}<span class="zh">${esc(c.zh)}</span></div>`}).join('')}</div><button class="btn" data-a="gxclose" style="width:100%;margin-top:12px">OK</button></div>`;
+   gx.innerHTML=`<div class="rv ten"><div class="tg">${res.map(({c,isNew},i)=>{const r=rarOf(c.r);return `<div class="tc r${r.k}" style="--rc:${r.c};--rd:${r.d};animation-delay:${RM()?0:i*.12}s">${isNew?'<span class="nw">NEW</span>':''}${charSVG(c)}<span class="nm">${esc(c.ja)}</span></div>`}).join('')}</div><button class="btn" data-a="gxclose" style="width:100%;margin-top:12px">OK</button></div>`;
   }
   const b=gx.querySelector('[data-a=gxclose]');if(b)b.focus();
  };
