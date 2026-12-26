@@ -212,6 +212,16 @@ li b{font-family:"Noto Sans SC",sans-serif;color:var(--acc)}
 .icard span{color:var(--mut);font-size:14px;font-weight:700;display:block}
 .gram{background:var(--card);border-radius:22px;padding:20px}
 .gram h3{font-size:23px;font-weight:800;margin-bottom:8px}.gram li{margin:6px 0}
+.t5s{background:var(--card);border-radius:18px;padding:18px;font-size:20px;line-height:1.6;margin-bottom:16px}
+.expl{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:16px;font-size:15px;line-height:1.7}
+.expl h4{margin:0 0 6px;font-size:15px;color:var(--acc)}.expl .en1{font-weight:700;margin-bottom:4px}
+.expl .tr>div{margin:2px 0}.expl .tr .ok{background:var(--mintl);border-radius:8px;padding:0 6px}
+.aiout{white-space:pre-wrap;line-height:1.7;font-size:15px}
+.aibox{border-top:2px dashed var(--line);margin-top:12px;padding-top:12px;display:grid;gap:10px}
+.aibox .me{justify-self:end}.aibox .cin{position:static;padding:0}
+.tstat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tstat>div{border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:grid}
+.tstat span{font-size:13px;color:var(--mut);font-weight:700}.tstat b{font-size:26px}.tstat small{color:var(--mut)}
+.bars{display:grid;gap:6px}.bars .r{display:flex;align-items:center;gap:8px;font-size:14px}.bars .r>span:first-child{width:5.5em}.bars .b{flex:1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bars .b i{display:block;height:100%;background:var(--mintd)}
 .lf{border-top:2px solid var(--line)}
 .lf .in{max-width:680px;margin:0 auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .lf .msg{flex:1;min-width:200px}
@@ -350,61 +360,130 @@ const DRILL=[
 ['那个/nàge 多少/duōshao 钱/qián ？=あれ|は|いくら|ですか','二十/èrshí 块/kuài 钱/qián 。=20元|です','太/tài 便宜/piányi 了/le ！=安|すぎます','这个/zhège 太/tài 贵/guì 了/le 。=これ|は|高|すぎます','我/wǒ 买/mǎi 了/le 这个/zhège 。=私|は|これ|を|買いました','茶/chá 多少/duōshao 钱/qián ？=お茶|は|いくら|ですか'],
 ['那个/nàge 很/hěn 小/xiǎo 。=あれ|は|小さい|です','茶/chá 比/bǐ 咖啡/kāfēi 便宜/piányi 。=お茶|は|コーヒー|より|安い|です','今天/jīntiān 比/bǐ 昨天/zuótiān 冷/lěng 。=今日|は|昨日|より|寒い|です','米饭/mǐfàn 很/hěn 好吃/hǎochī 。=ご飯|は|おいしい|です','明天/míngtiān 更/gèng 热/rè 。=明日|は|もっと|暑い|です','他/tā 比/bǐ 我/wǒ 大/dà 。=彼|は|私|より|年上|です']
 ];
-/* ===== 英語コース（日常会話＋TOEIC） ===== */
+/* ===== 英語コース（高校基礎〜TOEIC頻出） ===== */
 const RAW_EN=[
-{t:"あいさつと自己紹介",w:"hello//こんにちは;meet//会う;name//名前;from//〜から・〜出身;colleague//同僚;company//会社;new//新しい;busy//忙しい",
- g:{t:"be動詞 am / is / are",n:["主語によって <b>am</b>（I）・<b>is</b>（he / she / it）・<b>are</b>（you / we / they）を使い分けます。","疑問文は be動詞を主語の前に出します：<b>Is</b> he a teacher?","否定文は be動詞のあとに <b>not</b>：It <b>is not</b> cold. 話し言葉では isn't / aren't と短くします。"],
-  s:["I am a student.=私|は|学生|です","She is my colleague.=彼女|は|私の|同僚|です","Are you from Japan?=あなた|は|日本|出身|ですか","My name is Ken.=私の|名前|は|ケン|です","We are not busy today.=私たち|は|今日|忙しく|ありません"],
-  f:["am","is","are","not"],d:["be","do","does","was"]}},
-{t:"毎日の生活",w:"get up//起きる;breakfast//朝食;usually//ふだんは;always//いつも;office//オフィス・会社;train//電車;finish//終える;weekend//週末",
- g:{t:"一般動詞の現在形と三単現の -s",n:["習慣は<b>現在形</b>で表します：I <b>walk</b> to school.","主語が he / she / it（三人称単数）のときは動詞に <b>-s</b> をつけます：She <b>plays</b> tennis.","否定は <b>don't / doesn't＋動詞の原形</b>、疑問は <b>Do / Does</b> を文頭に。usually・always は一般動詞の前に置きます。"],
-  s:["I get up at six.=私|は|6時に|起きます","He usually takes the train.=彼|は|ふだん|電車に|乗ります","She always eats breakfast.=彼女|は|いつも|朝食を|食べます","Do you work on weekends?=あなた|は|週末に|働きますか","He doesn't work on Sunday.=彼|は|日曜日に|働きません"],
-  f:["usually","always","doesn't","Do","takes","eats"],d:["does","take","eat","is"]}},
-{t:"時間と予定",w:"meeting//会議;schedule//予定・スケジュール;morning//朝・午前;afternoon//午後;Monday//月曜日;April//4月;until//〜まで;by//〜までに",
- g:{t:"時を表す前置詞 at / on / in",n:["時刻には <b>at</b>：at noon（正午に）","曜日・日付には <b>on</b>：on Friday（金曜日に）","月・年・午前午後には <b>in</b>：in 2025、in the evening。<b>until</b> は「〜までずっと」、<b>by</b> は「〜までに（期限）」です。"],
-  s:["The meeting starts at ten.=会議|は|10時に|始まります","I have a meeting on Monday.=私|は|月曜日に|会議が|あります","The event is in April.=イベント|は|4月に|あります","I work until five.=私|は|5時まで|働きます","Please send it by Friday.=金曜日までに|それを|送って|ください"],
-  f:["at","on","in","until","by"],d:["to","for","of","from"]}},
-{t:"買い物とお金",w:"price//値段;expensive//高い;cheap//安い;discount//割引;receipt//レシート・領収書;cash//現金;pay//払う;store//店",
- g:{t:"How much / How many と数えられる名詞",n:["値段や量（数えられない名詞）をたずねるときは <b>How much</b>：How much water do you need?","数をたずねるときは <b>How many＋複数形</b>：How many pens do you have?","肯定文では <b>some</b>、疑問文・否定文では <b>any</b> をよく使います。"],
-  s:["How much is this bag?=この|かばん|は|いくら|ですか","How many tickets do you need?=チケット|は|何枚|必要|ですか","Can I pay by cash?=現金で|払えますか","Do you have any discounts?=割引|は|何か|ありますか","This store is cheap.=この|店|は|安い|です"],
-  f:["much","many","any","some"],d:["more","few","little","lot"]}},
-{t:"電話とメール",w:"call//電話する;message//伝言・メッセージ;available//都合がつく・手があいている;reply//返信する;attach//添付する;confirm//確認する;contact//連絡する;soon//すぐに",
- g:{t:"お願いの言い方 Can / Could / Would / Will",n:["<b>Can you 〜?</b> は「〜してくれる？」、<b>Could you 〜?</b> はよりていねいな「〜していただけますか」。","<b>Would you like to 〜?</b> は「〜なさいますか」と相手の希望をたずねる言い方です。","<b>I will 〜</b> はその場で決めたこと「〜します」。助動詞のあとの動詞は<b>原形</b>です。"],
-  s:["Could you call me back?=折り返し|お電話|いただけますか","Can I leave a message?=伝言を|残しても|いいですか","I will reply soon.=すぐに|返信します","Would you like to leave a message?=伝言を|残されますか","Could you confirm the date?=日付を|確認して|いただけますか"],
-  f:["Could","Can","will","Would"],d:["Should","Must","Did","Do"]}},
-{t:"旅行と出張",w:"flight//飛行機の便;reservation//予約;hotel//ホテル;passport//パスポート;delay//遅れ;arrive//到着する;leave//出発する;airport//空港",
- g:{t:"過去形（規則動詞・不規則動詞）",n:["過去のことは<b>過去形</b>：規則動詞は <b>-ed</b> をつけます（arrive → arrived）。","不規則動詞は形を覚えます：go → <b>went</b>、take → <b>took</b>、leave → <b>left</b>。","be動詞の過去は <b>was / were</b>、否定・疑問は <b>didn't / Did＋原形</b> です。"],
-  s:["The flight was late.=その|便|は|遅れました","We arrived at the hotel.=私たち|は|ホテルに|到着しました","I made a reservation.=私|は|予約を|しました","She left for Osaka yesterday.=彼女|は|昨日|大阪へ|出発しました","Did you bring your passport?=パスポートを|持ってきましたか"],
-  f:["was","arrived","made","left","Did"],d:["is","arrive","make","leave"]}},
-{t:"レストラン",w:"menu//メニュー;order//注文する;recommend//すすめる;table//テーブル・席;bill//お会計;dessert//デザート;delicious//とてもおいしい;water//水",
- g:{t:"I'd like 〜 / Would you like 〜?",n:["<b>I'd like＋名詞</b>（I would like の短縮）で「〜をお願いします」とていねいに注文できます。","<b>I'd like to＋動詞</b> で「〜したいのですが」。","店員の <b>Would you like 〜?</b> は「〜はいかがですか」。答えは Yes, please. / No, thank you.。"],
-  s:["I'd like some water.=お水を|お願いします","I'd like to order now.=今|注文したい|のですが","Would you like dessert?=デザート|は|いかがですか","What do you recommend?=何が|おすすめ|ですか","Can we have the bill?=お会計を|お願いできますか"],
-  f:["like","to","Would","recommend"],d:["likes","for","want","with"]}},
-{t:"会議と仕事",w:"agenda//議題;deadline//締め切り;report//報告書;project//プロジェクト;discuss//話し合う;submit//提出する;manager//部長・責任者;client//顧客・取引先",
- g:{t:"現在完了 have / has＋過去分詞",n:["<b>have / has＋過去分詞</b> で「（もう）〜した」と、今につながる完了を表します。","<b>already</b>（もう）は肯定文、<b>yet</b> は疑問文で「もう〜？」、否定文で「まだ〜ない」。","経験は「〜したことがある」：I have <b>been</b> to London."],
-  s:["I have finished the report.=私|は|報告書を|書き終えました","She has already left.=彼女|は|もう|帰りました","Have you met the client?=その|顧客に|会ったことが|ありますか","We haven't discussed it yet.=私たち|は|まだ|それを|話し合って|いません","The manager has read the agenda.=部長|は|議題を|読みました"],
-  f:["have","has","already","yet","finished"],d:["had","is","did","do"]}},
-{t:"求人と人事",w:"position//職・ポジション;apply//応募する;experience//経験;interview//面接;hire//雇う;salary//給料;candidate//候補者;employee//社員",
- g:{t:"受け身 be動詞＋過去分詞",n:["<b>be動詞＋過去分詞</b> で「〜される・〜された」。","する人を言うときは <b>by 〜</b>：This song was written <b>by</b> her.","TOEIC では「主語が動作をするのか、されるのか」で能動か受け身かを選ぶ問題がよく出ます。"],
-  s:["He was hired last month.=彼|は|先月|採用されました","The interview is held on Monday.=面接|は|月曜日に|行われます","The position was filled.=その|職|は|埋まりました","Salaries are paid monthly.=給料|は|毎月|支払われます","The report was written by a new employee.=その|報告書|は|新入社員に|よって|書かれました"],
-  f:["was","is","are","by","hired"],d:["has","did","for","from"]}},
-{t:"比べる・提案する",w:"better//よりよい;best//いちばんよい;option//選択肢;suggest//提案する;improve//改善する;popular//人気がある;than//〜より;fast//速い",
- g:{t:"比較級・最上級",n:["2つを比べるときは <b>-er than</b>：taller than。長い語は <b>more 〜 than</b>：more useful than。","3つ以上の中で「いちばん」は <b>the -est</b> / <b>the most 〜</b>。","good の比較級は <b>better</b>、最上級は <b>best</b> と形が変わります。"],
-  s:["This option is better.=この|選択肢の|ほうが|よい|です","Trains are faster than buses.=電車|は|バスより|速い|です","This is the most popular plan.=これ|が|いちばん|人気の|プランです","I suggest a new idea.=私|は|新しい|案を|提案します","We need to improve sales.=私たち|は|売上を|改善する|必要が|あります"],
-  f:["better","than","most","the","faster"],d:["that","much","very","best"]}}
+{t:"職場と自己紹介",w:"employee//社員・従業員;colleague//同僚;department//部署;responsible//責任がある;attend//出席する;prepare//準備する;recently//最近;currently//現在",
+ g:{t:"時制の使い分け（現在・現在進行・過去）",n:["<b>現在形</b>は習慣や事実：She <b>works</b> in sales.（営業部で働いている）","<b>現在進行形</b>（am / is / are＋-ing）は「今まさに・一時的に」：He <b>is staying</b> in Paris this week.","<b>過去形</b>は終わったこと。recently（最近）は過去形とも現在完了とも使えます。"],
+  s:["I work in the sales department.=私|は|営業部で|働いています","She is currently preparing a report.=彼女|は|現在|報告書を|準備しています","He joined our company recently.=彼|は|最近|わが社に|入社しました","Who is responsible for this project?=このプロジェクトの|責任者|は|誰|ですか","All employees attended the meeting yesterday.=昨日|社員|全員が|会議に|出席しました"],
+  f:["is","joined","attended","responsible","currently"],d:["was","join","attending","responsibility"]}},
+{t:"依頼とメール",w:"request//依頼する・依頼;available//手があいている・入手できる;confirm//確認する;attach//添付する;appreciate//感謝する;inform//知らせる;response//返答;immediately//すぐに",
+ g:{t:"ていねいな依頼 Could you / Would you mind 〜ing",n:["<b>Could you＋原形？</b>は「〜していただけますか」。Can you よりていねいです。","<b>Would you mind＋-ing？</b>は「〜していただいてもかまいませんか」。mind の後は<b>動名詞</b>。","<b>I would appreciate it if you could 〜</b> は、メールでよく使う最もていねいな依頼です。"],
+  s:["Could you confirm the meeting time?=会議の|時間を|確認して|いただけますか","Would you mind sending the file again?=ファイルを|もう一度|送って|いただけますか","I have attached the document you requested.=ご依頼の|書類を|添付しました","We appreciate your quick response.=迅速な|ご返答に|感謝いたします","Please inform me if you are available.=ご都合が|よければ|お知らせ|ください"],
+  f:["Could","mind","sending","attached","appreciate"],d:["send","attach","Would","Should"]}},
+{t:"出張と旅行",w:"reservation//予約;departure//出発;delay//遅れ・遅らせる;destination//目的地;passenger//乗客;luggage//手荷物;cancel//中止する・取り消す;on time//時間どおりに",
+ g:{t:"不定詞（目的・〜するための）",n:["<b>to＋原形</b>で「〜するために」（目的）：I went there <b>to meet</b> a client.","名詞のあとの to＋原形は「〜するための・〜すべき」：a lot of work <b>to do</b>","<b>in order to</b> 〜 は目的をはっきり言う表現で、TOEIC の文書によく出ます。"],
+  s:["I called the hotel to make a reservation.=予約を|するために|ホテルに|電話しました","The flight was delayed because of the snow.=雪の|ため|便が|遅れました","Passengers must check their luggage here.=乗客|は|ここで|手荷物を|預けなければ|なりません","She went to Osaka to visit a client.=彼女|は|顧客を|訪ねるために|大阪へ|行きました","The train left on time.=電車|は|時間どおりに|出発しました"],
+  f:["to","make","visit","delayed","must"],d:["for","making","visited","delay"]}},
+{t:"買い物とサービス",w:"purchase//購入する・購入;receipt//領収書;discount//割引;refund//返金;customer//顧客;product//製品;quality//品質;exchange//交換する",
+ g:{t:"動名詞と不定詞の使い分け",n:["<b>enjoy / finish / avoid / consider＋-ing</b>（動名詞をとる動詞）","<b>want / decide / plan / hope＋to＋原形</b>（不定詞をとる動詞）","前置詞のあとは必ず動名詞：Thank you <b>for coming</b>."],
+  s:["Customers can get a refund within 30 days.=顧客|は|30日|以内なら|返金を|受けられます","Please keep your receipt to exchange the product.=製品を|交換するには|領収書を|保管して|ください","We decided to purchase new computers.=私たち|は|新しい|パソコンを|購入する|ことに|決めました","Thank you for choosing our products.=当社の|製品を|お選びいただき|ありがとうございます","He finished checking the quality.=彼|は|品質の|確認を|終えました"],
+  f:["to","choosing","checking","purchase","within"],d:["choose","check","purchasing","during"]}},
+{t:"会議と決定",w:"agenda//議題;deadline//締め切り;discuss//話し合う;propose//提案する;decision//決定;conference//会議・協議会;participant//参加者;postpone//延期する",
+ g:{t:"受け身（進行形・完了形・助動詞）",n:["基本は <b>be動詞＋過去分詞</b>：The room <b>is cleaned</b> every day.","進行形の受け身 <b>is being＋過去分詞</b>、完了形の受け身 <b>has been＋過去分詞</b>。","助動詞の受け身は <b>will be / must be＋過去分詞</b>。"],
+  s:["The meeting has been postponed until Friday.=会議|は|金曜日まで|延期されました","A new plan was proposed by the manager.=新しい|計画が|部長に|よって|提案されました","The final decision will be made next week.=最終|決定|は|来週|下されます","The deadline is being discussed now.=締め切り|は|今|話し合われて|います","All participants must be registered by Monday.=参加者|全員|月曜日までに|登録されなければ|なりません"],
+  f:["been","by","be","being","postponed"],d:["being","from","been","postpone"]}},
+{t:"求人と採用",w:"position//職・ポジション;apply//応募する;experience//経験;candidate//候補者;interview//面接;hire//雇う;salary//給料;qualified//資格のある・適任の",
+ g:{t:"現在完了（継続・経験）と since / for",n:["<b>have / has＋過去分詞</b>で「（ずっと）〜している」（継続）：I have lived here <b>for</b> ten years.","<b>since</b>＋起点（〜以来）、<b>for</b>＋期間（〜の間）。","経験は <b>have been to</b>（行ったことがある）、<b>ever / never</b> と一緒に使います。"],
+  s:["She has worked here since 2019.=彼女|は|2019年から|ここで|働いています","We have interviewed five candidates.=私たち|は|5人の|候補者を|面接しました","He has never applied for a job abroad.=彼|は|海外の|仕事に|応募した|ことが|ありません","The company hired three qualified engineers.=その|会社|は|適任の|技術者を|3人|雇いました","I have had this position for two years.=私|は|2年間|この|職に|就いています"],
+  f:["since","for","has","never","have"],d:["from","during","had","ever"]}},
+{t:"オフィスと設備",w:"equipment//設備・機器;repair//修理する;supply//備品・供給;document//書類;submit//提出する;install//設置する;maintenance//保守・点検;replace//取り替える",
+ g:{t:"関係代名詞 who / which / that",n:["人を説明するときは <b>who</b>：the man <b>who</b> lives next door","物を説明するときは <b>which</b>：the bag <b>which</b> I bought","<b>that</b> は人にも物にも使えます。目的格（〜を）の関係代名詞は省略できます。"],
+  s:["The technician who repaired the printer is here.=プリンターを|修理した|技術者が|来ています","Please submit the documents that I sent you.=お送りした|書類を|提出して|ください","We need to replace the equipment which is broken.=壊れている|機器を|取り替える|必要が|あります","The new software was installed yesterday.=新しい|ソフトウェアが|昨日|インストールされました","Office supplies are kept in this room.=事務用品|は|この|部屋に|保管されています"],
+  f:["who","that","which","installed","kept"],d:["whose","what","where","install"]}},
+{t:"売上とマーケティング",w:"increase//増える・増加;decrease//減る・減少;sales//売上;compete//競争する;improve//改善する;survey//調査;advertise//広告する;profit//利益",
+ g:{t:"比較（as 〜 as / 比較級 / 最上級）",n:["<b>as＋原級＋as</b>「〜と同じくらい」、否定は not as 〜 as「〜ほど…ない」。","比較級を強めるときは <b>much / far</b>：<b>much</b> cheaper（ずっと安い）","<b>the＋最上級＋in / of</b>「〜の中でいちばん」。"],
+  s:["Sales increased by ten percent this year.=今年|売上|は|10パーセント|増えました","Our profit is much higher than last year.=当社の|利益|は|昨年より|ずっと|高い|です","This is the most effective way to advertise.=これ|が|いちばん|効果的な|宣伝|方法です","The new model is not as expensive as the old one.=新型|は|旧型ほど|高く|ありません","The survey shows that customers want better service.=調査に|よると|顧客|は|よりよい|サービスを|望んでいます"],
+  f:["much","than","most","as","by"],d:["more","then","very","so"]}},
+{t:"イベントと案内",w:"event//行事・イベント;location//場所;register//登録する;announce//発表する;ceremony//式典;invite//招待する;organize//準備する・企画する;refreshments//軽食",
+ g:{t:"接続詞 although / because / unless / while",n:["<b>although</b>「〜だけれども」、<b>because</b>「〜なので」。","<b>unless</b>「〜しない限り」＝ if 〜 not。","<b>while</b>「〜する間に・〜する一方で」。TOEIC Part 5 では、文の意味から接続詞を選ぶ問題がよく出ます。"],
+  s:["Although it rained, many people came to the event.=雨が|降ったが|多くの|人が|イベントに|来ました","You cannot enter unless you register online.=オンラインで|登録しない|限り|入場|できません","Refreshments will be served while the guests wait.=ゲストが|待っている|間に|軽食が|出されます","The ceremony was moved because the location changed.=場所が|変わったので|式典|は|移されました","We invited all employees to the party.=私たち|は|社員|全員を|パーティーに|招待しました"],
+  f:["Although","unless","while","because","invited"],d:["Despite","if","during","so"]}},
+{t:"契約と提案",w:"contract//契約;agreement//合意・協定;suggest//提案する;option//選択肢;benefit//利益・恩恵;condition//条件;offer//申し出る・申し出;consider//よく考える",
+ g:{t:"if の条件文と仮定法過去",n:["実際に起こりうる条件は <b>If＋現在形, will＋原形</b>：If it rains, we will stay home.","現実と違う仮定は<b>仮定法過去</b>：<b>If＋過去形, would＋原形</b>「もし〜なら、…だろうに」。","仮定法では be動詞は主語に関係なく <b>were</b> をよく使います：If I <b>were</b> you, 〜"],
+  s:["If you sign the contract today, we will offer a discount.=本日|契約に|署名いただければ|割引を|ご提供します","If I were you, I would accept the offer.=私が|あなた|なら|その|申し出を|受けるでしょう","We should consider other options.=私たち|は|ほかの|選択肢も|検討すべきです","I suggest that we review the conditions.=条件を|見直す|ことを|提案します","Both companies reached an agreement.=両社|は|合意に|達しました"],
+  f:["will","were","would","should","reached"],d:["would","was","will","must"]}}
 ];
 const DRILL_EN=[
-["He is a new employee.=彼|は|新しい|社員|です","Is she busy now?=彼女|は|今|忙しい|ですか","They are my colleagues.=彼ら|は|私の|同僚|です","I am not from Tokyo.=私|は|東京|出身では|ありません","Nice to meet you.=はじめまして","Is this your company?=これ|は|あなたの|会社|ですか"],
-["She gets up early.=彼女|は|早く|起きます","I usually walk to the office.=私|は|ふだん|会社まで|歩きます","Does he eat breakfast?=彼|は|朝食を|食べますか","We always finish at six.=私たち|は|いつも|6時に|終わります","She doesn't take the train.=彼女|は|電車に|乗りません","I go to the gym on weekends.=私|は|週末に|ジムへ|行きます"],
-["The store opens at nine.=その|店|は|9時に|開きます","I am free on Tuesday.=私|は|火曜日|あいています","We have a meeting in the afternoon.=私たち|は|午後に|会議が|あります","The sale ends on May 5.=セール|は|5月5日に|終わります","Please finish it by noon.=正午までに|終えて|ください","I will wait until three.=3時まで|待ちます"],
-["How much is the ticket?=チケット|は|いくら|ですか","How many people are coming?=何人|来ますか","Here is your receipt.=こちらが|レシート|です","I don't have any cash.=現金を|まったく|持っていません","This bag is too expensive.=この|かばん|は|高すぎます","I'd like some coffee.=コーヒーを|お願いします"],
-["Can you send me the file?=ファイルを|送ってくれますか","Could you attach the document?=書類を|添付して|いただけますか","I will contact you tomorrow.=明日|ご連絡します","Is Mr. Brown available?=ブラウンさん|は|いらっしゃいますか","Would you like some help?=お手伝い|しましょうか","Can I call you later?=あとで|電話しても|いいですか"],
-["Our flight was delayed.=私たちの|便|は|遅れました","I went to the airport by bus.=私|は|バスで|空港へ|行きました","The train left at noon.=電車|は|正午に|出発しました","We were at the hotel.=私たち|は|ホテルに|いました","Did the flight arrive on time?=その|便|は|時間どおりに|着きましたか","I didn't book a hotel.=私|は|ホテルを|予約|しませんでした"],
-["I'd like a table for two.=2人用の|席を|お願いします","Would you like some coffee?=コーヒー|は|いかがですか","I'd like to see the menu.=メニューを|見たいの|ですが","This dessert is delicious.=この|デザート|は|とても|おいしいです","Are you ready to order?=ご注文|は|お決まり|ですか","I recommend the fish.=魚料理が|おすすめ|です"],
-["I have already submitted the report.=私|は|もう|報告書を|提出しました","Has the meeting started yet?=会議|は|もう|始まりましたか","We have discussed the deadline.=私たち|は|締め切りについて|話し合いました","He hasn't called the client yet.=彼|は|まだ|顧客に|電話して|いません","They have finished the project.=彼ら|は|プロジェクトを|終えました","Have you read the agenda?=議題を|読みましたか"],
-["The candidate was interviewed today.=その|候補者|は|今日|面接を|受けました","Many people applied for the position.=多くの|人が|その|職に|応募しました","She was hired as a manager.=彼女|は|部長として|採用されました","The meeting was canceled.=会議|は|中止されました","English is spoken here.=ここでは|英語が|話されています","The office is cleaned every day.=オフィス|は|毎日|掃除されます"],
-["This room is bigger than that one.=この|部屋|は|あの部屋より|大きい|です","She is the best candidate.=彼女|が|いちばん|よい|候補者です","This plan is cheaper.=この|プランの|ほうが|安い|です","Which option is more popular?=どちらの|選択肢が|より|人気|ですか","He runs faster than me.=彼|は|私より|速く|走ります","Let's improve our service.=私たちの|サービスを|改善|しましょう"]
+["He is meeting a client right now.=彼|は|今|顧客と|会っています","Our department moved to the fifth floor.=私たちの|部署|は|5階に|移りました","She usually prepares the materials.=彼女|は|ふだん|資料を|準備します","I am responsible for training new employees.=私|は|新入社員の|研修を|担当しています","Several colleagues attended the seminar.=何人かの|同僚が|セミナーに|出席しました","He currently lives near the office.=彼|は|現在|会社の|近くに|住んでいます"],
+["Could you send me the updated schedule?=最新の|予定表を|送って|いただけますか","Would you mind waiting a few minutes?=数分|お待ち|いただけますか","Please reply to this email immediately.=このメールに|すぐ|返信して|ください","I would appreciate it if you could help me.=手伝って|いただけると|ありがたいです","The item you requested is not available.=ご依頼の|商品|は|在庫が|ありません","We will inform you of the results.=結果を|お知らせします"],
+["Our departure was delayed for two hours.=出発|は|2時間|遅れました","I need to cancel my reservation.=予約を|取り消す|必要が|あります","What is your final destination?=最終|目的地|は|どこ|ですか","She arrived early to check in.=彼女|は|チェックインするために|早く|着きました","Passengers are asked to wait at the gate.=乗客|は|ゲートで|お待ちくださいと|言われています","I have a lot of work to do.=私|は|やる|べき|仕事が|たくさん|あります"],
+["Would you like to exchange this item?=この|商品を|交換|なさいますか","We are considering offering a discount.=割引の|提供を|検討しています","I want to return this product.=この|製品を|返品|したいです","Customers enjoy shopping at our store.=お客様|は|当店での|買い物を|楽しんでいます","The quality of this product is excellent.=この|製品の|品質|は|すばらしい|です","Please avoid using the machine at night.=夜間|は|その|機械の|使用を|避けて|ください"],
+["The agenda was sent to all participants.=議題|は|参加者|全員に|送られました","The conference will be held in Tokyo.=会議|は|東京で|開かれます","A decision has not been made yet.=決定|は|まだ|下されて|いません","The deadline was extended by one week.=締め切り|は|1週間|延長されました","Many ideas were proposed at the meeting.=会議では|多くの|案が|出されました","The new rules must be followed by everyone.=新しい|規則|は|全員が|従わなければ|なりません"],
+["How long have you worked for this company?=この|会社で|どのくらい|働いて|いますか","Many people have applied for the position.=多くの|人が|その|職に|応募しました","She has a lot of experience in marketing.=彼女|は|マーケティングの|経験が|豊富です","We have not hired anyone yet.=まだ|誰も|採用して|いません","The salary depends on your experience.=給料|は|経験に|よって|決まります","He has been to the head office twice.=彼|は|本社に|2回|行った|ことが|あります"],
+["The man who called you is waiting outside.=あなたに|電話した|男性が|外で|待っています","This is the printer that needs repair.=これ|が|修理が|必要な|プリンターです","Regular maintenance is required for this equipment.=この|機器には|定期的な|点検が|必要です","The documents which you submitted were accepted.=提出された|書類|は|受理されました","We ordered more office supplies.=事務用品を|追加で|注文しました","A new air conditioner will be installed tomorrow.=新しい|エアコンが|明日|設置されます"],
+["Our sales decreased last month.=先月|売上が|減りました","We need to compete with larger companies.=もっと|大きな|会社と|競争する|必要が|あります","This product is as popular as the old one.=この|製品|は|旧製品と|同じくらい|人気です","We plan to advertise on social media.=SNSで|宣伝する|予定です","The results of the survey were surprising.=調査の|結果|は|意外な|ものでした","This year was the best year in our history.=今年|は|当社の|歴史で|最高の|年でした"],
+["Please register by the end of the month.=月末までに|登録して|ください","The location of the event will be announced soon.=イベントの|場所|は|まもなく|発表されます","She organized the party for the new staff.=彼女|は|新しい|スタッフの|ための|パーティーを|企画しました","Although he was tired, he finished the work.=疲れて|いたが|彼|は|仕事を|終えました","Many guests were invited to the ceremony.=多くの|招待客が|式典に|招かれました","Please wait here while we prepare the room.=部屋を|準備する|間|ここで|お待ち|ください"],
+["The contract will be signed next week.=契約|は|来週|署名されます","There are many benefits to this option.=この|選択肢には|多くの|利点が|あります","If we had more time, we would finish the project.=もっと|時間が|あれば|プロジェクトを|終えられるのに","They offered us better conditions.=彼ら|は|よりよい|条件を|提示しました","He suggested changing the plan.=彼|は|計画の|変更を|提案しました","Please consider our proposal carefully.=私たちの|提案を|よく|ご検討|ください"]
 ];
+/* 英語の穴うめ：答えと、文法的に入らない選択肢（あいまいさを避けるため1文ずつ指定） */
+const BLANK_EN={
+"I work in the sales department.":["in","on","at","to"],
+"She is currently preparing a report.":["currently","current","currency","currents"],
+"He joined our company recently.":["recently","recent","recentness","more recent"],
+"Who is responsible for this project?":["responsible","responsibly","responsibility","responsibilities"],
+"All employees attended the meeting yesterday.":["attended","attend","attending","attends"],
+"Could you confirm the meeting time?":["confirm","confirming","confirmed","confirmation"],
+"Would you mind sending the file again?":["sending","send","to send","sent"],
+"I have attached the document you requested.":["attached","attach","attaching","attaches"],
+"We appreciate your quick response.":["response","respond","responsive","responded"],
+"Please inform me if you are available.":["available","availability","avail","availably"],
+"I called the hotel to make a reservation.":["make","making","made","makes"],
+"The flight was delayed because of the snow.":["because","although","despite","unless"],
+"Passengers must check their luggage here.":["check","checking","checked","to check"],
+"She went to Osaka to visit a client.":["visit","visiting","visited","visits"],
+"The train left on time.":["on","in","at","by"],
+"Customers can get a refund within 30 days.":["within","during","while","among"],
+"Please keep your receipt to exchange the product.":["receipt","receive","receiving","received"],
+"We decided to purchase new computers.":["purchase","purchasing","purchased","purchases"],
+"Thank you for choosing our products.":["choosing","choose","chose","to choose"],
+"He finished checking the quality.":["checking","check","to check","checked"],
+"The meeting has been postponed until Friday.":["been","being","be","was"],
+"A new plan was proposed by the manager.":["by","from","with","of"],
+"The final decision will be made next week.":["decision","decide","decisive","decided"],
+"The deadline is being discussed now.":["being","been","be","to be"],
+"All participants must be registered by Monday.":["participants","participate","participated","participating"],
+"She has worked here since 2019.":["since","for","during","from"],
+"We have interviewed five candidates.":["interviewed","interview","interviewing","interviews"],
+"He has never applied for a job abroad.":["applied","apply","applying","application"],
+"The company hired three qualified engineers.":["qualified","qualify","qualification","qualifying"],
+"I have had this position for two years.":["for","since","until","by"],
+"The technician who repaired the printer is here.":["who","which","whom","whose"],
+"Please submit the documents that I sent you.":["submit","submission","submitting","submitted"],
+"We need to replace the equipment which is broken.":["which","who","whom","what"],
+"The new software was installed yesterday.":["installed","install","installing","installation"],
+"Office supplies are kept in this room.":["kept","keep","keeping","keeps"],
+"Sales increased by ten percent this year.":["by","for","at","of"],
+"Our profit is much higher than last year.":["than","then","as","that"],
+"This is the most effective way to advertise.":["effective","effect","effectively","effects"],
+"The new model is not as expensive as the old one.":["as","than","so","more"],
+"The survey shows that customers want better service.":["better","good","best","well"],
+"Although it rained, many people came to the event.":["Although","Despite","Because of","However"],
+"You cannot enter unless you register online.":["unless","if","except","without"],
+"Refreshments will be served while the guests wait.":["while","during","between","among"],
+"The ceremony was moved because the location changed.":["because","because of","due to","despite"],
+"We invited all employees to the party.":["invited","invitation","inviting","invite"],
+"If you sign the contract today, we will offer a discount.":["sign","signed","will sign","signing"],
+"If I were you, I would accept the offer.":["would","will","am","have"],
+"We should consider other options.":["consider","considering","considered","consideration"],
+"I suggest that we review the conditions.":["review","reviewed","reviewing","to review"],
+"Both companies reached an agreement.":["agreement","agree","agreeable","agreed"],
+"He is meeting a client right now.":["meeting","meets","met","meet"],
+"Would you mind waiting a few minutes?":["waiting","wait","to wait","waited"],
+"I would appreciate it if you could help me.":["appreciate","appreciation","appreciative","appreciating"],
+"Our departure was delayed for two hours.":["departure","depart","departed","departing"],
+"Would you like to exchange this item?":["exchange","exchanging","exchanged","exchanges"],
+"We are considering offering a discount.":["offering","offer","to offer","offered"],
+"Please avoid using the machine at night.":["using","use","to use","used"],
+"The conference will be held in Tokyo.":["held","hold","holding","holds"],
+"How long have you worked for this company?":["worked","work","working","works"],
+"The man who called you is waiting outside.":["who","which","whose","what"],
+"Regular maintenance is required for this equipment.":["required","require","requiring","requirement"],
+"This product is as popular as the old one.":["as","than","more","so"],
+"Although he was tired, he finished the work.":["Although","Despite","Because of","In spite of"],
+"Please wait here while we prepare the room.":["while","during","for","among"],
+"If we had more time, we would finish the project.":["had","have","will have","having"],
+"He suggested changing the plan.":["changing","change","to change","changed"]
+};
 const PAL=[{c:'#ffbfd2',d:'#ec97b3'},{c:'#a9e8d6',d:'#74c9b2'},{c:'#d3c7ff',d:'#a998ea'},{c:'#ffd6a8',d:'#eab276'}];
 let LANG=(()=>{try{return localStorage.getItem('kango-lang')==='en'?'en':'zh'}catch(e){return 'zh'}})();
 const LN=()=>LANG==='en'?{nm:'英語',key:'e'}:{nm:'中国語',key:''};
@@ -438,7 +517,7 @@ const curStreak=()=>(S.last===todayStr()||S.last===todayStr(-1))?S.streak:0;
 
 /* ===== 音声：録音ファイル → 端末の中国語音声 → Claudeの音声 ===== */
 const AUD={"你好":0,"早上好":1,"谢谢":2,"不客气":3,"对不起":4,"没关系":5,"再见":6,"请":7,"你":8,"好":9,"吗":10,"你好吗？":11,"我":12,"很":13,"我很好。":14,"忙":15,"你忙吗？":16,"我很忙。":17,"累":18,"你累吗？":19,"他":20,"她":21,"我们":22,"老师":23,"学生":24,"朋友":25,"是":26,"我是学生。":27,"他是老师。":28,"不":29,"她不是老师。":30,"我们是朋友。":31,"你是学生吗？":32,"叫":33,"什么":34,"名字":35,"日本人":36,"中国人":37,"哪":38,"国":39,"高兴":40,"你叫什么名字？":41,"田中":42,"我叫田中。":43,"人":44,"你是哪国人？":45,"我是日本人。":46,"认识":47,"认识你很高兴。":48,"一":49,"二":50,"三":51,"四":52,"五":53,"六":54,"七":55,"八":56,"九":57,"十":58,"几":59,"岁":60,"你几岁？":61,"二十":62,"我二十岁。":63,"三十五":64,"他三十五岁。":65,"妹妹":66,"我妹妹八岁。":67,"爸爸":68,"妈妈":69,"哥哥":70,"姐姐":71,"弟弟":72,"有":73,"没有":74,"个":75,"两":76,"我有一个哥哥。":77,"她没有妹妹。":78,"你有姐姐吗？":79,"我有两个弟弟。":80,"吃":81,"喝":82,"米饭":83,"面条":84,"茶":85,"水":86,"咖啡":87,"想":88,"喜欢":89,"我想喝茶。":90,"你想吃什么？":91,"我喜欢吃面条。":92,"他不喜欢喝咖啡。":93,"在":94,"哪儿":95,"这儿":96,"那儿":97,"学校":98,"家":99,"商店":100,"去":101,"你在哪儿？":102,"我在学校。":103,"妈妈在家。":104,"我去商店。":105,"他去哪儿？":106,"今天":107,"明天":108,"昨天":109,"现在":110,"点":111,"上午":112,"星期":113,"了":114,"我明天去学校。":115,"现在几点？":116,"现在三点。":117,"昨天我吃了面条。":118,"他今天不去。":119,"买":120,"钱":121,"多少":122,"块":123,"贵":124,"便宜":125,"这个":126,"那个":127,"这个多少钱？":128,"十块钱。":129,"太":130,"太贵了！":131,"我想买那个。":132,"这个很便宜。":133,"大":134,"小":135,"好吃":136,"漂亮":137,"热":138,"冷":139,"比":140,"更":141,"今天很热。":142,"这个比那个大。":143,"面条很好吃。":144,"北京":145,"东京":146,"北京比东京冷。":147,"她更漂亮。":148,"你冷吗？":149,"我很累。":150,"你高兴吗？":151,"我很高兴。":152,"他好吗？":153,"谢谢你。":154,"我不是老师。":155,"他是我朋友。":156,"她是学生吗？":157,"你们是老师吗？":158,"我们不是学生。":159,"他不是我朋友。":160,"她叫什么名字？":161,"他是中国人。":162,"我不是中国人。":163,"老师是哪国人？":164,"他叫什么？":165,"我朋友是日本人。":166,"他几岁？":167,"我十八岁。":168,"老师五十岁。":169,"你朋友几岁？":170,"她九岁。":171,"他二十七岁。":172,"我有两个姐姐。":173,"他没有哥哥。":174,"你有弟弟吗？":175,"我有三个朋友。":176,"她有一个妹妹。":177,"我没有姐姐。":178,"我想吃米饭。":179,"你喜欢喝茶吗？":180,"我不想喝咖啡。":181,"她喜欢吃什么？":182,"你想喝什么？":183,"我喜欢喝水。":184,"爸爸在哪儿？":185,"老师在学校。":186,"我在这儿。":187,"你去哪儿？":188,"我们去学校。":189,"商店在那儿。":190,"我今天去商店。":191,"现在九点。":192,"昨天他去了学校。":193,"我喝了咖啡。":194,"明天你去哪儿？":195,"上午十点。":196,"那个多少钱？":197,"二十块钱。":198,"太便宜了！":199,"这个太贵了。":200,"我买了这个。":201,"茶多少钱？":202,"那个很小。":203,"茶比咖啡便宜。":204,"今天比昨天冷。":205,"米饭很好吃。":206,"明天更热。":207,"他比我大。":208,"小笼包":209,"饺子":210,"汤圆":211,"馒头":212,"茶叶蛋":213,"豆腐":214,"花生":215,"月饼":216,"熊猫":217,"小猫":218,"兔子":219,"茶杯":220,"竹子":221,"金鱼":222,"灯笼":223,"风筝":224,"糖葫芦":225,"荷花":226,"毛笔":227,"小龙":228,"麒麟":229,"凤凰":230,"月兔":231,"龙王":232,"星星仙子":233,"金包子":234,"彩虹包":235,"玉兔灯":236};
-const AUDE={"hello":0,"meet":1,"name":2,"from":3,"colleague":4,"company":5,"new":6,"busy":7,"I am a student.":8,"She is my colleague.":9,"Are you from Japan?":10,"My name is Ken.":11,"We are not busy today.":12,"get up":13,"breakfast":14,"usually":15,"always":16,"office":17,"train":18,"finish":19,"weekend":20,"I get up at six.":21,"He usually takes the train.":22,"She always eats breakfast.":23,"Do you work on weekends?":24,"He doesn't work on Sunday.":25,"meeting":26,"schedule":27,"morning":28,"afternoon":29,"Monday":30,"April":31,"until":32,"by":33,"The meeting starts at ten.":34,"I have a meeting on Monday.":35,"The event is in April.":36,"I work until five.":37,"Please send it by Friday.":38,"price":39,"expensive":40,"cheap":41,"discount":42,"receipt":43,"cash":44,"pay":45,"store":46,"How much is this bag?":47,"How many tickets do you need?":48,"Can I pay by cash?":49,"Do you have any discounts?":50,"This store is cheap.":51,"call":52,"message":53,"available":54,"reply":55,"attach":56,"confirm":57,"contact":58,"soon":59,"Could you call me back?":60,"Can I leave a message?":61,"I will reply soon.":62,"Would you like to leave a message?":63,"Could you confirm the date?":64,"flight":65,"reservation":66,"hotel":67,"passport":68,"delay":69,"arrive":70,"leave":71,"airport":72,"The flight was late.":73,"We arrived at the hotel.":74,"I made a reservation.":75,"She left for Osaka yesterday.":76,"Did you bring your passport?":77,"menu":78,"order":79,"recommend":80,"table":81,"bill":82,"dessert":83,"delicious":84,"water":85,"I'd like some water.":86,"I'd like to order now.":87,"Would you like dessert?":88,"What do you recommend?":89,"Can we have the bill?":90,"agenda":91,"deadline":92,"report":93,"project":94,"discuss":95,"submit":96,"manager":97,"client":98,"I have finished the report.":99,"She has already left.":100,"Have you met the client?":101,"We haven't discussed it yet.":102,"The manager has read the agenda.":103,"position":104,"apply":105,"experience":106,"interview":107,"hire":108,"salary":109,"candidate":110,"employee":111,"He was hired last month.":112,"The interview is held on Monday.":113,"The position was filled.":114,"Salaries are paid monthly.":115,"The report was written by a new employee.":116,"better":117,"best":118,"option":119,"suggest":120,"improve":121,"popular":122,"than":123,"fast":124,"This option is better.":125,"Trains are faster than buses.":126,"This is the most popular plan.":127,"I suggest a new idea.":128,"We need to improve sales.":129,"He is a new employee.":130,"Is she busy now?":131,"They are my colleagues.":132,"I am not from Tokyo.":133,"Nice to meet you.":134,"Is this your company?":135,"She gets up early.":136,"I usually walk to the office.":137,"Does he eat breakfast?":138,"We always finish at six.":139,"She doesn't take the train.":140,"I go to the gym on weekends.":141,"The store opens at nine.":142,"I am free on Tuesday.":143,"We have a meeting in the afternoon.":144,"The sale ends on May 5.":145,"Please finish it by noon.":146,"I will wait until three.":147,"How much is the ticket?":148,"How many people are coming?":149,"Here is your receipt.":150,"I don't have any cash.":151,"This bag is too expensive.":152,"I'd like some coffee.":153,"Can you send me the file?":154,"Could you attach the document?":155,"I will contact you tomorrow.":156,"Is Mr. Brown available?":157,"Would you like some help?":158,"Can I call you later?":159,"Our flight was delayed.":160,"I went to the airport by bus.":161,"The train left at noon.":162,"We were at the hotel.":163,"Did the flight arrive on time?":164,"I didn't book a hotel.":165,"I'd like a table for two.":166,"Would you like some coffee?":167,"I'd like to see the menu.":168,"This dessert is delicious.":169,"Are you ready to order?":170,"I recommend the fish.":171,"I have already submitted the report.":172,"Has the meeting started yet?":173,"We have discussed the deadline.":174,"He hasn't called the client yet.":175,"They have finished the project.":176,"Have you read the agenda?":177,"The candidate was interviewed today.":178,"Many people applied for the position.":179,"She was hired as a manager.":180,"The meeting was canceled.":181,"English is spoken here.":182,"The office is cleaned every day.":183,"This room is bigger than that one.":184,"She is the best candidate.":185,"This plan is cheaper.":186,"Which option is more popular?":187,"He runs faster than me.":188,"Let's improve our service.":189};
+const AUDE={"employee":0,"colleague":1,"department":2,"responsible":3,"attend":4,"prepare":5,"recently":6,"currently":7,"I work in the sales department.":8,"She is currently preparing a report.":9,"He joined our company recently.":10,"Who is responsible for this project?":11,"All employees attended the meeting yesterday.":12,"request":13,"available":14,"confirm":15,"attach":16,"appreciate":17,"inform":18,"response":19,"immediately":20,"Could you confirm the meeting time?":21,"Would you mind sending the file again?":22,"I have attached the document you requested.":23,"We appreciate your quick response.":24,"Please inform me if you are available.":25,"reservation":26,"departure":27,"delay":28,"destination":29,"passenger":30,"luggage":31,"cancel":32,"on time":33,"I called the hotel to make a reservation.":34,"The flight was delayed because of the snow.":35,"Passengers must check their luggage here.":36,"She went to Osaka to visit a client.":37,"The train left on time.":38,"purchase":39,"receipt":40,"discount":41,"refund":42,"customer":43,"product":44,"quality":45,"exchange":46,"Customers can get a refund within 30 days.":47,"Please keep your receipt to exchange the product.":48,"We decided to purchase new computers.":49,"Thank you for choosing our products.":50,"He finished checking the quality.":51,"agenda":52,"deadline":53,"discuss":54,"propose":55,"decision":56,"conference":57,"participant":58,"postpone":59,"The meeting has been postponed until Friday.":60,"A new plan was proposed by the manager.":61,"The final decision will be made next week.":62,"The deadline is being discussed now.":63,"All participants must be registered by Monday.":64,"position":65,"apply":66,"experience":67,"candidate":68,"interview":69,"hire":70,"salary":71,"qualified":72,"She has worked here since 2019.":73,"We have interviewed five candidates.":74,"He has never applied for a job abroad.":75,"The company hired three qualified engineers.":76,"I have had this position for two years.":77,"equipment":78,"repair":79,"supply":80,"document":81,"submit":82,"install":83,"maintenance":84,"replace":85,"The technician who repaired the printer is here.":86,"Please submit the documents that I sent you.":87,"We need to replace the equipment which is broken.":88,"The new software was installed yesterday.":89,"Office supplies are kept in this room.":90,"increase":91,"decrease":92,"sales":93,"compete":94,"improve":95,"survey":96,"advertise":97,"profit":98,"Sales increased by ten percent this year.":99,"Our profit is much higher than last year.":100,"This is the most effective way to advertise.":101,"The new model is not as expensive as the old one.":102,"The survey shows that customers want better service.":103,"event":104,"location":105,"register":106,"announce":107,"ceremony":108,"invite":109,"organize":110,"refreshments":111,"Although it rained, many people came to the event.":112,"You cannot enter unless you register online.":113,"Refreshments will be served while the guests wait.":114,"The ceremony was moved because the location changed.":115,"We invited all employees to the party.":116,"contract":117,"agreement":118,"suggest":119,"option":120,"benefit":121,"condition":122,"offer":123,"consider":124,"If you sign the contract today, we will offer a discount.":125,"If I were you, I would accept the offer.":126,"We should consider other options.":127,"I suggest that we review the conditions.":128,"Both companies reached an agreement.":129,"He is meeting a client right now.":130,"Our department moved to the fifth floor.":131,"She usually prepares the materials.":132,"I am responsible for training new employees.":133,"Several colleagues attended the seminar.":134,"He currently lives near the office.":135,"Could you send me the updated schedule?":136,"Would you mind waiting a few minutes?":137,"Please reply to this email immediately.":138,"I would appreciate it if you could help me.":139,"The item you requested is not available.":140,"We will inform you of the results.":141,"Our departure was delayed for two hours.":142,"I need to cancel my reservation.":143,"What is your final destination?":144,"She arrived early to check in.":145,"Passengers are asked to wait at the gate.":146,"I have a lot of work to do.":147,"Would you like to exchange this item?":148,"We are considering offering a discount.":149,"I want to return this product.":150,"Customers enjoy shopping at our store.":151,"The quality of this product is excellent.":152,"Please avoid using the machine at night.":153,"The agenda was sent to all participants.":154,"The conference will be held in Tokyo.":155,"A decision has not been made yet.":156,"The deadline was extended by one week.":157,"Many ideas were proposed at the meeting.":158,"The new rules must be followed by everyone.":159,"How long have you worked for this company?":160,"Many people have applied for the position.":161,"She has a lot of experience in marketing.":162,"We have not hired anyone yet.":163,"The salary depends on your experience.":164,"He has been to the head office twice.":165,"The man who called you is waiting outside.":166,"This is the printer that needs repair.":167,"Regular maintenance is required for this equipment.":168,"The documents which you submitted were accepted.":169,"We ordered more office supplies.":170,"A new air conditioner will be installed tomorrow.":171,"Our sales decreased last month.":172,"We need to compete with larger companies.":173,"This product is as popular as the old one.":174,"We plan to advertise on social media.":175,"The results of the survey were surprising.":176,"This year was the best year in our history.":177,"Please register by the end of the month.":178,"The location of the event will be announced soon.":179,"She organized the party for the new staff.":180,"Although he was tired, he finished the work.":181,"Many guests were invited to the ceremony.":182,"Please wait here while we prepare the room.":183,"The contract will be signed next week.":184,"There are many benefits to this option.":185,"If we had more time, we would finish the project.":186,"They offered us better conditions.":187,"He suggested changing the plan.":188,"Please consider our proposal carefully.":189};
 const NATIVE=new Set(["想", "明天", "五", "漂亮", "什么", "两", "吗", "没关系", "妈妈", "商店", "这个", "一", "了", "妹妹", "今天", "哥哥", "二", "我", "她", "咖啡", "三", "现在", "小", "学生", "他", "对不起", "去", "不", "朋友", "点", "贵", "吃", "太", "上午", "姐姐", "个", "九", "我们", "家", "六", "在", "七", "多少", "更", "岁", "谢谢", "人", "买", "喜欢", "很", "爸爸", "大", "好吃", "冷", "老师", "茶", "八", "喝", "十", "有", "那个", "星期", "好", "你", "块", "四", "学校", "水", "高兴", "名字", "几", "米饭", "哪", "国", "叫", "钱", "便宜", "忙", "再见", "是", "弟弟", "比", "热", "没有", "请", "认识", "累", "饺子", "馒头", "豆腐", "花生", "熊猫", "兔子", "竹子", "金鱼", "灯笼", "风筝", "荷花", "毛笔", "凤凰"]);
 let aud=null,zhVoice=null,hqVoice=false,TTS=null,enVoice=null;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^(zh[-_](CN|Hans)|cmn)/i.test(v.lang)||(/^zh$/i.test(v.lang)));const rank=v=>(/natural|neural|online/i.test(v.name)?0:/xiaoxiao|xiaoyi|yunxi|google|普通话/i.test(v.name)?1:/tingting|lili|yu-shu|huihui|yaoyao/i.test(v.name)?2:3)+(v.localService===false?-0.5:0);zhVoice=vs.sort((a,b)=>rank(a)-rank(b))[0]||null;hqVoice=!!(zhVoice&&/natural|neural|online|premium|enhanced|xiaoxiao|xiaoyi|yunxi|yunyang/i.test(zhVoice.name))}catch(e){}};
@@ -499,7 +578,8 @@ const TABS=[
  {v:'review',l:'復習',i:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#a9e8d6"/><path d="M10 16a6 6 0 0110.5-4M22 16a6 6 0 01-10.5 4" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M21 7.5v5h-5M11 24.5v-5h5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'},
  {v:'words',l:'単語帳',i:'<svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="4" fill="#d3c7ff"/><rect x="9" y="4" width="3" height="24" fill="#a998ea"/><text x="20" y="21" font-size="12" text-anchor="middle" fill="#fff" font-family="Noto Sans SC,sans-serif" font-weight="700">字</text></svg>'},
  {v:'grammar',l:'文法',i:'<svg viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="4" fill="#ffbfd2"/><path d="M11 11h10M11 16h10M11 21h6" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>'},
- {v:'gacha',l:'ガチャ',i:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#ffd6e4"/><path d="M4 16a12 12 0 0024 0z" fill="#d3c7ff"/><path d="M4 16h24" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="16" r="3.5" fill="#fff"/></svg>'}
+ {v:'gacha',l:'ガチャ',i:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12" fill="#ffd6e4"/><path d="M4 16a12 12 0 0024 0z" fill="#d3c7ff"/><path d="M4 16h24" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="16" r="3.5" fill="#fff"/></svg>'},
+ {v:'toeic',l:'TOEIC',i:'<svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="5" fill="#a9e8d6"/><path d="M10 16l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
 ];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sayBtn=t=>`<button class="say" data-a="say" data-t="${esc(t)}" aria-label="発音を聞く">${IC.spk}</button>`;
@@ -507,6 +587,69 @@ const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const rb=(h,p)=>`<ruby>${esc(h)}${S.showPy&&p?`<rt>${esc(p)}</rt>`:''}</ruby>`;
 const tokHtml=(toks,hi)=>toks.map((t,i)=>`<button class="tk${hi&&hi.includes(t.h)?' hl':''}" data-a="tok" data-h="${esc(t.h)}">${rb(t.h,t.p)}</button>`).join('');
+
+/* ===== TOEIC形式のオリジナル問題 ===== */
+// Part 5：[文, 選択肢4つ, 正解の番号, 分野, 解説]
+const T5=[
+["The new manager will ------- the staff meeting on Friday.",["lead","leader","leading","leadership"],0,"品詞","助動詞 will のあとは動詞の原形。lead（率いる・進行する）が入ります。leader / leadership は名詞、leading は -ing 形です。"],
+["Please submit your expense report ------- the end of the month.",["by","until","since","within"],0,"前置詞","「月末までに（期限）提出する」なので by。until は「〜までずっと（継続）」で、submit のような1回きりの動作には使いません。"],
+["Ms. Tanaka is ------- for organizing the annual conference.",["responsible","responsibly","responsibility","responsibilities"],0,"品詞","be動詞のあとで主語の状態を表すのは形容詞。be responsible for 〜「〜を担当している」は頻出の表現です。"],
+["The company's profits increased ------- after the new product was launched.",["significantly","significant","significance","signify"],0,"品詞","動詞 increased を修飾するのは副詞。-ly で終わる significantly が入ります。"],
+["All employees are required ------- the safety training.",["to complete","completing","complete","completed"],0,"動詞の形","be required to＋原形「〜することが求められる」。require は受け身で to不定詞をとります。"],
+["The meeting has been postponed ------- the president is out of town.",["because","because of","despite","although"],0,"接続詞","空所のあとに主語＋動詞（the president is）が続くので接続詞が必要。意味は「不在なので延期」→ because。because of と despite は前置詞なので名詞しか続きません。"],
+["Mr. Lee asked his assistant to send the documents to ------- by noon.",["him","he","his","himself"],0,"代名詞","前置詞 to のあとは目的格の him。send の主語は assistant なので、himself だと「アシスタント自身に」送ることになり意味が通りません。"],
+["The customer ------- called yesterday wants a refund.",["who","which","whose","whom"],0,"関係詞","先行詞 The customer は人で、空所のあとに動詞 called が続く（主語が欠けている）ので主格の who。"],
+["This year's sales were ------- than last year's.",["higher","high","highest","highly"],0,"比較","後ろに than があるので比較級 higher。"],
+["The conference room is not available ------- Monday morning.",["on","in","at","by"],0,"前置詞","曜日（＋朝・夜など）には on。on Monday morning の形で覚えましょう。"],
+["We are looking forward to ------- with you again.",["working","work","worked","be working"],0,"動詞の形","look forward to の to は前置詞なので、あとは動名詞 working。不定詞の to と間違えやすい頻出ポイントです。"],
+["Applicants must have at least three years of ------- in sales.",["experience","experienced","experiencing","experiential"],0,"品詞","前置詞 of のあとには名詞。「3年の経験」で experience（数えられない名詞として使う）。"],
+["The printer on the third floor is ------- repaired.",["being","been","be","to be"],0,"動詞の形","is being＋過去分詞で「〜されているところ」（進行形の受け身）。been は has / have のあと、be は助動詞のあとに使います。"],
+["------- the bad weather, the event was held as planned.",["Despite","Although","Because","Unless"],0,"接続詞","空所のあとは名詞句 the bad weather だけなので前置詞が入ります。「悪天候にもかかわらず」→ Despite。Although / Because / Unless は接続詞で、主語＋動詞が必要です。"],
+["Please contact our customer service department ------- you have any questions.",["if","unless","although","whether"],0,"接続詞","「質問があれば連絡して」という条件なので if。unless は「〜しない限り」で意味が逆になります。"],
+["The new software allows users to work more -------.",["efficiently","efficient","efficiency","efficiencies"],0,"品詞","動詞 work を修飾するので副詞 efficiently。more efficiently で「より効率的に」。"],
+["Our office will be closed ------- the holiday period.",["during","while","for","between"],0,"前置詞","the holiday period は名詞なので前置詞が必要。「休暇期間中」は during。while は接続詞なので主語＋動詞が続きます。"],
+["The report ------- by the marketing team last week.",["was prepared","prepared","has prepared","is preparing"],0,"動詞の形","報告書は「準備される」側なので受け身。last week があるので過去形の受け身 was prepared。"],
+["She has worked at the head office ------- 2018.",["since","for","from","during"],0,"前置詞","現在完了の継続で、起点（2018年）を示すのは since。for は期間（for five years）に使います。"],
+["The hotel offers free shuttle service ------- the airport.",["to","at","on","with"],0,"前置詞","「空港への送迎」は方向を示す to。shuttle service to the airport の形で頻出です。"],
+["Due to the heavy rain, the outdoor concert was -------.",["canceled","cancel","canceling","cancellation"],0,"動詞の形","コンサートは「中止される」側なので受け身 was canceled。"],
+["Each participant will receive a certificate ------- completing the course.",["after","before","while","until"],0,"前置詞","「コースを修了したあとに証明書を受け取る」が自然。after＋動名詞の形です。"],
+["The director wants to ------- the budget for next year.",["review","reviewer","reviewing","reviewed"],0,"品詞","want to のあとは動詞の原形 review。"],
+["This is ------- popular model we have ever sold.",["the most","more","most of","the more"],0,"比較","ever（これまでで）を伴って「いちばん人気」なので最上級 the most popular。"],
+["The package should arrive ------- three business days.",["within","among","between","along"],0,"前置詞","「3営業日以内に」は within。期間内を表すときの定番です。"],
+["Mr. Kim, ------- has managed the team for ten years, will retire next month.",["who","which","whose","what"],0,"関係詞","先行詞 Mr. Kim は人で、空所のあとに動詞 has managed（主語がない）が続くので who。カンマのあとの非制限用法でも who を使います。"],
+["Please read the instructions ------- before using the machine.",["carefully","careful","care","caring"],0,"品詞","動詞 read を修飾する副詞 carefully。"],
+["The store will offer a 20 percent discount on all ------- this weekend.",["items","item","itemize","itemized"],0,"品詞","all のあとの数えられる名詞は複数形 items。"],
+["If the shipment ------- late, we will contact you immediately.",["arrives","will arrive","arrived","arriving"],0,"動詞の形","条件を表す if 節では未来のことでも現在形を使います（主節が will contact）。"],
+["The two companies signed an ------- to share their technology.",["agreement","agree","agreeable","agreed"],0,"品詞","冠詞 an と動詞 signed の目的語なので名詞 agreement。"],
+["The training session was so ------- that everyone stayed until the end.",["interesting","interested","interest","interestingly"],0,"品詞","session（物事）が「興味深い」ので -ing 形の interesting。人が「興味をもった」なら interested です。"],
+["Neither the manager ------- her assistant attended the meeting.",["nor","or","and","but"],0,"接続詞","neither A nor B「AもBも〜ない」のセット。"],
+["The new branch will open ------- the city center.",["in","on","at","into"],0,"前置詞","広がりのある場所（市の中心部）の中には in。"],
+["We need to hire someone ------- can speak both English and Spanish.",["who","which","whom","whose"],0,"関係詞","先行詞 someone は人で、空所のあとに動詞 can speak が続くので主格の who。"],
+["Ms. Garcia ------- the company for over twenty years when she retired.",["had worked for","has worked for","works for","is working for"],0,"動詞の形","退職した（過去）時点までの継続なので過去完了 had worked。"],
+["The deadline for the project was ------- by two weeks.",["extended","extend","extending","extension"],0,"動詞の形","締め切りは「延長される」側なので受け身 was extended。by two weeks は「2週間分」の差を表します。"],
+["The survey results were ------- than we had expected.",["better","good","best","well"],0,"比較","than があるので比較級。good の比較級は better。"],
+["Please make sure that the door is locked ------- you leave the office.",["before","during","until","since"],0,"接続詞","「オフィスを出る前に鍵がかかっているか確認する」なので before。"],
+["The sales team exceeded its target, ------- was a great achievement.",["which","what","who","that"],0,"関係詞","カンマのあとで前の文全体を受けるのは which（非制限用法）。that はカンマのあとに使えません。"],
+["Visitors are asked to ------- their badges at all times.",["wear","wearing","wore","worn"],0,"動詞の形","be asked to＋原形「〜するよう求められる」。to のあとは原形 wear。"]
+];
+// Part 2：[質問, [応答A,B,C], 正解の番号, 質問の訳, [応答の訳], 解説]
+const T2=[
+["Where is the nearest train station?",["It's two blocks from here.","At three o'clock.","Yes, I took the train."],0,"いちばん近い駅はどこですか？",["ここから2ブロック先です。","3時です。","はい、電車に乗りました。"],"Where（どこ）には場所で答えます。Yes / No で答えられない疑問詞の質問に Yes で始まる応答はまず不正解です。"],
+["When will the new manager start?",["In the sales department.","Next Monday.","He's very friendly."],1,"新しい部長はいつから来ますか？",["営業部です。","来週の月曜日です。","彼はとても気さくです。"],"When（いつ）には時で答えます。"],
+["Who is in charge of the budget?",["About ten thousand dollars.","Ms. Chen is.","It was charged yesterday."],1,"予算の担当は誰ですか？",["約1万ドルです。","チェンさんです。","昨日請求されました。"],"Who（誰）には人で答えます。charge の音が同じ (C) はひっかけです。"],
+["Why was the meeting canceled?",["Because the director is sick.","In Room 5.","Yes, at ten."],0,"会議はなぜ中止になったのですか？",["部長が病気だからです。","5号室です。","はい、10時に。"],"Why（なぜ）には理由で答えます。Because で始まる応答は典型的な正解パターンです。"],
+["Would you like some coffee?",["Yes, I like the color.","No, thanks. I just had some.","It's in the kitchen."],1,"コーヒーはいかがですか？",["はい、その色が好きです。","いいえ、けっこうです。さっき飲みました。","台所にあります。"],"Would you like 〜? は勧誘。受けるか断るかで答えます。like の音が重なる (A) はひっかけです。"],
+["How did you get to the airport?",["I took a taxi.","At gate twelve.","For two weeks."],0,"空港へはどうやって行きましたか？",["タクシーに乗りました。","12番ゲートです。","2週間です。"],"How（どうやって）には手段で答えます。"],
+["Could you help me move these boxes?",["They were delivered yesterday.","Sure, where should I put them?","I moved last year."],1,"この箱を運ぶのを手伝ってもらえますか？",["昨日届きました。","いいですよ、どこに置きましょうか？","去年引っ越しました。"],"依頼には引き受けるか断るかで答えます。move の音を使った (C) はひっかけです。"],
+["Isn't the report due today?",["Yes, by five o'clock.","I read it already.","It's a long report."],0,"報告書は今日が締め切りではないですか？",["はい、5時までです。","もう読みました。","長い報告書です。"],"否定疑問文も、普通の疑問文と同じように「締め切りなら Yes」で答えます。"],
+["How much does this jacket cost?",["It's eighty dollars.","Medium, please.","It's made of cotton."],0,"このジャケットはいくらですか？",["80ドルです。","Mサイズをお願いします。","綿でできています。"],"How much（いくら）には値段で答えます。"],
+["Have you finished the sales report?",["I'm still working on it.","The sales were good.","At the end of the day."],0,"売上報告書は終わりましたか？",["まだ取り組んでいるところです。","売上はよかったです。","一日の終わりにです。"],"Yes / No を使わずに「まだやっている」と答えるのは Part 2 の典型的な正解です。sales の繰り返し (B) はひっかけです。"],
+["Which printer should I use?",["The one by the window.","Twenty copies.","It's out of paper."],0,"どのプリンターを使えばいいですか？",["窓際のものです。","20部です。","紙が切れています。"],"Which（どれ）には the one 〜 で特定して答えるのが定番です。"],
+["Let's have lunch at the new Italian restaurant.",["That sounds great.","I had pasta.","It opened at nine."],0,"新しいイタリアンレストランでお昼にしましょう。",["いいですね。","パスタを食べました。","9時に開店しました。"],"Let's 〜 の提案には賛成か反対で答えます。"],
+["Who should I send the invoice to?",["To the accounting department.","By express mail.","Last Tuesday."],0,"請求書は誰に送ればいいですか？",["経理部へ送ってください。","速達で。","先週の火曜日です。"],"Who には人だけでなく部署名で答えることもあります。"],
+["Do you want to take the train or the bus?",["The train is faster.","Yes, I do.","It's at the station."],0,"電車とバス、どちらにしますか？",["電車のほうが速いです。","はい、そうです。","駅にあります。"],"A or B の選択疑問文に Yes / No では答えません。"],
+["The copy machine isn't working again.",["I'll call the repair service.","Twenty pages, please.","He's working late."],0,"コピー機がまた動きません。",["修理業者に電話します。","20ページお願いします。","彼は遅くまで働いています。"],"平叙文には、問題への対応や感想で答えます。working の繰り返し (C) はひっかけです。"]
+];
 
 /* ===== 画面 ===== */
 let cur='learn';
@@ -520,7 +663,7 @@ function ring(p,s,fg,bg,w=4){const r=s/2-w,c=2*Math.PI*r;return`<svg viewBox="0 
 function status(){
  const td=S.days[todayStr()]||0,sk=curStreak(),done=S.last===todayStr();
  document.getElementById('status').innerHTML=`<div class="ava">${PAO('#ffbfd2',done?'happy':'')}</div><button class="st${done?'':' off'}" data-a="info" data-k="streak" aria-label="連続学習日数">${IC.fire}${sk}</button><button class="st" data-a="info" data-k="xp" aria-label="合計経験値">${IC.star}${S.xp}</button><button class="st" data-a="info" data-k="goal" aria-label="今日の目標">${ring(Math.min(1,td/GOAL),26,'#74c9b2','var(--line)')}${td}/${GOAL}</button><button class="lgb" data-a="lang" aria-label="学ぶ言語を切り替え（いまは${LN().nm}）"><b>${LANG==='en'?'EN':'中'}</b>${IC.swap}</button><button class="gear" data-a="settings" aria-label="設定">${IC.gear}</button>`;
- document.getElementById('tabs').innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t.v}" aria-current="${t.v===cur}">${LANG==='en'?t.i.replace('>字<','>A<'):t.i}${t.l}</button>`).join('');
+ document.getElementById('tabs').innerHTML=TABS.filter(t=>t.v!=='toeic'||LANG==='en').map(t=>`<button data-a="tab" data-v="${t.v}" aria-current="${t.v===cur}">${LANG==='en'?t.i.replace('>字<','>A<'):t.i}${t.l}</button>`).join('');
 }
 function vLearn(){
  const ni=nextIdx(),offs=[-20,64,52,-8];
@@ -583,7 +726,7 @@ function vReview(){
 }
 function render(){
  status();
- view.innerHTML=cur==='learn'?vLearn():cur==='words'?vWords():cur==='grammar'?vGrammar():cur==='gacha'?vGacha():cur==='chat'?vChat():vReview();
+ view.innerHTML=cur==='learn'?vLearn():cur==='words'?vWords():cur==='grammar'?vGrammar():cur==='gacha'?vGacha():cur==='chat'?vChat():cur==='toeic'&&LANG==='en'?vToeic():vReview();
  if(cur==='learn')watchUnits();
  if(cur==='chat')chatAfter();
  const q=document.getElementById('q');if(q)q.addEventListener('input',()=>{WF.q=q.value;document.getElementById('wlist').innerHTML=wlist()});
@@ -636,8 +779,9 @@ function vocabQs(L){
 }
 function mkSent(s,kind,u){
  const g=U[u].g,pool=[...g.s,...g.x];
+ if(kind==='blank'&&LANG==='en'){const b=BLANK_EN[s.zh],i=b?s.w.findIndex(t=>t.h===b[0]):-1;if(i<0)kind='order';else return{k:'blank',s,i,opts:shuffle(b),ans:b[0]}}
  if(kind==='blank'){const idx=s.w.map((t,i)=>g.f.includes(t.h)?i:-1).filter(i=>i>=0);if(!idx.length)kind='order';else{const i=rnd(idx),a=s.w[i].h;const ds=shuffle([...g.f,...g.d].filter(x=>x!==a&&!s.w.some(t=>t.h===x))).slice(0,3);return{k:'blank',s,i,opts:shuffle([a,...ds]),ans:a}}}
- if(kind==='order'){const inS=new Set(s.w.map(t=>t.h));const en=LANG==='en',ex=shuffle((en?g.d:[...U[u].words.map(w=>w.h),...g.d]).filter(h=>!inS.has(h)&&(en||h.length<=2))).slice(0,2);return{k:'order',s,tiles:shuffle([...s.w.map(t=>({h:t.h,p:t.p})),...ex.map(h=>({h,p:(WMAP[h]||{}).p||''}))]).map((t,i)=>({...t,i}))}}
+ if(kind==='order'){const inS=new Set(s.w.map(t=>t.h));const en=LANG==='en',bl=en&&BLANK_EN[s.zh],ex=shuffle(en?(bl?bl.slice(1).filter(h=>!/\s/.test(h)):ALLW.filter(w=>w.u!==u&&!/\s/.test(w.h)).map(w=>w.h)).filter(h=>!inS.has(h)):[...U[u].words.map(w=>w.h),...g.d].filter(h=>!inS.has(h)&&h.length<=2)).slice(0,2);return{k:'order',s,tiles:shuffle([...s.w.map(t=>({h:t.h,p:t.p})),...ex.map(h=>({h,p:(WMAP[h]||{}).p||''}))]).map((t,i)=>({...t,i}))}}
  if(kind==='zj'){const inS=new Set(s.jt);const ex=shuffle([...new Set(pool.flatMap(x=>x.jt))].filter(t=>!inS.has(t))).slice(0,3);return{k:'zj',s,tiles:shuffle([...s.jt,...ex]).map((h,i)=>({h,i}))}}
  const oth=shuffle(pool.filter(x=>x.zh!==s.zh));
  if(kind==='l')return{k:'mcs',kind,s,opts:shuffle([s,...oth.slice(0,2)]),ans:s};
@@ -673,11 +817,11 @@ const ov=document.getElementById('ov'),qa=document.getElementById('qa'),lf=docum
 let R=null;
 function begin(L,qs,review){R={L,qs,i:0,ok:0,graded:0,review,phase:'q',sel:null,streak:0,sc:L?U[L.u].c:'#d3c7ff'};ov.hidden=false;document.body.style.overflow='hidden';show()}
 function setFoot(mode,msg,label){lf.className='lf'+(mode==='good'?' good':mode==='bad'?' bad':'');fmsg.innerHTML=msg||'';fbtn.textContent=label;fbtn.disabled=mode==='wait'}
-const KIND={new:['新しい単語',IC.sparkle],mean:['意味',IC.sparkle],listen:['聞き取り',IC.sparkle],tone:['声調',IC.sparkle],spell:['つづり',IC.sparkle],tr:['翻訳',IC.sparkle],gram:['文法',IC.sparkle],pair:['ペア',IC.sparkle],fill:['穴うめ',IC.sparkle],rev:['もう一度',IC.sparkle]};
+const KIND={new:['新しい単語',IC.sparkle],mean:['意味',IC.sparkle],listen:['聞き取り',IC.sparkle],tone:['声調',IC.sparkle],spell:['つづり',IC.sparkle],tr:['翻訳',IC.sparkle],gram:['文法',IC.sparkle],pair:['ペア',IC.sparkle],fill:['穴うめ',IC.sparkle],rev:['もう一度',IC.sparkle],t5:['Part 5',IC.sparkle],t2:['Part 2',IC.sparkle]};
 const kindTag=(k,q)=>{const[l,i]=KIND[q&&q.retry?'rev':k];return`<div class="kind">${i}${l}</div>`};
 const scene=(inner,sp,mood)=>`<div class="scene"><div class="pao">${PAO(R.sc,mood)}</div><div class="bb">${sp?`<button class="sp" data-a="say" data-t="${esc(sp)}" aria-label="発音を聞く">${IC.spk}</button>`:''}<div>${inner}</div></div></div>`;
 const lisBtns=t=>`<div class="lis"><button class="bigsp" data-a="say" data-t="${esc(t)}" aria-label="もう一度聞く">${IC.spk}</button><button class="bigsp slow" data-a="say" data-t="${esc(t)}" data-slow="1" aria-label="ゆっくり聞く">${IC.slow}</button></div>`;
-const optsHtml=(q,lab,one)=>`<div class="opts${one?' one':''}">${q.opts.map((o,i)=>`<button class="op" data-a="opt" data-i="${i}"><span class="n">${i+1}</span><span>${lab(o)}</span></button>`).join('')}</div>`;
+const optsHtml=(q,lab,one)=>`<div class="opts${one?' one':''}">${q.opts.map((o,i)=>`<button class="op" data-a="opt" data-i="${i}">${q.k==='t2'?'':`<span class="n">${q.k==='t5'?'ABCD'[i]:i+1}</span>`}<span>${lab(o)}</span></button>`).join('')}</div>`;
 function show(){
  const q=R.qs[R.i];R.sel=null;R.phase='q';R.mm=null;
  pbar.style.width=Math.max(4,R.i/R.qs.length*100)+'%';setCombo(true);
@@ -691,6 +835,8 @@ function show(){
   if(q.kind==='t'&&LANG==='en'){h=`${kindTag('spell',q)}<div class="qt">正しいつづりはどれ？</div>${scene(`<div class="ja">${esc(w.j)}</div>`,w.h)}${optsHtml(q,o=>`<span style="font-size:22px">${esc(o)}</span>`)}`;setTimeout(()=>speak(w.h),300)}
   else if(q.kind==='t'){h=`${kindTag('tone',q)}<div class="qt">正しいピンイン（声調）は？</div>${scene(`<div class="tx zh">${esc(w.h)}</div><div class="note">${esc(w.j)}</div>`,w.h)}${optsHtml(q,o=>`<span style="font-size:22px">${esc(o)}</span>`)}`}
   setFoot('wait','','確認する')}
+ else if(q.k==='t5'){h=`${kindTag('t5',q)}<div class="qt">空所に入る最も適切な語句を選んでください</div><div class="t5s">${esc(q.it[0]).replace('-------','<span class="gap">-------</span>')}</div>${optsHtml(q,o=>esc(o))}`;setFoot('wait','','確認する')}
+ else if(q.k==='t2'){h=`${kindTag('t2',q)}<div class="qt">質問と3つの応答を聞いて、最も適切な応答を選んでください</div><div class="lis"><button class="bigsp" data-a="t2say" data-n="${q.idx}" aria-label="もう一度聞く">${IC.spk}</button><button class="bigsp slow" data-a="t2say" data-n="${q.idx}" data-slow="1" aria-label="ゆっくり聞く">${IC.slow}</button></div><p class="note" style="text-align:center">本番と同じく、英文は答えたあとに表示されます。</p>${optsHtml(q,o=>`<b style="font-size:22px">(${o})</b>`)}`;setTimeout(()=>playT2(q.idx),300);setFoot('wait','','確認する')}
  else if(q.k==='mcs'){const s=q.s;
   if(q.kind==='l'){h=`${kindTag('listen',q)}<div class="qt">聞こえた文の意味は？</div>${lisBtns(s.zh)}${optsHtml(q,o=>esc(o.j),1)}`;setTimeout(()=>speak(s.zh),300)}
   else h=`${kindTag('tr',q)}<div class="qt">正しい${LN().nm}を選んでください</div>${scene(`<div class="ja">${esc(s.j)}</div>`)}${optsHtml(q,o=>`<span class="zh">${esc(o.zh)}</span>${S.showPy?`<small>${esc(o.py)}</small>`:''}`,1)}`;
@@ -705,6 +851,8 @@ function show(){
 const tileHtml=(q,t,a)=>q.k==='order'?`<button class="tile zh" data-a="${a}" data-i="${t.i}">${esc(t.h)}${S.showPy&&t.p?`<small>${esc(t.p)}</small>`:''}</button>`:`<button class="tile" data-a="${a}" data-i="${t.i}">${esc(t.h)}</button>`;
 function orderUI(){const q=R.qs[R.i];document.getElementById('ans').innerHTML=R.sel.map(i=>tileHtml(q,q.tiles.find(t=>t.i===i),'untile')).join('');qa.querySelectorAll('.bank .tile').forEach(b=>b.classList.toggle('gone',R.sel.includes(+b.dataset.i)));setFoot(R.sel.length?'check':'wait','','確認する')}
 function answerText(q){
+ if(q.k==='t5')return`<div>${esc(t5Fill(q.it))}</div>`;
+ if(q.k==='t2')return`<div>(${q.ans}) ${esc(q.it[1][q.it[2]])}</div>`;
  if(q.k==='mc'){const w=q.w;return`<span class="zh">${esc(w.h)}</span>　${esc(w.p)}<div>${esc(w.j)}</div>`}
  const s=q.s;return`<span class="zh">${esc(s.zh)}</span><div>${esc(s.py)}</div><div>${esc(s.j)}</div>`;
 }
@@ -716,19 +864,20 @@ function judge(){
  grade(q,ok);
  if(q.opts)qa.querySelectorAll('.op').forEach((b,i)=>{b.disabled=true;if(q.opts[i]===q.ans)b.classList.add('good');else if(i===R.sel)b.classList.add('bad')});
  else qa.querySelectorAll('.tile').forEach(b=>b.disabled=true);
- const zh=q.k==='mc'?q.w.h:q.s.zh;
+ const zh=isTq(q)?null:q.k==='mc'?q.w.h:q.s.zh;q.sel=R.sel;
  const pao=qa.querySelector('.scene>.pao');
- if(ok){R.streak++;setFoot('good',`<b>${rnd(['正解！','すばらしい！','いいね！','その調子！','完璧！'])}</b>${answerText(q)}`,'つづける');sfx(R.streak>0&&R.streak%5===0?'combo':'ok');setTimeout(()=>speak(zh),420);sparkle(fmsg.querySelector('b'));anim(pbar,'flash');if(pao){pao.innerHTML=PAO(R.sc,'happy');anim(pao,'hop')}qa.querySelectorAll('#ans .tile').forEach(t=>t.classList.add('okt'))}
+ if(ok){R.streak++;setFoot('good',`<b>${rnd(['正解！','すばらしい！','いいね！','その調子！','完璧！'])}</b>${answerText(q)}`,'つづける');sfx(R.streak>0&&R.streak%5===0?'combo':'ok');if(zh)setTimeout(()=>speak(zh),420);sparkle(fmsg.querySelector('b'));anim(pbar,'flash');if(pao){pao.innerHTML=PAO(R.sc,'happy');anim(pao,'hop')}qa.querySelectorAll('#ans .tile').forEach(t=>t.classList.add('okt'))}
  else{R.streak=0;setFoot('bad',`<b>${rnd(['おしい！','ざんねん…','もう少し！'])}</b><div>正解：</div>${answerText(q)}`,'つづける');sfx('bad');vib(80);anim(qa,'shake');if(pao){pao.innerHTML=PAO(R.sc,'sad');anim(pao,'droop')}}
  setCombo();
+ if(isTq(q)){qa.insertAdjacentHTML('beforeend',explHtml(q));if(q.k==='t2'&&tAud)tAud.pause()}
  R.phase='fb';
 }
 function setCombo(quiet){const t=R&&R.streak>=3?R.streak+'連続':'';if(combo.textContent===t)return;combo.innerHTML=t?`<span class="cbadge">${IC.fire.replace('<svg','<svg width="18" height="18" style="vertical-align:-3px"')}${t}</span>`:'';if(t&&!quiet)anim(combo.firstChild,'pulse')}
 function grade(q,ok){
- if(!q.retry){R.graded++;if(ok)R.ok++}
+ if(!q.retry){R.graded++;if(ok)R.ok++;if(isTq(q))tqRecord(q,ok)}
  const key=q.w?q.w.h:null;
  if(key){S.weak[key]=Math.max(0,(S.weak[key]||0)+(ok?-1:1));if(!S.weak[key])delete S.weak[key]}
- if(!ok&&(q.retry||0)<2){const c={...q,retry:(q.retry||0)+1};if(c.opts)c.opts=shuffle(c.opts);if(c.tiles)c.tiles=shuffle(c.tiles);R.qs.push(c)}
+ if(!ok&&(q.retry||0)<2){const c={...q,retry:(q.retry||0)+1};if(c.opts&&!isTq(c))c.opts=shuffle(c.opts);else if(c.k==='t5')c.opts=shuffle(c.opts);delete c.ai;if(c.tiles)c.tiles=shuffle(c.tiles);R.qs.push(c)}
 }
 function primary(){
  if(!R)return;if(R.phase==='fin'){closeLesson();return}
@@ -739,17 +888,144 @@ function primary(){
 }
 function finish(){
  R.phase='fin';pbar.style.width='100%';combo.textContent='';sfx('fin');setTimeout(()=>confetti(70),150);
- const acc=R.graded?R.ok/R.graded:1,xp=(R.drill!=null?8:R.review?8:10)+(acc===1?5:0),t=todayStr();
+ const acc=R.graded?R.ok/R.graded:1,xp=(R.drill!=null||R.toeic?8:R.review?8:10)+(acc===1?5:0),t=todayStr();
  if(S.last!==t){S.streak=S.last===todayStr(-1)?S.streak+1:1;S.last=t}
  S.xp+=xp;S.days[t]=(S.days[t]||0)+xp;
  if(R.drill!=null){S.gd=S.gd||{};S.gd[R.drill]=Math.max(S.gd[R.drill]||0,Math.round(acc*100))}
  if(R.L){const p=S.done[R.L.id];S.done[R.L.id]={best:Math.max(p?p.best:0,Math.round(acc*100))}}
  save();
- qa.innerHTML=`<div class="fin"><div class="pao">${PAO(R.sc,'happy')}</div><h2>${R.drill!=null?'文法ドリルおわり！':R.review?'復習おわり！':'レッスンクリア！'}</h2><p>${acc===1?'全問正解！パーフェクトです。':acc>=.8?'よくできました！':'間違えたところは復習で出てきます。'}</p><p class="note" style="margin:0 0 8px">ガチャポイント ${gpts()} XP${gpts()>=G1?'・ガチャが回せるよ！':'（あと '+(G1-gpts())+' XP で1回）'}</p><div class="tiles"><div style="border-color:#ffd6a8"><span style="background:#ffd6a8">獲得XP</span><b data-count="${xp}">+0</b></div><div style="border-color:#a9e8d6"><span style="background:#a9e8d6">正解率</span><b>${Math.round(acc*100)}%</b></div><div style="border-color:#ffbfd2"><span style="background:#ffbfd2">連続日数</span><b>${S.streak}</b></div></div></div>`;
+ qa.innerHTML=`<div class="fin"><div class="pao">${PAO(R.sc,'happy')}</div><h2>${R.toeic?'TOEIC練習おわり！':R.drill!=null?'文法ドリルおわり！':R.review?'復習おわり！':'レッスンクリア！'}</h2><p>${acc===1?'全問正解！パーフェクトです。':acc>=.8?'よくできました！':'間違えたところは復習で出てきます。'}</p><p class="note" style="margin:0 0 8px">ガチャポイント ${gpts()} XP${gpts()>=G1?'・ガチャが回せるよ！':'（あと '+(G1-gpts())+' XP で1回）'}</p><div class="tiles"><div style="border-color:#ffd6a8"><span style="background:#ffd6a8">獲得XP</span><b data-count="${xp}">+0</b></div><div style="border-color:#a9e8d6"><span style="background:#a9e8d6">正解率</span><b>${Math.round(acc*100)}%</b></div><div style="border-color:#ffbfd2"><span style="background:#ffbfd2">連続日数</span><b>${S.streak}</b></div></div></div>`;
  const cel=qa.querySelector('[data-count]');if(cel){const n=+cel.dataset.count,t0=performance.now();const st=now=>{const k=Math.min(1,(now-t0)/700);cel.textContent='+'+Math.round(n*k);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
  setFoot('next','','つづける');
 }
-function closeLesson(){R=null;ov.hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}if(aud)aud.pause();render()}
+function closeLesson(){R=null;ov.hidden=true;document.body.style.overflow='';try{speechSynthesis.cancel()}catch(e){}if(aud)aud.pause();if(tAud)tAud.pause();render()}
+
+/* ===== TOEIC ===== */
+const TCAT=['品詞','動詞の形','前置詞','接続詞','代名詞','関係詞','語彙','比較'];
+const TQ=()=>{S.tq=S.tq||{};const t=S.tq;t.p5=t.p5||{};t.p2=t.p2||[0,0];t.w5=t.w5||[];t.w2=t.w2||[];return t};
+const t5Q=i=>{const it=T5[i];return{k:'t5',idx:i,it,opts:shuffle(it[1]),ans:it[1][it[2]]}};
+const t2Q=i=>{const it=T2[i];return{k:'t2',idx:i,it,opts:['A','B','C'],ans:'ABC'[it[2]]}};
+const isTq=q=>q&&(q.k==='t5'||q.k==='t2');
+function catRate(c){const r=TQ().p5[c];return r&&r[0]?r[1]/r[0]:null}
+function weakCats(){return TCAT.map(c=>({c,r:catRate(c),n:(TQ().p5[c]||[0])[0]})).filter(x=>x.n).sort((a,b)=>a.r-b.r)}
+function p5Qs(){
+ const t=TQ(),w=i=>{const c=T5[i][3],r=catRate(c);return 1+(t.w5.includes(i)?3:0)+(r==null?1:(1-r)*3)};
+ let bag=T5.map((_,i)=>i);const pick=[];
+ while(pick.length<10&&bag.length){let r=Math.random()*bag.reduce((a,i)=>a+w(i),0),k=0;for(;k<bag.length;k++){r-=w(bag[k]);if(r<=0)break}pick.push(bag.splice(Math.min(k,bag.length-1),1)[0])}
+ return pick.map(t5Q);
+}
+const p2Qs=()=>shuffle(T2.map((_,i)=>i)).slice(0,5).map(t2Q);
+function tqRecord(q,ok){
+ const t=TQ();
+ if(q.k==='t5'){const c=q.it[3];t.p5[c]=t.p5[c]||[0,0];t.p5[c][0]++;if(ok)t.p5[c][1]++;if(q.idx>=0){t.w5=t.w5.filter(i=>i!==q.idx);if(!ok)t.w5.push(q.idx)}}
+ else{t.p2[0]++;if(ok)t.p2[1]++;t.w2=t.w2.filter(i=>i!==q.idx);if(!ok)t.w2.push(q.idx)}
+}
+let tAud=null;
+function playT2(n,slow){try{if(aud)aud.pause();if(tAud)tAud.pause();tAud=new Audio('t/'+n+'.mp3');tAud.playbackRate=slow?.8:1;tAud.play().catch(()=>{})}catch(e){}}
+const t5Fill=it=>it[0].replace('-------',it[1][it[2]]);
+function explHtml(q){
+ const it=q.it,L='ABCD';let h=`<div class="expl">`;
+ if(q.k==='t5')h+=`<h4>解説・${esc(it[3])}</h4><div class="en1">${esc(t5Fill(it))}</div><div>${esc(it[4])}</div>`;
+ else h+=`<h4>スクリプトと解説</h4><div class="tr"><div><b>Q.</b> ${esc(it[0])}<span class="note">　${esc(it[3])}</span></div>${it[1].map((r,i)=>`<div${i===it[2]?' class="ok"':''}><b>(${L[i]})</b> ${esc(r)}<span class="note">　${esc(it[4][i])}</span></div>`).join('')}</div><div style="margin-top:6px">${esc(it[5])}</div>`;
+ h+=SAMPLE?`<div class="aibox" id="aibox"><button class="btn g w" data-a="aiq">${IC.sparkle.replace('<svg','<svg width="20" height="20" style="vertical-align:-4px"')} AI先生にくわしく聞く</button></div>`:'';
+ return h+`</div>`;
+}
+const TEACH=`あなたはTOEIC L&R対策のベテラン講師「パオ先生」です。生徒は日本人で、英語は高校基礎〜TOEIC 600点レベル、目標は730点以上です。日本語で、やさしく、正確に教えてください。
+・答える前に、文法・語法の説明が本当に正しいか自分で確かめる。確実でないことは断定しない。
+・文法用語は使ってよいが、かんたんな言葉で言いかえる。
+・TOEIC公式問題の文章をそのまま引用しない。
+・Markdownの記号（#、**、表）は使わず、ふつうの文と改行、「・」の箇条書きで書く。
+・長さは400字程度まで。`;
+function qPrompt(q,sel){
+ const it=q.it,L='ABCD';
+ if(q.k==='t5'){const o=q.opts.map((x,i)=>`(${L[i]}) ${x}`).join('　'),ai=q.opts.indexOf(q.ans);
+  return `${TEACH}\n\n次のTOEIC Part 5形式の問題について、生徒に解説してください。\n問題文：${it[0]}\n選択肢：${o}\n正解：(${L[ai]}) ${q.ans}\n生徒の答え：${sel!=null?`(${L[sel]}) ${q.opts[sel]}`:'なし'}（${q.opts[sel]===q.ans?'正解':'不正解'}）\n参考の解説：${it[4]}\n\n次の順で書いてください：文の和訳／正解の根拠（どこを見れば解けるか）／${q.opts[sel]===q.ans?'ほかの選択肢がだめな理由':'生徒が選んだ答えがだめな理由と、ほかの選択肢がだめな理由'}／本番で使える見分けのコツ。`}
+ return `${TEACH}\n\n次のTOEIC Part 2形式（応答問題）の問題について、生徒に解説してください。\n質問：${it[0]}\n${it[1].map((r,i)=>`(${L[i]}) ${r}`).join('\n')}\n正解：(${L[it[2]]})\n生徒の答え：${sel!=null?`(${L[sel]})`:'なし'}（${q.opts[sel]===q.ans?'正解':'不正解'}）\n参考の解説：${it[5]}\n\n次の順で書いてください：質問のポイント（最初の数語で何を聞いているか）／正解の理由／ほかの応答がだめな理由とひっかけのパターン／聞き取りのコツ。`;
+}
+function aiBoxRender(q){
+ const box=document.getElementById('aibox');if(!box||!q.ai)return;
+ const a=q.ai;let h='';
+ a.log.forEach((m,i)=>{if(i===0)return;h+=m.role==='user'?`<div class="me">${esc(m.content)}</div>`:`<div class="aiout">${esc(m.content)}</div>`});
+ if(a.busy)h+=`<div class="aiout" id="ailive"><span class="typing">AI先生が考えています…</span></div>`;
+ if(a.err)h+=`<p class="note">${esc(a.err)}</p>`;
+ if(!a.busy&&a.log.length>1)h+=`<form class="cin" data-f="aif"><input name="t" placeholder="この問題について質問する" autocomplete="off" enterkeyhint="send"><button class="btn">送信</button></form>`;
+ box.innerHTML=h;
+}
+const aiErr=e=>e&&e.code==='rate_limited'?'少し待ってからもう一度ためしてください。':e&&e.code==='not_granted'?'AIの利用が許可されていません。':'AI先生の返事を受け取れませんでした。もう一度ためしてください。';
+async function aiAsk(q,text){
+ if(!SAMPLE||!q)return;q.ai=q.ai||{log:[],busy:false};const a=q.ai;if(a.busy)return;
+ if(!a.log.length)a.log.push({role:'user',content:qPrompt(q,q.sel)});else a.log.push({role:'user',content:text});
+ a.busy=true;a.err='';aiBoxRender(q);
+ try{const r=await SAMPLE(a.log,{modelTier:'complex',cache:false,onText:({text})=>{const el=document.getElementById('ailive');if(el)el.textContent=text}});
+  a.log.push({role:'assistant',content:String(r&&r.text||'').trim()||'（返事が空でした）'});
+ }catch(e){a.log.pop();a.err=aiErr(e)}
+ a.busy=false;aiBoxRender(q);
+}
+/* AI先生との自由な質問 */
+let TA={log:[],busy:false,err:''},TG={busy:false,err:''};
+try{const c=JSON.parse(localStorage.getItem('kango-toeic-ai')||'null');if(c&&Array.isArray(c))TA.log=c.slice(-20)}catch(e){}
+const saveTA=()=>{try{localStorage.setItem('kango-toeic-ai',JSON.stringify(TA.log.slice(-20)))}catch(e){}};
+function statLine(){const w=weakCats();return w.length?'生徒のPart 5の分野別正答率：'+w.map(x=>`${x.c} ${Math.round(x.r*100)}%（${x.n}問）`).join('、'):'生徒はまだPart 5の練習記録がありません。'}
+async function taSend(text){
+ if(!SAMPLE||TA.busy||!text)return;
+ if(TA.log.length&&TA.log[0].role!=='user')TA.log=[];
+ TA.log.push({role:'user',content:text});TA.busy=true;TA.err='';render();
+ const msgs=TA.log.slice(-12);while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+ const send=msgs.map((m,i)=>({role:m.role,content:i===0?`${TEACH}\n${statLine()}\n\n生徒の質問：${m.content}`:m.content}));
+ try{const r=await SAMPLE(send,{modelTier:'complex',cache:false,onText:({text})=>{const el=document.getElementById('talive');if(el)el.textContent=text}});
+  TA.log.push({role:'assistant',content:String(r&&r.text||'').trim()||'（返事が空でした）'});
+ }catch(e){TA.log.pop();TA.err=aiErr(e)}
+ TA.busy=false;saveTA();if(cur==='toeic'&&!R)render();
+}
+async function tGen(){
+ if(!SAMPLE||TG.busy)return;TG.busy=true;TG.err='';render();
+ const w=weakCats().filter(x=>x.r<.85).slice(0,3).map(x=>x.c),focus=w.length?w.join('・'):'品詞・動詞の形・前置詞と接続詞';
+ try{
+  const g=await SAMPLE.json(`TOEIC L&R Part 5（短文穴埋め）形式のオリジナル問題を7問作ってください。対象はTOEIC 600〜800点を目指す日本人学習者。重点分野：${focus}（7問のうち5問以上をこの分野に）。
+条件：
+・ビジネスや日常業務の自然な英文（12〜22語）。空所は "-------"（ハイフン7つ）を1か所だけ。
+・選択肢は4つ。文法的にも意味的にも正しいのは1つだけ。ほかの3つは明確に誤りにする。
+・TOEIC公式問題や市販問題集の文をまねず、オリジナルで書く。
+・cat は 品詞／動詞の形／前置詞／接続詞／代名詞／関係詞／語彙／比較 のどれか。
+・ex は日本語の解説（120〜200字）：正解の根拠と、ほかの選択肢がだめな理由。
+・出力の前に各問題を自分で解き直し、正解が1つに決まることを確かめる。
+JSONだけを返す：{"items":[{"s":"英文","o":["","","",""],"a":正解の番号0〜3,"cat":"分野","ex":"解説"}]}`,{modelTier:'complex',cache:false});
+  let items=(g&&Array.isArray(g.items)?g.items:[]).filter(x=>x&&typeof x.s==='string'&&x.s.split('-------').length===2&&Array.isArray(x.o)&&x.o.length===4&&x.o.every(o=>typeof o==='string'&&o.trim())&&new Set(x.o).size===4&&Number.isInteger(x.a)&&x.a>=0&&x.a<4&&typeof x.ex==='string');
+  if(!items.length)throw new Error('empty');
+  const v=await SAMPLE.json(`次のTOEIC Part 5形式の問題を、英語の専門家として1問ずつ厳密に解いてください。正解の番号（0〜3）を答え、正解が1つに決まらない・文として不自然・誤りがある場合は bad を true にしてください。
+${items.map((x,i)=>`${i+1}. ${x.s}\n  ${x.o.map((o,j)=>j+': '+o).join(' / ')}`).join('\n')}
+JSONだけを返す：{"answers":[{"a":番号,"bad":false}]}（問題と同じ順で${items.length}個）`,{modelTier:'complex',cache:false});
+  const ans=v&&Array.isArray(v.answers)?v.answers:[];
+  items=items.filter((x,i)=>ans[i]&&ans[i].a===x.a&&!ans[i].bad).slice(0,5);
+  if(!items.length)throw new Error('none');
+  const qs=items.map(x=>{const cat=TCAT.includes(x.cat)?x.cat:'語彙',it=[x.s,x.o,x.a,cat,x.ex];return{k:'t5',idx:-1,it,opts:shuffle(x.o),ans:x.o[x.a]}});
+  TG.busy=false;begin(null,qs,true);R.toeic=1;R.sc='#ffd6a8';
+ }catch(e){TG.busy=false;TG.err=e&&e.code?aiErr(e):'うまく問題を作れませんでした。もう一度ためしてください。';if(cur==='toeic'&&!R)render()}
+}
+function vToeic(){
+ const t=TQ(),n5=Object.values(t.p5).reduce((a,x)=>a+x[0],0),o5=Object.values(t.p5).reduce((a,x)=>a+x[1],0),pct=(o,n)=>n?Math.round(o/n*100)+'%':'—';
+ const wc=weakCats(),nw=t.w5.length+t.w2.length;
+ let h=`<section class="sec"><h2>TOEIC対策</h2><p>本番と同じ形式・難易度のオリジナル問題です（公式の過去問ではありません）。答えたあとにくわしい解説が出ます。</p>
+ <div class="panel" style="margin-bottom:14px"><div class="tstat"><div><span>Part 5 正答率</span><b>${pct(o5,n5)}</b><small>${n5}問</small></div><div><span>Part 2 正答率</span><b>${pct(t.p2[1],t.p2[0])}</b><small>${t.p2[0]}問</small></div></div>
+ ${wc.length?`<h3 style="font-size:16px;margin:14px 0 6px">分野別（苦手な順）</h3><div class="bars">${wc.map(x=>`<div class="r"><span>${esc(x.c)}</span><span class="b"><i style="width:${Math.round(x.r*100)}%"></i></span><span>${Math.round(x.r*100)}%</span></div>`).join('')}</div>`:'<p class="note" style="margin:12px 0 0">問題を解くと、分野ごとの正答率と苦手がここに出ます。</p>'}</div>
+ <div class="gcard drow" style="--c:#d3c7ff"><div style="flex:1;min-width:0"><div class="u">Part 5</div><h3>短文穴うめ</h3><div class="note">文法・語彙の4択を10問。苦手な分野を多めに出します（全${T5.length}問）。</div></div><button class="btn m" data-a="tp5">はじめる</button></div>
+ <div class="gcard drow" style="--c:#a9e8d6"><div style="flex:1;min-width:0"><div class="u">Part 2</div><h3>応答問題（リスニング）</h3><div class="note">質問と3つの応答を聞いて選ぶ5問。英文は答えたあとに出ます（全${T2.length}問）。</div></div><button class="btn m" data-a="tp2">はじめる</button></div>
+ ${nw?`<div class="gcard drow" style="--c:#ffbfd2"><div style="flex:1;min-width:0"><h3>まちがえた問題をとき直す</h3><div class="note">${nw}問あります。正解すると消えます。</div></div><button class="btn m" data-a="tpw">はじめる</button></div>`:''}
+ <div class="gcard" style="--c:#ffd6a8"><div class="u">AI先生</div><h3>パオ先生に聞く</h3>`;
+ if(!SAMPLE)return h+`<p class="note">AI先生は、このアプリをClaudeの中で開いたときに使えます。問題と解説はここでもすべて使えます。</p></div></section>`;
+ h+=`<p class="note">苦手な分野に合わせた新しい問題を作ったり、文法やTOEICの解き方の質問に答えたりします。いちばん精度の高いAIで、作った問題は別のチェックを通ったものだけ出します。</p>
+ <button class="btn w" data-a="tgen"${TG.busy?' disabled':''}>${TG.busy?'問題を作ってチェックしています…（30秒ほど）':`苦手分野の問題をAIで作る（${wc.filter(x=>x.r<.85).slice(0,3).map(x=>x.c).join('・')||'おまかせ'}）`}</button>${TG.err?`<p class="note">${esc(TG.err)}</p>`:''}
+ <div class="chat" id="tchat">`;
+ if(!TA.log.length)h+=`<div class="hello">${PAO('#ffd6a8','happy')}<div class="b">TOEICのことなら何でも聞いてね。下の例をタップしてもOK！</div></div>`;
+ TA.log.forEach(m=>{h+=m.role==='user'?`<div class="me">${esc(m.content)}</div>`:`<div class="msgp"><div class="pao">${PAO('#ffd6a8')}</div><div class="bb"><div class="aiout">${esc(m.content)}</div></div></div>`});
+ if(TA.busy)h+=`<div class="msgp"><div class="pao">${PAO('#ffd6a8')}</div><div class="bb"><div class="aiout" id="talive"><span class="typing">考え中…</span></div></div></div>`;
+ if(TA.err)h+=`<p class="note">${esc(TA.err)}</p>`;
+ h+=`</div><div class="chips">${['Part 5を速く解くコツは？','品詞問題の見分け方を教えて','私の苦手分野の勉強法は？','Part 2のひっかけパターンは？'].map(s=>`<button class="chip" data-a="tasug">${esc(s)}</button>`).join('')}</div>
+ <form class="cin" data-f="tai" style="position:static"><input name="t" placeholder="AI先生に質問する" autocomplete="off" enterkeyhint="send"${TA.busy?' disabled':''}><button class="btn"${TA.busy?' disabled':''}>送信</button></form>${TA.log.length?'<p style="text-align:right;margin:6px 0 0"><button class="chip" data-a="taclr">会話を消す</button></p>':''}</div></section>`;
+ return h;
+}
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();const v=(f.querySelector('input').value||'').trim();if(!v)return;
+ if(f.dataset.f==='tai')taSend(v);else if(f.dataset.f==='aif'&&R)aiAsk(R.qs[R.i],v)});
 
 /* ===== AI会話 ===== */
 let SAMPLE=null,sampleChecked=false;
@@ -850,7 +1126,7 @@ async function chatSend(text){
  if(text)CH.log.push({who:'me',text});
  CH.busy=true;CH.err='';CH.sugg=[];render();
  try{
-  const r=await SAMPLE.json(LANG==='en'?chatPromptEn():chatPrompt(),{cache:false,modelTier:'quick'});
+  const r=await SAMPLE.json(LANG==='en'?chatPromptEn():chatPrompt(),{cache:false,modelTier:'default'});
   const toks=(Array.isArray(r&&r.tokens)?r.tokens:[]).filter(t=>Array.isArray(t)&&typeof t[0]==='string').map(t=>({h:t[0],p:String(t[1]||'')}));
   if(!toks.length)throw new Error('empty');
   const me=text?CH.log[CH.log.length-1]:null;
@@ -1067,6 +1343,14 @@ document.addEventListener('click',e=>{
  else if(a==='fcend'){WF.fc=null;render()}
  else if(a==='topic'){if(CH.busy)return;CH.topic=b.dataset.t;CH.log=[];CH.sugg=[];CH.err='';saveChat();render()}
  else if(a==='cstart')chatSend('');
+ else if(a==='tp5'){begin(null,p5Qs(),true);R.toeic=1}
+ else if(a==='tp2'){begin(null,p2Qs(),true);R.toeic=1;R.sc='#a9e8d6'}
+ else if(a==='tpw'){const t=TQ(),qs=shuffle([...t.w5.filter(i=>T5[i]).map(t5Q),...t.w2.filter(i=>T2[i]).map(t2Q)]).slice(0,10);if(!qs.length)return;begin(null,qs,true);R.toeic=1;R.sc='#ffbfd2'}
+ else if(a==='t2say')playT2(+b.dataset.n,!!b.dataset.slow);
+ else if(a==='aiq'){if(R)aiAsk(R.qs[R.i])}
+ else if(a==='tgen')tGen();
+ else if(a==='tasug')taSend(b.textContent);
+ else if(a==='taclr'){if(TA.busy)return;TA.log=[];TA.err='';saveTA();render()}
  else if(a==='mic')micClick();
  else if(a==='creset'){CH.log=[];CH.sugg=[];CH.err='';saveChat();render()}
  else if(a==='csug'){const s=CH.sugg[+b.dataset.i],inp=document.getElementById('cin');if(s&&inp){inp.value=s.zh;inp.focus();speak(s.zh)}}
@@ -1094,6 +1378,7 @@ function matchClick(b,a){
 document.addEventListener('keydown',e=>{
  if(!dlg.hidden){if(e.key==='Escape'){dlg.hidden=true;dlgFn=null}return}
  if(!R)return;
+ if(e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
  if(e.key==='Enter'){e.preventDefault();primary();return}
  if(e.key==='Escape'){ask('レッスンをやめますか？ここまでの進み具合は保存されません。','やめる',closeLesson,'つづける');return}
  const n=+e.key;if(R.phase==='q'&&n>=1&&n<=4){const b=qa.querySelector(`.op[data-a=opt][data-i="${n-1}"]`);if(b)b.click()}
