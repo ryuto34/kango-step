@@ -127,6 +127,15 @@ h1,h2,h3{line-height:1.15;margin:0}
 .tc.rE,.tc.rL,.tc.rS{box-shadow:0 0 0 2px var(--rd),0 0 14px var(--rc)}
 @media(prefers-reduced-motion:reduce){.cap,.ray,.rv,.tc{animation:none}}
 @media(max-width:420px){.gtop{flex-direction:column}.gm{width:110px}.gi{width:100%}}
+.en .zh,.en .tile.zh{font-family:inherit}.en .tx .tk+.tk,.en .tx .tk+.gap,.en .tx .gap+.tk{margin-left:.3em}.en .bb .tx{line-height:1.6}
+.lgb{display:flex;align-items:center;gap:2px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:2px 7px 2px 8px;min-height:36px;flex:none;font-weight:800;color:inherit;margin-left:auto}.lgb b{font-size:15px}.lgb svg{width:15px;height:15px;color:var(--mut)}
+.lgb+.gear{margin-left:0}
+.toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);background:var(--card);border:2px solid #d3c7ff;border-radius:999px;padding:8px 18px;font-weight:800;z-index:99;box-shadow:0 6px 20px rgba(74,61,79,.15);animation:rvin .3s}
+.lbx{text-align:center}.lbx .pao{width:84px;margin:0 auto}.lbg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.lbc{border:2px solid var(--line);border-radius:14px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--bg)}.lbc span{font-size:11px;font-weight:800;color:var(--mut)}.lbc b{font-size:18px;min-height:24px;display:grid;place-items:center}.lbc b svg{width:20px;height:20px;background:#74c9b2;border-radius:50%;padding:3px}.lbc small{font-size:10px;font-weight:700;color:var(--mut)}
+.lbc.big{grid-column:span 2;background:linear-gradient(135deg,#ffe3ec,#fff3d6)}.lbc.now{border-color:#ec97b3;background:#ffe3ec;box-shadow:0 0 0 3px #ffbfd2;animation:lbp 1.2s ease-in-out infinite alternate}@keyframes lbp{from{transform:scale(1)}to{transform:scale(1.06)}}.lbc.got{opacity:.6}
+.tkb{background:linear-gradient(135deg,#ffd6a8,#ffbfd2)}
+@media(prefers-reduced-motion:reduce){.lbc.now{animation:none}}
 .gcard{background:var(--card);border-radius:20px;padding:18px 20px;margin-bottom:14px;border-top:8px solid var(--c)}
 .gcard h3{font-size:20px;font-weight:800;margin:2px 0 6px}
 .drow{display:flex;align-items:center;gap:12px}.drow .btn{padding:10px 18px;min-height:44px}.lockic{font-size:22px;opacity:.6}.btn[disabled]{opacity:.45;box-shadow:none}
@@ -341,13 +350,79 @@ const DRILL=[
 ['那个/nàge 多少/duōshao 钱/qián ？=あれ|は|いくら|ですか','二十/èrshí 块/kuài 钱/qián 。=20元|です','太/tài 便宜/piányi 了/le ！=安|すぎます','这个/zhège 太/tài 贵/guì 了/le 。=これ|は|高|すぎます','我/wǒ 买/mǎi 了/le 这个/zhège 。=私|は|これ|を|買いました','茶/chá 多少/duōshao 钱/qián ？=お茶|は|いくら|ですか'],
 ['那个/nàge 很/hěn 小/xiǎo 。=あれ|は|小さい|です','茶/chá 比/bǐ 咖啡/kāfēi 便宜/piányi 。=お茶|は|コーヒー|より|安い|です','今天/jīntiān 比/bǐ 昨天/zuótiān 冷/lěng 。=今日|は|昨日|より|寒い|です','米饭/mǐfàn 很/hěn 好吃/hǎochī 。=ご飯|は|おいしい|です','明天/míngtiān 更/gèng 热/rè 。=明日|は|もっと|暑い|です','他/tā 比/bǐ 我/wǒ 大/dà 。=彼|は|私|より|年上|です']
 ];
+/* ===== 英語コース（日常会話＋TOEIC） ===== */
+const RAW_EN=[
+{t:"あいさつと自己紹介",w:"hello//こんにちは;meet//会う;name//名前;from//〜から・〜出身;colleague//同僚;company//会社;new//新しい;busy//忙しい",
+ g:{t:"be動詞 am / is / are",n:["主語によって <b>am</b>（I）・<b>is</b>（he / she / it）・<b>are</b>（you / we / they）を使い分けます。","疑問文は be動詞を主語の前に出します：<b>Is</b> he a teacher?","否定文は be動詞のあとに <b>not</b>：It <b>is not</b> cold. 話し言葉では isn't / aren't と短くします。"],
+  s:["I am a student.=私|は|学生|です","She is my colleague.=彼女|は|私の|同僚|です","Are you from Japan?=あなた|は|日本|出身|ですか","My name is Ken.=私の|名前|は|ケン|です","We are not busy today.=私たち|は|今日|忙しく|ありません"],
+  f:["am","is","are","not"],d:["be","do","does","was"]}},
+{t:"毎日の生活",w:"get up//起きる;breakfast//朝食;usually//ふだんは;always//いつも;office//オフィス・会社;train//電車;finish//終える;weekend//週末",
+ g:{t:"一般動詞の現在形と三単現の -s",n:["習慣は<b>現在形</b>で表します：I <b>walk</b> to school.","主語が he / she / it（三人称単数）のときは動詞に <b>-s</b> をつけます：She <b>plays</b> tennis.","否定は <b>don't / doesn't＋動詞の原形</b>、疑問は <b>Do / Does</b> を文頭に。usually・always は一般動詞の前に置きます。"],
+  s:["I get up at six.=私|は|6時に|起きます","He usually takes the train.=彼|は|ふだん|電車に|乗ります","She always eats breakfast.=彼女|は|いつも|朝食を|食べます","Do you work on weekends?=あなた|は|週末に|働きますか","He doesn't work on Sunday.=彼|は|日曜日に|働きません"],
+  f:["usually","always","doesn't","Do","takes","eats"],d:["does","take","eat","is"]}},
+{t:"時間と予定",w:"meeting//会議;schedule//予定・スケジュール;morning//朝・午前;afternoon//午後;Monday//月曜日;April//4月;until//〜まで;by//〜までに",
+ g:{t:"時を表す前置詞 at / on / in",n:["時刻には <b>at</b>：at noon（正午に）","曜日・日付には <b>on</b>：on Friday（金曜日に）","月・年・午前午後には <b>in</b>：in 2025、in the evening。<b>until</b> は「〜までずっと」、<b>by</b> は「〜までに（期限）」です。"],
+  s:["The meeting starts at ten.=会議|は|10時に|始まります","I have a meeting on Monday.=私|は|月曜日に|会議が|あります","The event is in April.=イベント|は|4月に|あります","I work until five.=私|は|5時まで|働きます","Please send it by Friday.=金曜日までに|それを|送って|ください"],
+  f:["at","on","in","until","by"],d:["to","for","of","from"]}},
+{t:"買い物とお金",w:"price//値段;expensive//高い;cheap//安い;discount//割引;receipt//レシート・領収書;cash//現金;pay//払う;store//店",
+ g:{t:"How much / How many と数えられる名詞",n:["値段や量（数えられない名詞）をたずねるときは <b>How much</b>：How much water do you need?","数をたずねるときは <b>How many＋複数形</b>：How many pens do you have?","肯定文では <b>some</b>、疑問文・否定文では <b>any</b> をよく使います。"],
+  s:["How much is this bag?=この|かばん|は|いくら|ですか","How many tickets do you need?=チケット|は|何枚|必要|ですか","Can I pay by cash?=現金で|払えますか","Do you have any discounts?=割引|は|何か|ありますか","This store is cheap.=この|店|は|安い|です"],
+  f:["much","many","any","some"],d:["more","few","little","lot"]}},
+{t:"電話とメール",w:"call//電話する;message//伝言・メッセージ;available//都合がつく・手があいている;reply//返信する;attach//添付する;confirm//確認する;contact//連絡する;soon//すぐに",
+ g:{t:"お願いの言い方 Can / Could / Would / Will",n:["<b>Can you 〜?</b> は「〜してくれる？」、<b>Could you 〜?</b> はよりていねいな「〜していただけますか」。","<b>Would you like to 〜?</b> は「〜なさいますか」と相手の希望をたずねる言い方です。","<b>I will 〜</b> はその場で決めたこと「〜します」。助動詞のあとの動詞は<b>原形</b>です。"],
+  s:["Could you call me back?=折り返し|お電話|いただけますか","Can I leave a message?=伝言を|残しても|いいですか","I will reply soon.=すぐに|返信します","Would you like to leave a message?=伝言を|残されますか","Could you confirm the date?=日付を|確認して|いただけますか"],
+  f:["Could","Can","will","Would"],d:["Should","Must","Did","Do"]}},
+{t:"旅行と出張",w:"flight//飛行機の便;reservation//予約;hotel//ホテル;passport//パスポート;delay//遅れ;arrive//到着する;leave//出発する;airport//空港",
+ g:{t:"過去形（規則動詞・不規則動詞）",n:["過去のことは<b>過去形</b>：規則動詞は <b>-ed</b> をつけます（arrive → arrived）。","不規則動詞は形を覚えます：go → <b>went</b>、take → <b>took</b>、leave → <b>left</b>。","be動詞の過去は <b>was / were</b>、否定・疑問は <b>didn't / Did＋原形</b> です。"],
+  s:["The flight was late.=その|便|は|遅れました","We arrived at the hotel.=私たち|は|ホテルに|到着しました","I made a reservation.=私|は|予約を|しました","She left for Osaka yesterday.=彼女|は|昨日|大阪へ|出発しました","Did you bring your passport?=パスポートを|持ってきましたか"],
+  f:["was","arrived","made","left","Did"],d:["is","arrive","make","leave"]}},
+{t:"レストラン",w:"menu//メニュー;order//注文する;recommend//すすめる;table//テーブル・席;bill//お会計;dessert//デザート;delicious//とてもおいしい;water//水",
+ g:{t:"I'd like 〜 / Would you like 〜?",n:["<b>I'd like＋名詞</b>（I would like の短縮）で「〜をお願いします」とていねいに注文できます。","<b>I'd like to＋動詞</b> で「〜したいのですが」。","店員の <b>Would you like 〜?</b> は「〜はいかがですか」。答えは Yes, please. / No, thank you.。"],
+  s:["I'd like some water.=お水を|お願いします","I'd like to order now.=今|注文したい|のですが","Would you like dessert?=デザート|は|いかがですか","What do you recommend?=何が|おすすめ|ですか","Can we have the bill?=お会計を|お願いできますか"],
+  f:["like","to","Would","recommend"],d:["likes","for","want","with"]}},
+{t:"会議と仕事",w:"agenda//議題;deadline//締め切り;report//報告書;project//プロジェクト;discuss//話し合う;submit//提出する;manager//部長・責任者;client//顧客・取引先",
+ g:{t:"現在完了 have / has＋過去分詞",n:["<b>have / has＋過去分詞</b> で「（もう）〜した」と、今につながる完了を表します。","<b>already</b>（もう）は肯定文、<b>yet</b> は疑問文で「もう〜？」、否定文で「まだ〜ない」。","経験は「〜したことがある」：I have <b>been</b> to London."],
+  s:["I have finished the report.=私|は|報告書を|書き終えました","She has already left.=彼女|は|もう|帰りました","Have you met the client?=その|顧客に|会ったことが|ありますか","We haven't discussed it yet.=私たち|は|まだ|それを|話し合って|いません","The manager has read the agenda.=部長|は|議題を|読みました"],
+  f:["have","has","already","yet","finished"],d:["had","is","did","do"]}},
+{t:"求人と人事",w:"position//職・ポジション;apply//応募する;experience//経験;interview//面接;hire//雇う;salary//給料;candidate//候補者;employee//社員",
+ g:{t:"受け身 be動詞＋過去分詞",n:["<b>be動詞＋過去分詞</b> で「〜される・〜された」。","する人を言うときは <b>by 〜</b>：This song was written <b>by</b> her.","TOEIC では「主語が動作をするのか、されるのか」で能動か受け身かを選ぶ問題がよく出ます。"],
+  s:["He was hired last month.=彼|は|先月|採用されました","The interview is held on Monday.=面接|は|月曜日に|行われます","The position was filled.=その|職|は|埋まりました","Salaries are paid monthly.=給料|は|毎月|支払われます","The report was written by a new employee.=その|報告書|は|新入社員に|よって|書かれました"],
+  f:["was","is","are","by","hired"],d:["has","did","for","from"]}},
+{t:"比べる・提案する",w:"better//よりよい;best//いちばんよい;option//選択肢;suggest//提案する;improve//改善する;popular//人気がある;than//〜より;fast//速い",
+ g:{t:"比較級・最上級",n:["2つを比べるときは <b>-er than</b>：taller than。長い語は <b>more 〜 than</b>：more useful than。","3つ以上の中で「いちばん」は <b>the -est</b> / <b>the most 〜</b>。","good の比較級は <b>better</b>、最上級は <b>best</b> と形が変わります。"],
+  s:["This option is better.=この|選択肢の|ほうが|よい|です","Trains are faster than buses.=電車|は|バスより|速い|です","This is the most popular plan.=これ|が|いちばん|人気の|プランです","I suggest a new idea.=私|は|新しい|案を|提案します","We need to improve sales.=私たち|は|売上を|改善する|必要が|あります"],
+  f:["better","than","most","the","faster"],d:["that","much","very","best"]}}
+];
+const DRILL_EN=[
+["He is a new employee.=彼|は|新しい|社員|です","Is she busy now?=彼女|は|今|忙しい|ですか","They are my colleagues.=彼ら|は|私の|同僚|です","I am not from Tokyo.=私|は|東京|出身では|ありません","Nice to meet you.=はじめまして","Is this your company?=これ|は|あなたの|会社|ですか"],
+["She gets up early.=彼女|は|早く|起きます","I usually walk to the office.=私|は|ふだん|会社まで|歩きます","Does he eat breakfast?=彼|は|朝食を|食べますか","We always finish at six.=私たち|は|いつも|6時に|終わります","She doesn't take the train.=彼女|は|電車に|乗りません","I go to the gym on weekends.=私|は|週末に|ジムへ|行きます"],
+["The store opens at nine.=その|店|は|9時に|開きます","I am free on Tuesday.=私|は|火曜日|あいています","We have a meeting in the afternoon.=私たち|は|午後に|会議が|あります","The sale ends on May 5.=セール|は|5月5日に|終わります","Please finish it by noon.=正午までに|終えて|ください","I will wait until three.=3時まで|待ちます"],
+["How much is the ticket?=チケット|は|いくら|ですか","How many people are coming?=何人|来ますか","Here is your receipt.=こちらが|レシート|です","I don't have any cash.=現金を|まったく|持っていません","This bag is too expensive.=この|かばん|は|高すぎます","I'd like some coffee.=コーヒーを|お願いします"],
+["Can you send me the file?=ファイルを|送ってくれますか","Could you attach the document?=書類を|添付して|いただけますか","I will contact you tomorrow.=明日|ご連絡します","Is Mr. Brown available?=ブラウンさん|は|いらっしゃいますか","Would you like some help?=お手伝い|しましょうか","Can I call you later?=あとで|電話しても|いいですか"],
+["Our flight was delayed.=私たちの|便|は|遅れました","I went to the airport by bus.=私|は|バスで|空港へ|行きました","The train left at noon.=電車|は|正午に|出発しました","We were at the hotel.=私たち|は|ホテルに|いました","Did the flight arrive on time?=その|便|は|時間どおりに|着きましたか","I didn't book a hotel.=私|は|ホテルを|予約|しませんでした"],
+["I'd like a table for two.=2人用の|席を|お願いします","Would you like some coffee?=コーヒー|は|いかがですか","I'd like to see the menu.=メニューを|見たいの|ですが","This dessert is delicious.=この|デザート|は|とても|おいしいです","Are you ready to order?=ご注文|は|お決まり|ですか","I recommend the fish.=魚料理が|おすすめ|です"],
+["I have already submitted the report.=私|は|もう|報告書を|提出しました","Has the meeting started yet?=会議|は|もう|始まりましたか","We have discussed the deadline.=私たち|は|締め切りについて|話し合いました","He hasn't called the client yet.=彼|は|まだ|顧客に|電話して|いません","They have finished the project.=彼ら|は|プロジェクトを|終えました","Have you read the agenda?=議題を|読みましたか"],
+["The candidate was interviewed today.=その|候補者|は|今日|面接を|受けました","Many people applied for the position.=多くの|人が|その|職に|応募しました","She was hired as a manager.=彼女|は|部長として|採用されました","The meeting was canceled.=会議|は|中止されました","English is spoken here.=ここでは|英語が|話されています","The office is cleaned every day.=オフィス|は|毎日|掃除されます"],
+["This room is bigger than that one.=この|部屋|は|あの部屋より|大きい|です","She is the best candidate.=彼女|が|いちばん|よい|候補者です","This plan is cheaper.=この|プランの|ほうが|安い|です","Which option is more popular?=どちらの|選択肢が|より|人気|ですか","He runs faster than me.=彼|は|私より|速く|走ります","Let's improve our service.=私たちの|サービスを|改善|しましょう"]
+];
 const PAL=[{c:'#ffbfd2',d:'#ec97b3'},{c:'#a9e8d6',d:'#74c9b2'},{c:'#d3c7ff',d:'#a998ea'},{c:'#ffd6a8',d:'#eab276'}];
-const parseS=str=>{const[a,jt]=str.split('=');const toks=a.trim().split(/\s+/).map(t=>{const[h,p]=t.split('/');return{h,p:p||''}});const w=toks.filter(t=>t.p);const end=toks.filter(t=>!t.p).map(t=>t.h).join('');const jtt=jt.split('|');return{w,end,jt:jtt,j:jtt.join('')+(end==='？'?'？':end==='！'?'！':'。'),zh:w.map(t=>t.h).join('')+end,py:w.map(t=>t.p).join(' ')}};
-const U=RAW.map((u,ui)=>({id:ui,t:u.t,...PAL[ui%4],words:u.w.split(';').map(x=>{const[h,p,j]=x.split('/');return{h,p,j,u:ui}}),g:{...u.g,s:u.g.s.map(parseS),x:(DRILL[ui]||[]).map(parseS)}}));
-const LESSONS=[];
-U.forEach(u=>{const h=Math.ceil(u.words.length/2);LESSONS.push({id:u.id+'-0',u:u.id,name:'単語 1',words:u.words.slice(0,h)},{id:u.id+'-1',u:u.id,name:'単語 2',words:u.words.slice(h),prev:u.words.slice(0,h)},{id:u.id+'-2',u:u.id,name:'文法',g:true})});
-const ALLW=U.flatMap(u=>u.words);
-const WMAP={};ALLW.forEach(w=>{if(!WMAP[w.h])WMAP[w.h]=w});
+let LANG=(()=>{try{return localStorage.getItem('kango-lang')==='en'?'en':'zh'}catch(e){return 'zh'}})();
+const LN=()=>LANG==='en'?{nm:'英語',key:'e'}:{nm:'中国語',key:''};
+const parseZ=str=>{const[a,jt]=str.split('=');const toks=a.trim().split(/\s+/).map(t=>{const[h,p]=t.split('/');return{h,p:p||''}});const w=toks.filter(t=>t.p);const end=toks.filter(t=>!t.p).map(t=>t.h).join('');const jtt=jt.split('|');return{w,end,jt:jtt,j:jtt.join('')+(end==='？'?'？':end==='！'?'！':'。'),zh:w.map(t=>t.h).join('')+end,py:w.map(t=>t.p).join(' ')}};
+const parseE=str=>{const[a,jt]=str.split('=');let t=a.trim();const m=t.match(/[.?!]$/);const end=m?m[0]:'';if(end)t=t.slice(0,-1);const w=t.split(/\s+/).map(h=>({h,p:''}));const jtt=jt.split('|');return{w,end,jt:jtt,j:jtt.join('')+(end==='?'?'？':end==='!'?'！':'。'),zh:w.map(x=>x.h).join(' ')+end,py:''}};
+const lid=(u,k)=>LN().key+u+'-'+k,ckey=u=>LN().key+u;
+let U,LESSONS,ALLW,WMAP,JOIN='';
+function setupCourse(){
+ const en=LANG==='en',raw=en?RAW_EN:RAW,dr=en?DRILL_EN:DRILL,ps=en?parseE:parseZ;JOIN=en?' ':'';
+ U=raw.map((u,ui)=>({id:ui,t:u.t,...PAL[ui%4],words:u.w.split(';').map(x=>{const[h,p,j]=x.split('/');return{h,p:p||'',j,u:ui}}),g:{...u.g,s:u.g.s.map(ps),x:(dr[ui]||[]).map(ps)}}));
+ LESSONS=[];
+ U.forEach(u=>{const h=Math.ceil(u.words.length/2);LESSONS.push({id:lid(u.id,0),u:u.id,name:'単語 1',words:u.words.slice(0,h)},{id:lid(u.id,1),u:u.id,name:'単語 2',words:u.words.slice(h),prev:u.words.slice(0,h)},{id:lid(u.id,2),u:u.id,name:'文法',g:true})});
+ ALLW=U.flatMap(u=>u.words);
+ WMAP={};ALLW.forEach(w=>{if(!WMAP[w.h])WMAP[w.h]=w});
+ document.documentElement.classList.toggle('en',en);
+ if(window.KCHAT)loadChat();
+}
+setupCourse();
 
 /* ===== 保存 ===== */
 const KEY='kango-step-v1',GOAL=30;
@@ -363,18 +438,21 @@ const curStreak=()=>(S.last===todayStr()||S.last===todayStr(-1))?S.streak:0;
 
 /* ===== 音声：録音ファイル → 端末の中国語音声 → Claudeの音声 ===== */
 const AUD={"你好":0,"早上好":1,"谢谢":2,"不客气":3,"对不起":4,"没关系":5,"再见":6,"请":7,"你":8,"好":9,"吗":10,"你好吗？":11,"我":12,"很":13,"我很好。":14,"忙":15,"你忙吗？":16,"我很忙。":17,"累":18,"你累吗？":19,"他":20,"她":21,"我们":22,"老师":23,"学生":24,"朋友":25,"是":26,"我是学生。":27,"他是老师。":28,"不":29,"她不是老师。":30,"我们是朋友。":31,"你是学生吗？":32,"叫":33,"什么":34,"名字":35,"日本人":36,"中国人":37,"哪":38,"国":39,"高兴":40,"你叫什么名字？":41,"田中":42,"我叫田中。":43,"人":44,"你是哪国人？":45,"我是日本人。":46,"认识":47,"认识你很高兴。":48,"一":49,"二":50,"三":51,"四":52,"五":53,"六":54,"七":55,"八":56,"九":57,"十":58,"几":59,"岁":60,"你几岁？":61,"二十":62,"我二十岁。":63,"三十五":64,"他三十五岁。":65,"妹妹":66,"我妹妹八岁。":67,"爸爸":68,"妈妈":69,"哥哥":70,"姐姐":71,"弟弟":72,"有":73,"没有":74,"个":75,"两":76,"我有一个哥哥。":77,"她没有妹妹。":78,"你有姐姐吗？":79,"我有两个弟弟。":80,"吃":81,"喝":82,"米饭":83,"面条":84,"茶":85,"水":86,"咖啡":87,"想":88,"喜欢":89,"我想喝茶。":90,"你想吃什么？":91,"我喜欢吃面条。":92,"他不喜欢喝咖啡。":93,"在":94,"哪儿":95,"这儿":96,"那儿":97,"学校":98,"家":99,"商店":100,"去":101,"你在哪儿？":102,"我在学校。":103,"妈妈在家。":104,"我去商店。":105,"他去哪儿？":106,"今天":107,"明天":108,"昨天":109,"现在":110,"点":111,"上午":112,"星期":113,"了":114,"我明天去学校。":115,"现在几点？":116,"现在三点。":117,"昨天我吃了面条。":118,"他今天不去。":119,"买":120,"钱":121,"多少":122,"块":123,"贵":124,"便宜":125,"这个":126,"那个":127,"这个多少钱？":128,"十块钱。":129,"太":130,"太贵了！":131,"我想买那个。":132,"这个很便宜。":133,"大":134,"小":135,"好吃":136,"漂亮":137,"热":138,"冷":139,"比":140,"更":141,"今天很热。":142,"这个比那个大。":143,"面条很好吃。":144,"北京":145,"东京":146,"北京比东京冷。":147,"她更漂亮。":148,"你冷吗？":149,"我很累。":150,"你高兴吗？":151,"我很高兴。":152,"他好吗？":153,"谢谢你。":154,"我不是老师。":155,"他是我朋友。":156,"她是学生吗？":157,"你们是老师吗？":158,"我们不是学生。":159,"他不是我朋友。":160,"她叫什么名字？":161,"他是中国人。":162,"我不是中国人。":163,"老师是哪国人？":164,"他叫什么？":165,"我朋友是日本人。":166,"他几岁？":167,"我十八岁。":168,"老师五十岁。":169,"你朋友几岁？":170,"她九岁。":171,"他二十七岁。":172,"我有两个姐姐。":173,"他没有哥哥。":174,"你有弟弟吗？":175,"我有三个朋友。":176,"她有一个妹妹。":177,"我没有姐姐。":178,"我想吃米饭。":179,"你喜欢喝茶吗？":180,"我不想喝咖啡。":181,"她喜欢吃什么？":182,"你想喝什么？":183,"我喜欢喝水。":184,"爸爸在哪儿？":185,"老师在学校。":186,"我在这儿。":187,"你去哪儿？":188,"我们去学校。":189,"商店在那儿。":190,"我今天去商店。":191,"现在九点。":192,"昨天他去了学校。":193,"我喝了咖啡。":194,"明天你去哪儿？":195,"上午十点。":196,"那个多少钱？":197,"二十块钱。":198,"太便宜了！":199,"这个太贵了。":200,"我买了这个。":201,"茶多少钱？":202,"那个很小。":203,"茶比咖啡便宜。":204,"今天比昨天冷。":205,"米饭很好吃。":206,"明天更热。":207,"他比我大。":208,"小笼包":209,"饺子":210,"汤圆":211,"馒头":212,"茶叶蛋":213,"豆腐":214,"花生":215,"月饼":216,"熊猫":217,"小猫":218,"兔子":219,"茶杯":220,"竹子":221,"金鱼":222,"灯笼":223,"风筝":224,"糖葫芦":225,"荷花":226,"毛笔":227,"小龙":228,"麒麟":229,"凤凰":230,"月兔":231,"龙王":232,"星星仙子":233,"金包子":234,"彩虹包":235,"玉兔灯":236};
+const AUDE={"hello":0,"meet":1,"name":2,"from":3,"colleague":4,"company":5,"new":6,"busy":7,"I am a student.":8,"She is my colleague.":9,"Are you from Japan?":10,"My name is Ken.":11,"We are not busy today.":12,"get up":13,"breakfast":14,"usually":15,"always":16,"office":17,"train":18,"finish":19,"weekend":20,"I get up at six.":21,"He usually takes the train.":22,"She always eats breakfast.":23,"Do you work on weekends?":24,"He doesn't work on Sunday.":25,"meeting":26,"schedule":27,"morning":28,"afternoon":29,"Monday":30,"April":31,"until":32,"by":33,"The meeting starts at ten.":34,"I have a meeting on Monday.":35,"The event is in April.":36,"I work until five.":37,"Please send it by Friday.":38,"price":39,"expensive":40,"cheap":41,"discount":42,"receipt":43,"cash":44,"pay":45,"store":46,"How much is this bag?":47,"How many tickets do you need?":48,"Can I pay by cash?":49,"Do you have any discounts?":50,"This store is cheap.":51,"call":52,"message":53,"available":54,"reply":55,"attach":56,"confirm":57,"contact":58,"soon":59,"Could you call me back?":60,"Can I leave a message?":61,"I will reply soon.":62,"Would you like to leave a message?":63,"Could you confirm the date?":64,"flight":65,"reservation":66,"hotel":67,"passport":68,"delay":69,"arrive":70,"leave":71,"airport":72,"The flight was late.":73,"We arrived at the hotel.":74,"I made a reservation.":75,"She left for Osaka yesterday.":76,"Did you bring your passport?":77,"menu":78,"order":79,"recommend":80,"table":81,"bill":82,"dessert":83,"delicious":84,"water":85,"I'd like some water.":86,"I'd like to order now.":87,"Would you like dessert?":88,"What do you recommend?":89,"Can we have the bill?":90,"agenda":91,"deadline":92,"report":93,"project":94,"discuss":95,"submit":96,"manager":97,"client":98,"I have finished the report.":99,"She has already left.":100,"Have you met the client?":101,"We haven't discussed it yet.":102,"The manager has read the agenda.":103,"position":104,"apply":105,"experience":106,"interview":107,"hire":108,"salary":109,"candidate":110,"employee":111,"He was hired last month.":112,"The interview is held on Monday.":113,"The position was filled.":114,"Salaries are paid monthly.":115,"The report was written by a new employee.":116,"better":117,"best":118,"option":119,"suggest":120,"improve":121,"popular":122,"than":123,"fast":124,"This option is better.":125,"Trains are faster than buses.":126,"This is the most popular plan.":127,"I suggest a new idea.":128,"We need to improve sales.":129,"He is a new employee.":130,"Is she busy now?":131,"They are my colleagues.":132,"I am not from Tokyo.":133,"Nice to meet you.":134,"Is this your company?":135,"She gets up early.":136,"I usually walk to the office.":137,"Does he eat breakfast?":138,"We always finish at six.":139,"She doesn't take the train.":140,"I go to the gym on weekends.":141,"The store opens at nine.":142,"I am free on Tuesday.":143,"We have a meeting in the afternoon.":144,"The sale ends on May 5.":145,"Please finish it by noon.":146,"I will wait until three.":147,"How much is the ticket?":148,"How many people are coming?":149,"Here is your receipt.":150,"I don't have any cash.":151,"This bag is too expensive.":152,"I'd like some coffee.":153,"Can you send me the file?":154,"Could you attach the document?":155,"I will contact you tomorrow.":156,"Is Mr. Brown available?":157,"Would you like some help?":158,"Can I call you later?":159,"Our flight was delayed.":160,"I went to the airport by bus.":161,"The train left at noon.":162,"We were at the hotel.":163,"Did the flight arrive on time?":164,"I didn't book a hotel.":165,"I'd like a table for two.":166,"Would you like some coffee?":167,"I'd like to see the menu.":168,"This dessert is delicious.":169,"Are you ready to order?":170,"I recommend the fish.":171,"I have already submitted the report.":172,"Has the meeting started yet?":173,"We have discussed the deadline.":174,"He hasn't called the client yet.":175,"They have finished the project.":176,"Have you read the agenda?":177,"The candidate was interviewed today.":178,"Many people applied for the position.":179,"She was hired as a manager.":180,"The meeting was canceled.":181,"English is spoken here.":182,"The office is cleaned every day.":183,"This room is bigger than that one.":184,"She is the best candidate.":185,"This plan is cheaper.":186,"Which option is more popular?":187,"He runs faster than me.":188,"Let's improve our service.":189};
 const NATIVE=new Set(["想", "明天", "五", "漂亮", "什么", "两", "吗", "没关系", "妈妈", "商店", "这个", "一", "了", "妹妹", "今天", "哥哥", "二", "我", "她", "咖啡", "三", "现在", "小", "学生", "他", "对不起", "去", "不", "朋友", "点", "贵", "吃", "太", "上午", "姐姐", "个", "九", "我们", "家", "六", "在", "七", "多少", "更", "岁", "谢谢", "人", "买", "喜欢", "很", "爸爸", "大", "好吃", "冷", "老师", "茶", "八", "喝", "十", "有", "那个", "星期", "好", "你", "块", "四", "学校", "水", "高兴", "名字", "几", "米饭", "哪", "国", "叫", "钱", "便宜", "忙", "再见", "是", "弟弟", "比", "热", "没有", "请", "认识", "累", "饺子", "馒头", "豆腐", "花生", "熊猫", "兔子", "竹子", "金鱼", "灯笼", "风筝", "荷花", "毛笔", "凤凰"]);
-let aud=null,zhVoice=null,hqVoice=false,TTS=null;
+let aud=null,zhVoice=null,hqVoice=false,TTS=null,enVoice=null;
 const pickVoice=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^(zh[-_](CN|Hans)|cmn)/i.test(v.lang)||(/^zh$/i.test(v.lang)));const rank=v=>(/natural|neural|online/i.test(v.name)?0:/xiaoxiao|xiaoyi|yunxi|google|普通话/i.test(v.name)?1:/tingting|lili|yu-shu|huihui|yaoyao/i.test(v.name)?2:3)+(v.localService===false?-0.5:0);zhVoice=vs.sort((a,b)=>rank(a)-rank(b))[0]||null;hqVoice=!!(zhVoice&&/natural|neural|online|premium|enhanced|xiaoxiao|xiaoyi|yunxi|yunyang/i.test(zhVoice.name))}catch(e){}};
-if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function speakFallback(t,slow){
+const pickEn=()=>{try{const vs=speechSynthesis.getVoices().filter(v=>/^en[-_](US|GB)/i.test(v.lang));const rank=v=>(/natural|neural|online/i.test(v.name)?0:/google|samantha|aria|jenny|guy/i.test(v.name)?1:2)+(/US/i.test(v.lang)?0:.3);enVoice=vs.sort((a,b)=>rank(a)-rank(b))[0]||null}catch(e){}};
+if('speechSynthesis' in window){pickVoice();pickEn();speechSynthesis.onvoiceschanged=()=>{pickVoice();pickEn()}}
+function speakFallback(t,slow,lg){
+ if((lg||LANG)==='en'){if(enVoice||'speechSynthesis' in window){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(enVoice){u.voice=enVoice;u.lang=enVoice.lang}else u.lang='en-US';u.rate=slow?.65:.95;speechSynthesis.speak(u);return}catch(e){}}if(TTS)TTS.speak(t,{language:'en-US',rate:slow?.7:1}).catch(()=>{});return}
  if(zhVoice){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=zhVoice;u.lang=zhVoice.lang;u.rate=slow?.6:.9;u.pitch=1;speechSynthesis.speak(u);return}catch(e){}}
  if(TTS){TTS.speak(t,{language:'zh-CN',rate:slow?.7:.95}).catch(()=>{})}
 }
-function speak(t,slow){
- const n=AUD[t];
- if(n==null||(!NATIVE.has(t)&&hqVoice)){speakFallback(t,slow);return}
- try{if(aud)aud.pause();try{speechSynthesis.cancel()}catch(e){}aud=new Audio('a/'+n+'.mp3');aud.preservesPitch=true;aud.playbackRate=slow?.7:1;aud.play().catch(()=>speakFallback(t,slow))}catch(e){speakFallback(t,slow)}
+function speak(t,slow,lg){
+ lg=lg||LANG;const en=lg==='en',n=(en?AUDE:AUD)[t];
+ if(n==null||(!en&&!NATIVE.has(t)&&hqVoice)){speakFallback(t,slow,lg);return}
+ try{if(aud)aud.pause();try{speechSynthesis.cancel()}catch(e){}aud=new Audio((en?'e/':'a/')+n+'.mp3');aud.preservesPitch=true;aud.playbackRate=slow?.75:1;aud.play().catch(()=>speakFallback(t,slow,lg))}catch(e){speakFallback(t,slow,lg)}
 }
 
 /* ===== 効果音（WebAudioで合成） ===== */
@@ -411,6 +489,7 @@ const IC={
  chk:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>',
  lock:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="10.5" width="14" height="10.5" rx="3"/><path d="M8 11V8a4 4 0 018 0v3" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>',
  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="5" y="3" width="15" height="18" rx="3" fill="rgba(255,255,255,.55)"/><path d="M3 7h4M3 12h4M3 17h4M10 8h6M10 12h6"/></svg>',
+ swap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>',
  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" stroke-linecap="round"/></svg>',
  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="8.5" y="3" width="7" height="12" rx="3.5" fill="currentColor"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg>',
  sparkle:'<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="#d3c7ff"/><path d="M12 6l1.6 4.4L18 12l-4.4 1.6L12 18l-1.6-4.4L6 12l4.4-1.6z" fill="#fff"/></svg>'
@@ -436,12 +515,12 @@ const unlocked=i=>i===0||!!S.done[LESSONS[i-1].id];
 const nextIdx=()=>LESSONS.findIndex(l=>!S.done[l.id]);
 const learnedWords=()=>LESSONS.filter(l=>S.done[l.id]&&l.words).flatMap(l=>l.words);
 const learnedSents=()=>LESSONS.filter(l=>S.done[l.id]&&l.g).flatMap(l=>U[l.u].g.s.map(s=>({...s,u:l.u})));
-const unitDone=u=>[0,1,2].every(k=>S.done[u+'-'+k]);
+const unitDone=u=>[0,1,2].every(k=>S.done[lid(u,k)]);
 function ring(p,s,fg,bg,w=4){const r=s/2-w,c=2*Math.PI*r;return`<svg viewBox="0 0 ${s} ${s}" width="${s}" height="${s}"><circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${bg}" stroke-width="${w}"/>${p>0?`<circle cx="${s/2}" cy="${s/2}" r="${r}" fill="none" stroke="${fg}" stroke-width="${w}" stroke-linecap="round" stroke-dasharray="${c*p} ${c}" transform="rotate(-90 ${s/2} ${s/2})"/>`:''}</svg>`}
 function status(){
  const td=S.days[todayStr()]||0,sk=curStreak(),done=S.last===todayStr();
- document.getElementById('status').innerHTML=`<div class="ava">${PAO('#ffbfd2',done?'happy':'')}</div><button class="st${done?'':' off'}" data-a="info" data-k="streak" aria-label="連続学習日数">${IC.fire}${sk}</button><button class="st" data-a="info" data-k="xp" aria-label="合計経験値">${IC.star}${S.xp}</button><button class="st" data-a="info" data-k="goal" aria-label="今日の目標">${ring(Math.min(1,td/GOAL),26,'#74c9b2','var(--line)')}${td}/${GOAL}</button><button class="gear" data-a="settings" aria-label="設定">${IC.gear}</button>`;
- document.getElementById('tabs').innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t.v}" aria-current="${t.v===cur}">${t.i}${t.l}</button>`).join('');
+ document.getElementById('status').innerHTML=`<div class="ava">${PAO('#ffbfd2',done?'happy':'')}</div><button class="st${done?'':' off'}" data-a="info" data-k="streak" aria-label="連続学習日数">${IC.fire}${sk}</button><button class="st" data-a="info" data-k="xp" aria-label="合計経験値">${IC.star}${S.xp}</button><button class="st" data-a="info" data-k="goal" aria-label="今日の目標">${ring(Math.min(1,td/GOAL),26,'#74c9b2','var(--line)')}${td}/${GOAL}</button><button class="lgb" data-a="lang" aria-label="学ぶ言語を切り替え（いまは${LN().nm}）"><b>${LANG==='en'?'EN':'中'}</b>${IC.swap}</button><button class="gear" data-a="settings" aria-label="設定">${IC.gear}</button>`;
+ document.getElementById('tabs').innerHTML=TABS.map(t=>`<button data-a="tab" data-v="${t.v}" aria-current="${t.v===cur}">${LANG==='en'?t.i.replace('>字<','>A<'):t.i}${t.l}</button>`).join('');
 }
 function vLearn(){
  const ni=nextIdx(),offs=[-20,64,52,-8];
@@ -450,7 +529,7 @@ function vLearn(){
   h+=`<section class="unit" data-u="${u.id}">${u.id?`<div class="ulab">ユニット${u.id+1}・${esc(u.t)}</div>`:''}<div class="path">`;
   LESSONS.forEach((l,i)=>{if(l.u!==u.id)return;const k=i%3,off=offs[k]*(u.id%2?-1:1),lk=!unlocked(i),dn=S.done[l.id],isCur=i===ni;
    h+=`<button class="nd${lk?' lock':''}${isCur?' cur':''}" style="--c:${u.c};--d:${u.d};transform:translateX(${off}px)" data-a="${lk?'locked':'start'}" data-i="${i}" aria-label="${esc(u.t)}・${l.name}${lk?'（未開放）':dn?'（完了）':''}">${isCur?`<span class="tipb">${S.xp?'つづける':'はじめる'}</span>${ring(.34+(i%3)*.33,112,u.d,'var(--line)',8).replace('<svg','<svg class="rg"')}`:''}<span class="f">${lk?IC.lock:dn&&!isCur?IC.chk:IC.starw}</span></button>`});
-  const cd=unitDone(u.id),op=S.chest[u.id];
+  const cd=unitDone(u.id),op=S.chest[ckey(u.id)];
   h+=`<button class="chest${cd?op?' open':'':' lock'}" style="transform:translateX(${offs[3]*(u.id%2?-1:1)}px)" data-a="chest" data-u="${u.id}" aria-label="宝箱${op?'（開封済み）':cd?'（開けられます）':'（ユニットを終えると開きます）'}">${CHEST}</button></div><div class="mas ${u.id%2?'r':'l'}">${PAO(u.c,unitDone(u.id)?'happy':'')}</div></section>`});
  h+=`<p class="note" style="text-align:center;margin:20px 0">ユニット${U.length}まで。続きのユニットは順次追加できます。</p>`;
  return h;
@@ -466,7 +545,7 @@ function vWords(){
  const nL=learnedWords().length;
  return `<section class="sec"><h2>単語帳</h2><p>全${ALLW.length}語・学習済み ${nL} 語。タップで発音を聞けます。</p>
  <div class="chips">${[['all','すべて'],['learned','学習済み'],['weak','苦手']].map(([k,l])=>`<button class="chip" data-a="wf" data-f="${k}" aria-pressed="${WF.f===k}">${l}</button>`).join('')}</div>
- <input class="search" id="q" placeholder="漢字・ピンイン・日本語で検索" autocomplete="off" value="${esc(WF.q)}">
+ <input class="search" id="q" placeholder="${LANG==='en'?'英語・日本語で検索':'漢字・ピンイン・日本語で検索'}" autocomplete="off" value="${esc(WF.q)}">
  <p><button class="btn m w" data-a="fcstart">カードで練習する</button></p><div id="wlist">${wlist()}</div></section>`;
 }
 function wfilter(){
@@ -492,7 +571,7 @@ function vGrammar(){
   return `<section class="sec"><h2>文法ドリル</h2><p>習った文法を、文の並べかえ・穴うめ・聞き取り・訳の問題で練習します。レッスンにない新しい文も出てきます。</p>${seg}
   <div class="panel" style="margin-bottom:14px"><div class="hello">${PAO('#d3c7ff',done.length?'happy':'')}<div class="b">${done.length?`文法 ${done.length} 個を習ったよ。まとめて練習しよう！`:'ホームで最初の「文法」レッスンを終えると練習できるよ。'}</div></div>
   <button class="btn" style="width:100%" data-a="drill" data-u="all" ${done.length?'':'disabled'}>ミックス練習（10問）</button></div>
-  ${U.map(u=>{const ok=S.done[u.id+'-2'],b=gd[u.id];return `<div class="gcard drow" style="--c:${u.c}"><div style="flex:1;min-width:0"><div class="u">ユニット${u.id+1}・${esc(u.t)}</div><h3>${esc(u.g.t)}</h3><div class="note">${ok?(b!=null?`ベスト ${b}%`:'まだ練習していません'):'ホームでこのユニットの文法レッスンを終えると開きます'}</div></div>${ok?`<button class="btn g" data-a="drill" data-u="${u.id}">練習</button>`:`<span class="lockic" aria-label="ロック中">🔒</span>`}</div>`}).join('')}</section>`;
+  ${U.map(u=>{const ok=S.done[lid(u.id,2)],b=gd[ckey(u.id)];return `<div class="gcard drow" style="--c:${u.c}"><div style="flex:1;min-width:0"><div class="u">ユニット${u.id+1}・${esc(u.t)}</div><h3>${esc(u.g.t)}</h3><div class="note">${ok?(b!=null?`ベスト ${b}%`:'まだ練習していません'):'ホームでこのユニットの文法レッスンを終えると開きます'}</div></div>${ok?`<button class="btn g" data-a="drill" data-u="${u.id}">練習</button>`:`<span class="lockic" aria-label="ロック中">🔒</span>`}</div>`}).join('')}</section>`;
  }
  return `<section class="sec"><h2>文法ノート</h2><p>各ユニットの文法ポイントと例文。例文は音声つきです。</p>${seg}${U.map(u=>`<div class="gcard" id="g${u.id}" style="--c:${u.c}"><div class="u">ユニット${u.id+1}・${esc(u.t)}</div><h3>${esc(u.g.t)}</h3><ul>${u.g.n.map(n=>`<li>${n}</li>`).join('')}</ul>${u.g.s.map(s=>`<div class="ex"><div><span class="zh">${esc(s.zh)}</span><small>${esc(s.py)}</small><small>${esc(s.j)}</small></div>${sayBtn(s.zh)}</div>`).join('')}</div>`).join('')}</section>`;
 }
@@ -528,10 +607,21 @@ function toneVars(p){
  return set.size>=3?[...set].slice(0,3):null;
 }
 const pool=ui=>ALLW.filter(w=>w.u<=ui);
-function others(w,n,f){const same=shuffle(U[w.u].words.filter(x=>x!==w&&f(x))),rest=shuffle(pool(Math.max(w.u,1)).filter(x=>x.u!==w.u&&f(x)));const o=[];for(const x of [...same,...rest]){if(o.length>=n)break;if(!o.some(y=>y.j===x.j||y.p===x.p))o.push(x)}return o}
+function spellVars(h){
+ if(/[^a-z]/i.test(h)||h.length<6)return null;
+ const V='aeiou',set=new Set(),real=new Set(ALLW.map(w=>w.h.toLowerCase()));let g=0;
+ const ops=[
+  s=>{const i=1+Math.floor(Math.random()*(s.length-3));return s.slice(0,i)+s[i+1]+s[i]+s.slice(i+2)},
+  s=>{const is=[...s].map((c,i)=>V.includes(c)?i:-1).filter(i=>i>=0);if(!is.length)return s;const i=rnd(is);return s.slice(0,i)+rnd([...V].filter(c=>c!==s[i]))+s.slice(i+1)},
+  s=>{const i=1+Math.floor(Math.random()*(s.length-2));return s[i]===s[i+1]?s.slice(0,i)+s.slice(i+1):s.slice(0,i)+s[i]+s.slice(i)},
+  s=>{const i=1+Math.floor(Math.random()*(s.length-2));return s.slice(0,i)+s.slice(i+1)}];
+ while(set.size<3&&g++<120){const v=rnd(ops)(h);if(v!==h&&!real.has(v.toLowerCase()))set.add(v)}
+ return set.size>=3?[...set]:null;
+}
+function others(w,n,f){const same=shuffle(U[w.u].words.filter(x=>x!==w&&f(x))),rest=shuffle(pool(Math.max(w.u,1)).filter(x=>x.u!==w.u&&f(x)));const o=[];for(const x of [...same,...rest]){if(o.length>=n)break;if(!o.some(y=>y.j===x.j||(x.p&&y.p===x.p)))o.push(x)}return o}
 function mkWord(w,kind){
- if(kind==='t'){const v=toneVars(w.p);if(!v)kind='j';else return{k:'mc',kind,w,opts:shuffle([w.p,...v]),ans:w.p}}
- const f=kind==='l'?x=>x.p!==w.p&&x.h!==w.h:kind==='h'?x=>x.h!==w.h&&x.j!==w.j:x=>x.j!==w.j;
+ if(kind==='t'){const en=LANG==='en',v=en?spellVars(w.h):toneVars(w.p),a=en?w.h:w.p;if(!v)kind='j';else return{k:'mc',kind,w,opts:shuffle([a,...v]),ans:a}}
+ const f=kind==='l'?x=>(!w.p||x.p!==w.p)&&x.h!==w.h:kind==='h'?x=>x.h!==w.h&&x.j!==w.j:x=>x.j!==w.j;
  return{k:'mc',kind,w,opts:shuffle([w,...others(w,3,f)]),ans:w};
 }
 const mkMatch=ws=>({k:'match',ws:shuffle(ws).slice(0,5)});
@@ -547,12 +637,12 @@ function vocabQs(L){
 function mkSent(s,kind,u){
  const g=U[u].g,pool=[...g.s,...g.x];
  if(kind==='blank'){const idx=s.w.map((t,i)=>g.f.includes(t.h)?i:-1).filter(i=>i>=0);if(!idx.length)kind='order';else{const i=rnd(idx),a=s.w[i].h;const ds=shuffle([...g.f,...g.d].filter(x=>x!==a&&!s.w.some(t=>t.h===x))).slice(0,3);return{k:'blank',s,i,opts:shuffle([a,...ds]),ans:a}}}
- if(kind==='order'){const inS=new Set(s.w.map(t=>t.h));const ex=shuffle([...U[u].words.map(w=>w.h),...g.d].filter(h=>!inS.has(h)&&h.length<=2)).slice(0,2);return{k:'order',s,tiles:shuffle([...s.w.map(t=>({h:t.h,p:t.p})),...ex.map(h=>({h,p:(WMAP[h]||{}).p||''}))]).map((t,i)=>({...t,i}))}}
+ if(kind==='order'){const inS=new Set(s.w.map(t=>t.h));const en=LANG==='en',ex=shuffle((en?g.d:[...U[u].words.map(w=>w.h),...g.d]).filter(h=>!inS.has(h)&&(en||h.length<=2))).slice(0,2);return{k:'order',s,tiles:shuffle([...s.w.map(t=>({h:t.h,p:t.p})),...ex.map(h=>({h,p:(WMAP[h]||{}).p||''}))]).map((t,i)=>({...t,i}))}}
  if(kind==='zj'){const inS=new Set(s.jt);const ex=shuffle([...new Set(pool.flatMap(x=>x.jt))].filter(t=>!inS.has(t))).slice(0,3);return{k:'zj',s,tiles:shuffle([...s.jt,...ex]).map((h,i)=>({h,i}))}}
  const oth=shuffle(pool.filter(x=>x.zh!==s.zh));
  if(kind==='l')return{k:'mcs',kind,s,opts:shuffle([s,...oth.slice(0,2)]),ans:s};
  let opts=[s,...oth.slice(0,1)];
- if(s.w.length>2){const w=[...s.w],i=Math.floor(Math.random()*(w.length-1));[w[i],w[i+1]]=[w[i+1],w[i]];const z=w.map(t=>t.h).join('')+s.end;if(z!==s.zh)opts.push({zh:z,py:w.map(t=>t.p).join(' '),j:s.j,fake:1})}
+ if(s.w.length>2){const w=[...s.w],i=Math.floor(Math.random()*(w.length-1));[w[i],w[i+1]]=[w[i+1],w[i]];const z=w.map(t=>t.h).join(JOIN)+s.end;if(z!==s.zh)opts.push({zh:z,py:w.map(t=>t.p).join(' '),j:s.j,fake:1})}
  if(opts.length<3&&oth[1])opts.push(oth[1]);
  return{k:'mcs',kind:'trans',s,opts:shuffle(opts),ans:s};
 }
@@ -564,12 +654,12 @@ function gramQs(u){
 }
 function drillQs(us){
  const types=shuffle(['zj','order','blank','l','trans']);
- const best=u=>(S.gd&&S.gd[u])||0;
+ const best=u=>(S.gd&&S.gd[ckey(u)])||0;
  let items=us.flatMap(u=>[...U[u].g.s,...U[u].g.x].map(s=>({s,u,w:1+(100-best(u))/50})));
  const pick=[];while(pick.length<10&&items.length){let r=Math.random()*items.reduce((a,x)=>a+x.w,0),i=0;for(;i<items.length;i++){r-=items[i].w;if(r<=0)break}pick.push(items.splice(Math.min(i,items.length-1),1)[0])}
  return pick.map((x,i)=>mkSent(x.s,types[i%5],x.u));
 }
-const gramDone=()=>U.filter(u=>S.done[u.id+'-2']).map(u=>u.id);
+const gramDone=()=>U.filter(u=>S.done[lid(u.id,2)]).map(u=>u.id);
 function reviewQs(){
  const lw=learnedWords(),wt=w=>1+(S.weak[w.h]||0)*3,ch=[],bag=[...lw];
  while(ch.length<Math.min(7,lw.length)){let r=Math.random()*bag.reduce((a,w)=>a+wt(w),0),i=0;for(;i<bag.length;i++){r-=wt(bag[i]);if(r<=0)break}ch.push(bag.splice(Math.min(i,bag.length-1),1)[0])}
@@ -583,7 +673,7 @@ const ov=document.getElementById('ov'),qa=document.getElementById('qa'),lf=docum
 let R=null;
 function begin(L,qs,review){R={L,qs,i:0,ok:0,graded:0,review,phase:'q',sel:null,streak:0,sc:L?U[L.u].c:'#d3c7ff'};ov.hidden=false;document.body.style.overflow='hidden';show()}
 function setFoot(mode,msg,label){lf.className='lf'+(mode==='good'?' good':mode==='bad'?' bad':'');fmsg.innerHTML=msg||'';fbtn.textContent=label;fbtn.disabled=mode==='wait'}
-const KIND={new:['新しい単語',IC.sparkle],mean:['意味',IC.sparkle],listen:['聞き取り',IC.sparkle],tone:['声調',IC.sparkle],tr:['翻訳',IC.sparkle],gram:['文法',IC.sparkle],pair:['ペア',IC.sparkle],fill:['穴うめ',IC.sparkle],rev:['もう一度',IC.sparkle]};
+const KIND={new:['新しい単語',IC.sparkle],mean:['意味',IC.sparkle],listen:['聞き取り',IC.sparkle],tone:['声調',IC.sparkle],spell:['つづり',IC.sparkle],tr:['翻訳',IC.sparkle],gram:['文法',IC.sparkle],pair:['ペア',IC.sparkle],fill:['穴うめ',IC.sparkle],rev:['もう一度',IC.sparkle]};
 const kindTag=(k,q)=>{const[l,i]=KIND[q&&q.retry?'rev':k];return`<div class="kind">${i}${l}</div>`};
 const scene=(inner,sp,mood)=>`<div class="scene"><div class="pao">${PAO(R.sc,mood)}</div><div class="bb">${sp?`<button class="sp" data-a="say" data-t="${esc(sp)}" aria-label="発音を聞く">${IC.spk}</button>`:''}<div>${inner}</div></div></div>`;
 const lisBtns=t=>`<div class="lis"><button class="bigsp" data-a="say" data-t="${esc(t)}" aria-label="もう一度聞く">${IC.spk}</button><button class="bigsp slow" data-a="say" data-t="${esc(t)}" data-slow="1" aria-label="ゆっくり聞く">${IC.slow}</button></div>`;
@@ -598,15 +688,16 @@ function show(){
   if(q.kind==='j'){h=`${kindTag(q.isNew?'new':'mean',q)}<div class="qt">これはどういう意味ですか？</div>${scene(`<div class="tx">${tokHtml([{h:w.h,p:w.p}])}</div>`,w.h)}${optsHtml(q,o=>esc(o.j))}`;setTimeout(()=>speak(w.h),300)}
   if(q.kind==='h'){h=`${kindTag('mean',q)}<div class="qt">「${esc(w.j)}」はどれ？</div>${optsHtml(q,o=>`<span class="zh">${esc(o.h)}</span>${S.showPy?`<small>${esc(o.p)}</small>`:''}`)}`}
   if(q.kind==='l'){h=`${kindTag('listen',q)}<div class="qt">聞こえた単語を選んでください</div>${lisBtns(w.h)}${optsHtml(q,o=>`<span class="zh">${esc(o.h)}</span>`)}`;setTimeout(()=>speak(w.h),300)}
-  if(q.kind==='t'){h=`${kindTag('tone',q)}<div class="qt">正しいピンイン（声調）は？</div>${scene(`<div class="tx zh">${esc(w.h)}</div><div class="note">${esc(w.j)}</div>`,w.h)}${optsHtml(q,o=>`<span style="font-size:22px">${esc(o)}</span>`)}`}
+  if(q.kind==='t'&&LANG==='en'){h=`${kindTag('spell',q)}<div class="qt">正しいつづりはどれ？</div>${scene(`<div class="ja">${esc(w.j)}</div>`,w.h)}${optsHtml(q,o=>`<span style="font-size:22px">${esc(o)}</span>`)}`;setTimeout(()=>speak(w.h),300)}
+  else if(q.kind==='t'){h=`${kindTag('tone',q)}<div class="qt">正しいピンイン（声調）は？</div>${scene(`<div class="tx zh">${esc(w.h)}</div><div class="note">${esc(w.j)}</div>`,w.h)}${optsHtml(q,o=>`<span style="font-size:22px">${esc(o)}</span>`)}`}
   setFoot('wait','','確認する')}
  else if(q.k==='mcs'){const s=q.s;
   if(q.kind==='l'){h=`${kindTag('listen',q)}<div class="qt">聞こえた文の意味は？</div>${lisBtns(s.zh)}${optsHtml(q,o=>esc(o.j),1)}`;setTimeout(()=>speak(s.zh),300)}
-  else h=`${kindTag('tr',q)}<div class="qt">正しい中国語を選んでください</div>${scene(`<div class="ja">${esc(s.j)}</div>`)}${optsHtml(q,o=>`<span class="zh">${esc(o.zh)}</span>${S.showPy?`<small>${esc(o.py)}</small>`:''}`,1)}`;
+  else h=`${kindTag('tr',q)}<div class="qt">正しい${LN().nm}を選んでください</div>${scene(`<div class="ja">${esc(s.j)}</div>`)}${optsHtml(q,o=>`<span class="zh">${esc(o.zh)}</span>${S.showPy?`<small>${esc(o.py)}</small>`:''}`,1)}`;
   setFoot('wait','','確認する')}
  else if(q.k==='blank'){const s=q.s;h=`${kindTag('fill',q)}<div class="qt">空欄に入る語を選んでください</div>${scene(`<div class="tx">${s.w.map((t,i)=>i===q.i?'<span class="gap">？</span>':`<button class="tk" data-a="tok" data-h="${esc(t.h)}">${rb(t.h,t.p)}</button>`).join('')}${esc(s.end)}</div><div class="note">${esc(s.j)}</div>`)}${optsHtml(q,o=>`<span class="zh">${esc(o)}</span>`)}`;setFoot('wait','','確認する')}
  else if(q.k==='order'||q.k==='zj'){R.sel=[];const s=q.s;
-  h=q.k==='zj'?`${kindTag('tr',q)}<div class="qt">この文を日本語に訳しましょう</div>${scene(`<div class="tx">${tokHtml(s.w)}${esc(s.end)}</div>`,s.zh)}`:`${kindTag('tr',q)}<div class="qt">中国語に訳しましょう</div>${scene(`<div class="ja">${esc(s.j)}</div>`)}`;
+  h=q.k==='zj'?`${kindTag('tr',q)}<div class="qt">この文を日本語に訳しましょう</div>${scene(`<div class="tx">${tokHtml(s.w)}${esc(s.end)}</div>`,s.zh)}`:`${kindTag('tr',q)}<div class="qt">${LN().nm}に訳しましょう</div>${scene(`<div class="ja">${esc(s.j)}</div>`)}`;
   h+=`<div class="ans" id="ans"></div><div class="bank">${q.tiles.map(t=>tileHtml(q,t,'tile')).join('')}</div>`;setFoot('wait','','確認する');if(q.k==='zj')setTimeout(()=>speak(s.zh),300)}
  else if(q.k==='match'){R.mm={l:null,r:null,done:0,miss:0};const L=shuffle(q.ws),Rr=shuffle(q.ws);h=`${kindTag('pair',q)}<div class="qt">ペアをつなげましょう</div><div class="mt"><div class="col">${L.map(w=>`<button class="op" data-a="ml" data-h="${esc(w.h)}"><span class="zh">${esc(w.h)}</span></button>`).join('')}</div><div class="col">${Rr.map(w=>`<button class="op" data-a="mr" data-h="${esc(w.h)}">${esc(w.j)}</button>`).join('')}</div></div>`;setFoot('wait','','確認する')}
  qa.innerHTML=h;qa.parentElement.scrollTop=0;
@@ -662,13 +753,17 @@ function closeLesson(){R=null;ov.hidden=true;document.body.style.overflow='';try
 
 /* ===== AI会話 ===== */
 let SAMPLE=null,sampleChecked=false;
-const TOPICS=[['intro','自己紹介','名前・国・年齢などの自己紹介'],['food','食べ物','好きな食べ物や飲み物、食べたいもの'],['shop','買い物','お店での買い物と値段のやりとり'],['family','家族','家族の紹介'],['free','自由に','学習者が話したい話題']];
-let CH={topic:'intro',log:[],sugg:[],busy:false,err:''};
-try{const c=JSON.parse(localStorage.getItem('kango-chat')||'null');if(c&&Array.isArray(c.log))CH={...CH,topic:c.topic||'intro',log:c.log.slice(-30),sugg:c.sugg||[]}}catch(e){}
-const saveChat=()=>{try{localStorage.setItem('kango-chat',JSON.stringify({topic:CH.topic,log:CH.log.slice(-30),sugg:CH.sugg}))}catch(e){}};
+const TOPICS_EN=[['intro','自己紹介','名前・出身・仕事などの自己紹介'],['work','仕事','職場・会議・メールなど仕事の話'],['shop','買い物','お店での買い物と値段のやりとり'],['travel','旅行','空港・ホテル・観光での会話'],['free','自由に','学習者が話したい話題']];
+let TOPICS;
+const TOPICS_ZH=[['intro','自己紹介','名前・国・年齢などの自己紹介'],['food','食べ物','好きな食べ物や飲み物、食べたいもの'],['shop','買い物','お店での買い物と値段のやりとり'],['family','家族','家族の紹介'],['free','自由に','学習者が話したい話題']];
+let CH;
+const CKEY=()=>LANG==='en'?'kango-chat-en':'kango-chat';
+function loadChat(){TOPICS=LANG==='en'?TOPICS_EN:TOPICS_ZH;CH={topic:'intro',log:[],sugg:[],busy:false,err:''};try{const c=JSON.parse(localStorage.getItem(CKEY())||'null');if(c&&Array.isArray(c.log))CH={...CH,topic:c.topic||'intro',log:c.log.slice(-30),sugg:c.sugg||[]}}catch(e){}}
+loadChat();window.KCHAT=1;
+const saveChat=()=>{try{localStorage.setItem(CKEY(),JSON.stringify({topic:CH.topic,log:CH.log.slice(-30),sugg:CH.sugg}))}catch(e){}};
 function vChat(){
  const tp=TOPICS.find(t=>t[0]===CH.topic);
- let h=`<section class="sec"><h2>AIと会話</h2><p>パオと中国語でおしゃべりしよう。マイクで話しても、中国語・ピンイン・日本語で書いてもOKです。</p><div class="chips">${TOPICS.map(t=>`<button class="chip" data-a="topic" data-t="${t[0]}" aria-pressed="${t[0]===CH.topic}">${t[1]}</button>`).join('')}</div>`;
+ let h=`<section class="sec"><h2>AIと会話</h2><p>パオと${LN().nm}でおしゃべりしよう。マイクで話しても、${LANG==='en'?'英語・日本語':'中国語・ピンイン・日本語'}で書いてもOKです。</p><div class="chips">${TOPICS.map(t=>`<button class="chip" data-a="topic" data-t="${t[0]}" aria-pressed="${t[0]===CH.topic}">${t[1]}</button>`).join('')}</div>`;
  if(sampleChecked&&!SAMPLE)return h+`<div class="hello">${PAO('#ffd6a8')}<div class="b">AI会話は、このアプリをClaudeの中で開いたときに使えます。</div></div></section>`;
  h+=`<div class="chat" id="chat">`;
  if(!CH.log.length)h+=`<div class="hello">${PAO('#ffd6a8','happy')}<div class="b">テーマは「${esc(tp[1])}」。下のボタンで会話を始めよう！</div></div>`;
@@ -682,14 +777,31 @@ function vChat(){
  else{
   if(CH.sugg.length)h+=`<div class="note">返事のヒント（タップで入力）</div><div class="sugg">${CH.sugg.map((s,i)=>`<button data-a="csug" data-i="${i}"><span class="zh">${esc(s.zh)}</span><small>${esc(s.py)}　${esc(s.ja)}</small></button>`).join('')}</div>`;
   const micOn=DICT&&!micOff;
-  h+=`<form class="cin" id="cform">${micOn?`<button type="button" class="mic${micState!=='idle'?' on':''}" id="mic" data-a="mic" aria-label="声で話す"${CH.busy?' disabled':''}>${IC.mic}</button>`:''}<input id="cin" placeholder="${DICT&&!micOff?'声で話すか、文字で入力':'中国語で返事してみよう'}" autocomplete="off" enterkeyhint="send"><button class="btn" ${CH.busy?'disabled':''}>送信</button></form>${micOn?`<p class="note" id="michint" style="margin:0 0 6px">${micState==='listening'?'聞いています…話し終わったらもう一度押してね':micZh?'マイクを押して中国語で話そう':'マイクを押して話そう（日本語で聞き取ります）'}</p>`:''}${micNote?`<p class="note">${esc(micNote)}</p>`:''}<p style="text-align:center"><button class="chip" data-a="creset">新しい会話にする</button></p>`;
+  h+=`<form class="cin" id="cform">${micOn?`<button type="button" class="mic${micState!=='idle'?' on':''}" id="mic" data-a="mic" aria-label="声で話す"${CH.busy?' disabled':''}>${IC.mic}</button>`:''}<input id="cin" placeholder="${DICT&&!micOff?'声で話すか、文字で入力':`${LN().nm}で返事してみよう`}" autocomplete="off" enterkeyhint="send"><button class="btn" ${CH.busy?'disabled':''}>送信</button></form>${micOn?`<p class="note" id="michint" style="margin:0 0 6px">${micState==='listening'?'聞いています…話し終わったらもう一度押してね':micZh?'マイクを押して中国語で話そう':'マイクを押して話そう（日本語で聞き取ります）'}</p>`:''}${micNote?`<p class="note">${esc(micNote)}</p>`:''}<p style="text-align:center"><button class="chip" data-a="creset">新しい会話にする</button></p>`;
  }
- return h+`<p class="note">音声：AIの返事は端末の中国語音声で読み上げます（端末によっては発音の質が変わります）。</p></section>`;
+ return h+`<p class="note">音声：AIの返事は端末の${LN().nm}音声で読み上げます（端末によっては発音の質が変わります）。</p></section>`;
 }
 function chatAfter(){
  const f=document.getElementById('cform');
  if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('cin').value.trim();if(v)chatSend(v)});
  const c=document.getElementById('chat');if(c&&CH.log.length)c.lastElementChild&&c.lastElementChild.scrollIntoView({block:'nearest'});
+}
+function chatPromptEn(){
+ const tp=TOPICS.find(t=>t[0]===CH.topic),lw=learnedWords().map(w=>w.h),done=LESSONS.filter(l=>S.done[l.id]).length;
+ const hist=CH.log.map(m=>m.who==='me'?`学習者: ${m.text}`:`パオ: ${m.zh}`).join('\n')||'（まだ会話はありません。パオから話しかけてください）';
+ return `あなたは英会話の練習相手「パオ」（肉まんのキャラクター、明るくやさしい）です。相手は日本人の英語学習者で、日常会話とTOEICを目標にしています（完了したレッスン数: ${done}/30）。
+話題: ${tp[2]}
+学習者が習った単語: ${lw.join(', ')||'まだほとんどない'}
+ルール:
+- パオの返事は英語で1〜2文、中学〜高校レベルのやさしい語彙で。習った単語やビジネスでよく使う表現を優先して使う。
+- 毎回、学習者が答えやすい質問で終えて会話を続ける。
+- 学習者の最後の発言が英語なら、誤りがあれば日本語でやさしく短く指摘し、正しければ短くほめる。日本語で書かれていたら、英語での言い方を教える。最初のターンでは feedback は空文字。
+- 学習者が次に言えそうな返事の例を2〜3個、短い英語で。
+会話:
+${hist}
+次のJSONだけを出力してください:
+{"tokens":[["Hello,",""],["how",""]],"ja":"パオの返事の日本語訳","feedback":"学習者の発言へのコメント（日本語）","better":{"zh":"より自然な英語の言い方（必要なときだけ。不要なら空文字）","py":""},"suggest":[{"zh":"英語の返事例","py":"","ja":"日本語訳"}]}
+tokens はパオの返事を単語ごとに区切ったもの。句読点は直前の単語にくっつけ、2つ目の要素は必ず空文字にする。`;
 }
 function chatPrompt(){
  const tp=TOPICS.find(t=>t[0]===CH.topic),lw=learnedWords().map(w=>w.h),done=LESSONS.filter(l=>S.done[l.id]).length;
@@ -714,7 +826,7 @@ function setupDict(d){DICT=d;
  d.onFinal(({text})=>{micBase+=text;const i=document.getElementById('cin');if(i)i.value=micBase.trim()});
  d.onState(({state,reason})=>{micState=state;const m=document.getElementById('mic'),h=document.getElementById('michint');if(m)m.classList.toggle('on',state!=='idle');if(h)h.textContent=state==='listening'?'聞いています…話し終わったらもう一度押してね':state==='starting'?'準備中…':state==='finishing'?'聞き取り中…':micZh?'マイクを押して中国語で話そう':'マイクを押して話そう（日本語で聞き取ります）';
   if(state==='idle'){const v=micBase.trim();micBase='';
-   if(reason==='unavailable'&&micZh){micZh=false;micNote='この環境では中国語の音声入力が使えないため、日本語で聞き取ります。もう一度マイクを押してください。';if(cur==='chat')render();return}
+   if(reason==='unavailable'&&micZh){micZh=false;micNote='この環境では${LN().nm}の音声入力が使えないため、日本語で聞き取ります。もう一度マイクを押してください。';if(cur==='chat')render();return}
    if(reason==='not_granted'){micOff=true;micNote='マイクの使用が許可されていません。文字で入力してください。';if(cur==='chat')render();return}
    if((reason==='stopped'||reason==='viewer_stopped')&&v){sfx('tap');chatSend(v)}}});
  if(cur==='chat'&&!R)render();
@@ -723,8 +835,8 @@ function micClick(){
  if(!DICT||CH.busy)return;
  if(DICT.active()){DICT.stop().catch(()=>{});return}
  micBase='';micNote='';const i=document.getElementById('cin');if(i)i.value='';
- DICT.start(micZh?{language:'zh'}:undefined).catch(e=>{const c=e&&e.code;
-  if(c==='unavailable'&&micZh){micZh=false;micNote='この環境では中国語の音声入力が使えないため、日本語で聞き取ります。もう一度マイクを押してください。'}
+ DICT.start(micZh?{language:LANG==='en'?'en':'zh'}:undefined).catch(e=>{const c=e&&e.code;
+  if(c==='unavailable'&&micZh){micZh=false;micNote='この環境では${LN().nm}の音声入力が使えないため、日本語で聞き取ります。もう一度マイクを押してください。'}
   else if(c==='unavailable'){micOff=true;micNote='この環境では音声入力が使えません。文字で入力してください。'}
   else if(c==='not_granted'){micOff=true;micNote='マイクの使用が許可されていません。文字で入力してください。'}
   else if(c==='rate_limited')micNote='少し待ってからもう一度押してください。';
@@ -738,12 +850,12 @@ async function chatSend(text){
  if(text)CH.log.push({who:'me',text});
  CH.busy=true;CH.err='';CH.sugg=[];render();
  try{
-  const r=await SAMPLE.json(chatPrompt(),{cache:false,modelTier:'quick'});
+  const r=await SAMPLE.json(LANG==='en'?chatPromptEn():chatPrompt(),{cache:false,modelTier:'quick'});
   const toks=(Array.isArray(r&&r.tokens)?r.tokens:[]).filter(t=>Array.isArray(t)&&typeof t[0]==='string').map(t=>({h:t[0],p:String(t[1]||'')}));
   if(!toks.length)throw new Error('empty');
   const me=text?CH.log[CH.log.length-1]:null;
   if(me){me.fb=typeof r.feedback==='string'?r.feedback:'';if(r.better&&typeof r.better.zh==='string'&&r.better.zh)me.better={zh:r.better.zh,py:String(r.better.py||'')}}
-  const zh=toks.map(t=>t.h).join('');
+  const zh=toks.map(t=>t.h).join(JOIN);
   CH.log.push({who:'pao',toks,zh,ja:String(r.ja||''),showJ:false});
   CH.sugg=(Array.isArray(r.suggest)?r.suggest:[]).filter(s=>s&&typeof s.zh==='string').slice(0,3).map(s=>({zh:s.zh,py:String(s.py||''),ja:String(s.ja||'')}));
   CH.busy=false;saveChat();if(cur==='chat')render();speak(zh);
@@ -851,8 +963,8 @@ const gpts=()=>Math.max(0,(S.xp||0)-(S.spent||0));
 const rarOf=k=>RAR.find(r=>r.k===k);
 function rollRar(min){const pool=RAR.filter(r=>RAR.indexOf(r)>=RAR.indexOf(rarOf(min||'C')));let x=Math.random()*pool.reduce((a,r)=>a+r.p,0);for(const r of pool){x-=r.p;if(x<=0)return r.k}return pool[pool.length-1].k}
 function rollChar(min){const k=rollRar(min),cs=CHARS.filter(c=>c.r===k);return cs[Math.floor(Math.random()*cs.length)]}
-function pull(n){
- const cost=n===10?G10:G1;if(gpts()<cost)return null;
+function pull(n,tk){
+ const cost=tk?0:n===10?G10:G1;if(tk){if(!(S.tix>0))return null;S.tix--}else if(gpts()<cost)return null;
  const out=[];for(let i=0;i<n;i++)out.push(rollChar(n===10&&i===9&&!out.some(c=>['R','E','L','S'].includes(c.r))?'R':'C'));
  S.spent=(S.spent||0)+cost;S.col=S.col||{};
  const res=out.map(c=>{const isNew=!S.col[c.id];S.col[c.id]=(S.col[c.id]||0)+1;return{c,isNew}});
@@ -863,7 +975,7 @@ function vGacha(){
  const p=gpts(),col=S.col||{},have=CHARS.filter(c=>col[c.id]).length;
  return `<section class="sec"><h2>ガチャ</h2><p>レッスンでためたXPでガチャを回して、オリジナルキャラを集めよう。キャラの名前は中国語で覚えられます。</p>
  <div class="panel gtop"><div class="gm">${MACHINE}</div><div class="gi"><div class="gp"><span>ガチャポイント</span><b>${p}</b><small>XP</small></div>
- <button class="btn" data-a="pull" data-n="1" ${p<G1?'disabled':''}>1回 <small>${G1} XP</small></button>
+ ${S.tix>0?`<button class="btn tkb" data-a="pull" data-n="1" data-tk="1">ガチャ券で1回 <small>のこり ${S.tix}枚</small></button>`:''}<button class="btn" data-a="pull" data-n="1" ${p<G1?'disabled':''}>1回 <small>${G1} XP</small></button>
  <button class="btn g" data-a="pull" data-n="10" ${p<G10?'disabled':''}>10連 <small>${G10} XP・レア以上1体確定</small></button>
  ${p<G1?`<p class="note" style="margin:0">あと ${G1-p} XP で回せるよ。レッスン1回で10〜15 XP。</p>`:''}</div></div>
  <details class="rates"><summary>出る確率</summary><div>${RAR.map(r=>`<span class="rb" style="--rc:${r.c};--rd:${r.d}">${r.n}</span> ${r.p}%（${CHARS.filter(c=>c.r===r.k).length}体）`).join('<br>')}</div></details>
@@ -871,9 +983,19 @@ function vGacha(){
  ${RAR.map(r=>{const cs=CHARS.filter(c=>c.r===r.k);return `<div class="rh"><span class="rb" style="--rc:${r.c};--rd:${r.d}">${r.n}</span></div><div class="cgrid">${cs.map(c=>{const n=col[c.id];return n?`<button class="cc" style="--rc:${r.c};--rd:${r.d}" data-a="cdet" data-id="${c.id}">${charSVG(c)}<span class="nm">${esc(c.ja)}</span>${n>1?`<i class="cn">×${n}</i>`:''}</button>`:`<div class="cc lock" style="--rc:${r.c};--rd:${r.d}">${r.k==='S'?'<div class="q">？</div>':charSVG(c,1)}<span>？？？</span></div>`}).join('')}</div>`}).join('')}
  </section>`;
 }
+/* ===== ログインボーナス ===== */
+const LB=[{x:5},{x:5},{x:10},{x:10},{x:15},{x:20},{x:30,t:1}];
+function checkLogin(){
+ if(R||!dlg.hidden||document.querySelector('.gx'))return;
+ const t=todayStr();S.lb=S.lb||{last:'',day:0};if(S.lb.last===t)return;
+ const day=S.lb.last===todayStr(-1)?(S.lb.day%7)+1:1;
+ document.getElementById('dbox').innerHTML=`<div class="lbx"><div class="pao">${PAO('#ffd6a8','happy')}</div><p style="margin:0">ログインボーナス</p><div class="note" style="margin-bottom:10px">${day}日目！毎日開くと報酬がアップ。1日あけると1日目にもどるよ。</div><div class="lbg">${LB.map((r,i)=>`<div class="lbc${i+1<day?' got':i+1===day?' now':''}${r.t?' big':''}"><span>${i+1}日目</span><b>${i+1<day?IC.chk:'+'+r.x}</b><small>${r.t?'XP＋ガチャ券':'XP'}</small></div>`).join('')}</div><button class="btn" data-a="lbget" data-d="${day}" style="width:100%;margin-top:14px">受け取る</button></div>`;
+ dlg.hidden=false;sfx('pop');
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(checkLogin,400)});
 function cdet(id){const c=CHARM[id],r=rarOf(c.r),n=(S.col||{})[id]||0;
- document.getElementById('dbox').innerHTML=`<div class="cdet" style="--rc:${r.c};--rd:${r.d}"><span class="rb">${r.n}</span><div class="big">${charSVG(c)}</div><div style="font-size:26px;font-weight:800">${esc(c.ja)}</div><div class="py">中国語：<span class="zh">${esc(c.zh)}</span>（${esc(c.py)}）</div><p class="note" style="font-weight:400">${esc(c.d)}</p><p class="note" style="margin:0">持っている数：${n}</p><div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn g" data-a="say" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="dno" style="flex:1">閉じる</button></div></div>`;
- dlg.hidden=false;speak(c.zh)}
+ document.getElementById('dbox').innerHTML=`<div class="cdet" style="--rc:${r.c};--rd:${r.d}"><span class="rb">${r.n}</span><div class="big">${charSVG(c)}</div><div style="font-size:26px;font-weight:800">${esc(c.ja)}</div><div class="py">中国語：<span class="zh">${esc(c.zh)}</span>（${esc(c.py)}）</div><p class="note" style="font-weight:400">${esc(c.d)}</p><p class="note" style="margin:0">持っている数：${n}</p><div class="row" style="display:flex;gap:8px;margin-top:10px"><button class="btn g" data-a="say" data-lg="zh" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="dno" style="flex:1">閉じる</button></div></div>`;
+ dlg.hidden=false;speak(c.zh,false,'zh')}
 function gachaShow(res){
  const best=res.reduce((a,x)=>RAR.indexOf(rarOf(x.c.r))>RAR.indexOf(rarOf(a.c.r))?x:a,res[0]),bi=RAR.indexOf(rarOf(best.c.r)),br=rarOf(best.c.r);
  const gx=document.createElement('div');gx.className='gx';gx.setAttribute('role','dialog');gx.setAttribute('aria-label','ガチャの結果');
@@ -884,7 +1006,7 @@ function gachaShow(res){
   if(bi>=3){sfx('chest');setTimeout(()=>confetti(bi>=4?90:50),200)}else sfx(bi>=2?'combo':'pop');vib(bi>=3?[30,40,60]:20);
   if(res.length===1){const {c,isNew}=res[0],r=rarOf(c.r);
    gx.innerHTML=`<div class="rv r${r.k}" style="--rc:${r.c};--rd:${r.d}">${RAR.indexOf(r)>=3?'<div class="ray"></div>':''}<span class="rb">${r.n}</span>${isNew?'<span class="nw">NEW!</span>':''}<div class="big">${charSVG(c)}</div><div style="font-size:26px;font-weight:800">${esc(c.ja)}</div><div class="py">中国語：<span class="zh">${esc(c.zh)}</span>（${esc(c.py)}）</div><div class="row" style="display:flex;gap:8px;margin-top:12px"><button class="btn g" data-a="gxsay" data-t="${esc(c.zh)}" style="flex:1">${IC.spk} 発音</button><button class="btn" data-a="gxclose" style="flex:1">OK</button></div></div>`;
-   setTimeout(()=>speak(c.zh),500);
+   setTimeout(()=>speak(c.zh,false,'zh'),500);
   }else{
    gx.innerHTML=`<div class="rv ten"><div class="tg">${res.map(({c,isNew},i)=>{const r=rarOf(c.r);return `<div class="tc r${r.k}" style="--rc:${r.c};--rd:${r.d};animation-delay:${RM()?0:i*.12}s">${isNew?'<span class="nw">NEW</span>':''}${charSVG(c)}<span class="nm">${esc(c.ja)}</span></div>`}).join('')}</div><button class="btn" data-a="gxclose" style="width:100%;margin-top:12px">OK</button></div>`;
   }
@@ -892,7 +1014,7 @@ function gachaShow(res){
  };
  gx.addEventListener('click',e=>{const a=e.target.closest('[data-a]');
   if(a&&a.dataset.a==='gxclose'){gx.remove();render();return}
-  if(a&&a.dataset.a==='gxsay'){speak(a.dataset.t);return}
+  if(a&&a.dataset.a==='gxsay'){speak(a.dataset.t,false,'zh');return}
   open()});
  gx.addEventListener('keydown',e=>{if(e.key==='Escape'&&opened){gx.remove();render()}});
  gx.tabIndex=-1;gx.focus();
@@ -903,28 +1025,32 @@ function gachaShow(res){
 let dlgFn=null;
 const dlg=document.getElementById('dlg');
 function ask(msg,yes,fn,no='キャンセル',mood=''){document.getElementById('dbox').innerHTML=`<div class="pao">${PAO('#ffbfd2',mood)}</div><p>${esc(msg)}</p><div class="row">${no?`<button class="btn g" data-a="dno">${esc(no)}</button>`:''}<button class="btn" data-a="dyes">${esc(yes)}</button></div>`;dlgFn=fn;dlg.hidden=false;dlg.querySelector('[data-a=dyes]').focus()}
-function settings(){document.getElementById('dbox').innerHTML=`<p>設定</p><div style="display:grid;gap:10px"><button class="btn g" data-a="py">ピンイン表示：${S.showPy?'オン':'オフ'}</button><button class="btn g" data-a="snd">効果音：${S.sound===false?'オフ':'オン'}</button><button class="btn g" data-a="reset">学習記録をリセット</button><button class="btn" data-a="dno">閉じる</button></div><p class="note" style="margin-top:12px;font-weight:400">進み具合はこの端末のブラウザに保存されます。別の端末に移すときは、ここで書き出して、移した先で読み込んでください。</p>
+function settings(){document.getElementById('dbox').innerHTML=`<p>設定</p><div style="display:grid;gap:10px"><button class="btn g" data-a="lang2">学ぶ言語：${LN().nm}（タップで切り替え）</button>${LANG==='en'?'':`<button class="btn g" data-a="py">ピンイン表示：${S.showPy?'オン':'オフ'}</button>`}<button class="btn g" data-a="snd">効果音：${S.sound===false?'オフ':'オン'}</button><button class="btn g" data-a="reset">学習記録をリセット</button><button class="btn" data-a="dno">閉じる</button></div><p class="note" style="margin-top:12px;font-weight:400">進み具合はこの端末のブラウザに保存されます。別の端末に移すときは、ここで書き出して、移した先で読み込んでください。</p>
 <div style="display:flex;gap:8px"><button class="btn g" data-a="export" style="flex:1">書き出す</button><button class="btn g" data-a="import" style="flex:1">読み込む</button></div>
 <input id="impf" type="file" accept=".json,application/json" hidden><p class="note" style="font-weight:400;text-align:left">単語の音声：中国語ネイティブ話者 Yue Tan さんの録音（Shtooka / <a href="https://github.com/hugolpz/audio-cmn">audio-cmn</a>、CC BY-SA）。音量をそろえる加工をしています。例文の音声：${hqVoice?'この端末の高品質な中国語音声':'音声合成'}。</p>`;dlg.hidden=false}
 
 /* ===== 操作 ===== */
 let popT=null;
+function toast(t){const e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1900)}
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
  if(a==='tab'){cur=b.dataset.v;WF.fc=null;render();window.scrollTo(0,0)}
  else if(a==='start'){const i=+b.dataset.i;begin(LESSONS[i],LESSONS[i].g?gramQs(U[LESSONS[i].u]):vocabQs(LESSONS[i]),false)}
  else if(a==='locked')ask('前のレッスンを終えると開くよ！','OK',null,'');
- else if(a==='chest'){const u=+b.dataset.u;if(S.chest[u])ask('この宝箱はもう開けたよ。','OK',null,'');else if(!unitDone(u))ask('このユニットのレッスンを全部終えると開けられるよ。','OK',null,'');else{S.chest[u]=1;S.xp+=10;const t=todayStr();S.days[t]=(S.days[t]||0)+10;save();render();sfx('chest');confetti(50);ask('宝箱を開けた！ +10 XP','やったね',null,'','happy')}}
+ else if(a==='chest'){const u=+b.dataset.u;if(S.chest[ckey(u)])ask('この宝箱はもう開けたよ。','OK',null,'');else if(!unitDone(u))ask('このユニットのレッスンを全部終えると開けられるよ。','OK',null,'');else{S.chest[ckey(u)]=1;S.xp+=10;const t=todayStr();S.days[t]=(S.days[t]||0)+10;save();render();sfx('chest');confetti(50);ask('宝箱を開けた！ +10 XP','やったね',null,'','happy')}}
  else if(a==='review')begin(null,reviewQs(),true);
- else if(a==='pull'){const n=+b.dataset.n,res=pull(n);if(!res){ask('ガチャポイントが足りないよ。レッスンでXPをためよう！','OK',null,'');return}gachaShow(res)}
+ else if(a==='pull'){const n=+b.dataset.n,res=pull(n,!!b.dataset.tk);if(!res){ask('ガチャポイントが足りないよ。レッスンでXPをためよう！','OK',null,'');return}gachaShow(res)}
  else if(a==='cdet')cdet(b.dataset.id);
  else if(a==='gseg'){WF.g=b.dataset.k;render()}
- else if(a==='drill'){const v=b.dataset.u,us=v==='all'?gramDone():[+v];if(!us.length)return;begin(null,drillQs(us),true);R.drill=v==='all'?'mix':+v;R.sc=v==='all'?'#d3c7ff':U[+v].c}
+ else if(a==='drill'){const v=b.dataset.u,us=v==='all'?gramDone():[+v];if(!us.length)return;begin(null,drillQs(us),true);R.drill=ckey(v==='all'?'mix':+v);R.sc=v==='all'?'#d3c7ff':U[+v].c}
  else if(a==='note'){WF.g='note';cur='grammar';render();const el=document.getElementById('g'+b.dataset.u);if(el)el.scrollIntoView()}
- else if(a==='say')speak(b.dataset.t,!!b.dataset.slow);
+ else if(a==='say')speak(b.dataset.t,!!b.dataset.slow,b.dataset.lg);
  else if(a==='tok'){const h=b.dataset.h,w=WMAP[h];speak(h);const bb=b.closest('.bb');if(!bb)return;bb.querySelectorAll('.pop').forEach(x=>x.remove());if(w&&!R){const p=document.createElement('span');p.className='pop';p.textContent=w.p+'　'+w.j;bb.appendChild(p);clearTimeout(popT);popT=setTimeout(()=>p.remove(),2200)}}
  else if(a==='info'){const k=b.dataset.k,td=S.days[todayStr()]||0;ask(k==='streak'?`連続学習 ${curStreak()} 日。${S.last===todayStr()?'今日も学習済み！':'今日1レッスンで記録がのびるよ。'}`:k==='xp'?`これまでに ${S.xp} XP 獲得したよ。`:`今日の目標 ${td}/${GOAL} XP。${td>=GOAL?'達成！':'あと '+(GOAL-td)+' XP。'}`,'OK',null,'',k==='streak'&&S.last===todayStr()?'happy':'')}
  else if(a==='settings')settings();
+ else if(a==='lbget'){const d=+b.dataset.d,r=LB[d-1];if(!r)return;S.lb={last:todayStr(),day:d};S.xp+=r.x;if(r.t)S.tix=(S.tix||0)+1;save();dlg.hidden=true;render();sfx('chest');confetti(r.t?70:35);toast(`+${r.x} XP${r.t?'とガチャ券1枚':''}を受け取ったよ！`)}
+ else if(a==='lang2'){dlg.hidden=true;document.querySelector('[data-a=lang]').click()}
+ else if(a==='lang'){if(R)return;LANG=LANG==='en'?'zh':'en';try{localStorage.setItem('kango-lang',LANG)}catch(e){}setupCourse();WF={q:'',f:'all',fc:null,g:WF.g};cur='learn';render();window.scrollTo(0,0);sfx('pop');toast(LANG==='en'?'英語モードにしました':'中国語モードにしました')}
  else if(a==='py'){S.showPy=!S.showPy;save();render();settings()}
  else if(a==='export'){const bl=new Blob([JSON.stringify({app:'kango-step',v:1,progress:S})],{type:'application/json'}),u=URL.createObjectURL(bl),l=document.createElement('a');l.href=u;l.download='kango-step-backup-'+todayStr()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
  else if(a==='import'){const f=document.getElementById('impf');f.onchange=async()=>{try{const d=JSON.parse(await f.files[0].text());if(!d||d.app!=='kango-step'||!d.progress)throw 0;S={...FRESH(),...d.progress};if(!S.chest)S.chest={};save();render();ask('バックアップを読み込んだよ！','OK',null,'','happy')}catch(e){ask('このファイルは読み込めませんでした。','OK',null,'')}};f.click()}
@@ -974,6 +1100,7 @@ document.addEventListener('keydown',e=>{
 });
 
 render();
+setTimeout(checkLogin,1200);
 
 /* オフラインでも開けるように */
 if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
